@@ -1,4 +1,8 @@
 slurm*.out
+.DS_Store
+.venv*/
+datasets/
+*.hdf5
 script_outputs/
 rlbench*_tracks/
 **/__pycache__/**

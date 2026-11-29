@@ -62,6 +62,7 @@ If you find this work useful in your research, please cite using the following B
 - [Training](#training)
 - [Evaluation](#evaluation)
 - [Visualization](#visualization)
+- [Heuristic Action Search](planning/README.md)
 - [Known Limitations](#known-limitations)
 - [Acknowledgements](#acknowledgements)
 - [Contributing](#contributing)

@@ -1,0 +1,1092 @@
+[
+  {
+    "file": "libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+    "bytes": 508779600,
+    "sha256": "ff6f26121653c77280eb40a38773a74141c11a8509f3466058cb56dd2cc60ead",
+    "demonstrations": 50,
+    "sample_schema": {
+      "actions": {
+        "shape": [
+          98,
+          7
+        ],
+        "dtype": "float64"
+      },
+      "dones": {
+        "shape": [
+          98
+        ],
+        "dtype": "uint8"
+      },
+      "obs/agentview_rgb": {
+        "shape": [
+          98,
+          128,
+          128,
+          3
+        ],
+        "dtype": "uint8"
+      },
+      "obs/ee_ori": {
+        "shape": [
+          98,
+          3
+        ],
+        "dtype": "float64"
+      },
+      "obs/ee_pos": {
+        "shape": [
+          98,
+          3
+        ],
+        "dtype": "float64"
+      },
+      "obs/ee_states": {
+        "shape": [
+          98,
+          6
+        ],
+        "dtype": "float64"
+      },
+      "obs/eye_in_hand_rgb": {
+        "shape": [
+          98,
+          128,
+          128,
+          3
+        ],
+        "dtype": "uint8"
+      },
+      "obs/gripper_states": {
+        "shape": [
+          98,
+          2
+        ],
+        "dtype": "float64"
+      },
+      "obs/joint_states": {
+        "shape": [
+          98,
+          7
+        ],
+        "dtype": "float64"
+      },
+      "rewards": {
+        "shape": [
+          98
+        ],
+        "dtype": "uint8"
+      },
+      "robot_states": {
+        "shape": [
+          98,
+          9
+        ],
+        "dtype": "float64"
+      },
+      "states": {
+        "shape": [
+          98,
+          92
+        ],
+        "dtype": "float64"
+      }
+    },
+    "data_attributes": [
+      "bddl_file_name",
+      "env_args",
+      "env_name",
+      "macros_image_convention",
+      "num_demos",
+      "problem_info",
+      "tag",
+      "total"
+    ],
+    "demo_attributes": [
+      "init_state",
+      "model_file",
+      "num_samples"
+    ]
+  },
+  {
+    "file": "libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_demo.hdf5",
+    "bytes": 589630943,
+    "sha256": "75ede0cf5fbfc925093671b55032ad80f1b1f1cf35442ec6c663460d37d3e0b3",
+    "demonstrations": 50,
+    "sample_schema": {
+      "actions": {
+        "shape": [
+          103,
+          7
+        ],
+        "dtype": "float64"
+      },
+      "dones": {
+        "shape": [
+          103
+        ],
+        "dtype": "uint8"
+      },
+      "obs/agentview_rgb": {
+        "shape": [
+          103,
+          128,
+          128,
+          3
+        ],
+        "dtype": "uint8"
+      },
+      "obs/ee_ori": {
+        "shape": [
+          103,
+          3
+        ],
+        "dtype": "float64"
+      },
+      "obs/ee_pos": {
+        "shape": [
+          103,
+          3
+        ],
+        "dtype": "float64"
+      },
+      "obs/ee_states": {
+        "shape": [
+          103,
+          6
+        ],
+        "dtype": "float64"
+      },
+      "obs/eye_in_hand_rgb": {
+        "shape": [
+          103,
+          128,
+          128,
+          3
+        ],
+        "dtype": "uint8"
+      },
+      "obs/gripper_states": {
+        "shape": [
+          103,
+          2
+        ],
+        "dtype": "float64"
+      },
+      "obs/joint_states": {
+        "shape": [
+          103,
+          7
+        ],
+        "dtype": "float64"
+      },
+      "rewards": {
+        "shape": [
+          103
+        ],
+        "dtype": "uint8"
+      },
+      "robot_states": {
+        "shape": [
+          103,
+          9
+        ],
+        "dtype": "float64"
+      },
+      "states": {
+        "shape": [
+          103,
+          92
+        ],
+        "dtype": "float64"
+      }
+    },
+    "data_attributes": [
+      "bddl_file_name",
+      "env_args",
+      "env_name",
+      "macros_image_convention",
+      "num_demos",
+      "problem_info",
+      "tag",
+      "total"
+    ],
+    "demo_attributes": [
+      "init_state",
+      "model_file",
+      "num_samples"
+    ]
+  },
+  {
+    "file": "libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5",
+    "bytes": 748271833,
+    "sha256": "7ff1ee60447875c152d8c7819f499d23dbc0eb4d4bf045225d5d87a2cdad99bd",
+    "demonstrations": 50,
+    "sample_schema": {
+      "actions": {
+        "shape": [
+          153,
+          7
+        ],
+        "dtype": "float64"
+      },
+      "dones": {
+        "shape": [
+          153
+        ],
+        "dtype": "uint8"
+      },
+      "obs/agentview_rgb": {
+        "shape": [
+          153,
+          128,
+          128,
+          3
+        ],
+        "dtype": "uint8"
+      },
+      "obs/ee_ori": {
+        "shape": [
+          153,
+          3
+        ],
+        "dtype": "float64"
+      },
+      "obs/ee_pos": {
+        "shape": [
+          153,
+          3
+        ],
+        "dtype": "float64"
+      },
+      "obs/ee_states": {
+        "shape": [
+          153,
+          6
+        ],
+        "dtype": "float64"
+      },
+      "obs/eye_in_hand_rgb": {
+        "shape": [
+          153,
+          128,
+          128,
+          3
+        ],
+        "dtype": "uint8"
+      },
+      "obs/gripper_states": {
+        "shape": [
+          153,
+          2
+        ],
+        "dtype": "float64"
+      },
+      "obs/joint_states": {
+        "shape": [
+          153,
+          7
+        ],
+        "dtype": "float64"
+      },
+      "rewards": {
+        "shape": [
+          153
+        ],
+        "dtype": "uint8"
+      },
+      "robot_states": {
+        "shape": [
+          153,
+          9
+        ],
+        "dtype": "float64"
+      },
+      "states": {
+        "shape": [
+          153,
+          92
+        ],
+        "dtype": "float64"
+      }
+    },
+    "data_attributes": [
+      "bddl_file_name",
+      "env_args",
+      "env_name",
+      "macros_image_convention",
+      "num_demos",
+      "problem_info",
+      "tag",
+      "total"
+    ],
+    "demo_attributes": [
+      "init_state",
+      "model_file",
+      "num_samples"
+    ]
+  },
+  {
+    "file": "libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_demo.hdf5",
+    "bytes": 632345992,
+    "sha256": "9d0b5435b313a8c0d7336b429b5f0f578be6f2a9f5f8a6dd67459ef388f3c74c",
+    "demonstrations": 50,
+    "sample_schema": {
+      "actions": {
+        "shape": [
+          123,
+          7
+        ],
+        "dtype": "float64"
+      },
+      "dones": {
+        "shape": [
+          123
+        ],
+        "dtype": "uint8"
+      },
+      "obs/agentview_rgb": {
+        "shape": [
+          123,
+          128,
+          128,
+          3
+        ],
+        "dtype": "uint8"
+      },
+      "obs/ee_ori": {
+        "shape": [
+          123,
+          3
+        ],
+        "dtype": "float64"
+      },
+      "obs/ee_pos": {
+        "shape": [
+          123,
+          3
+        ],
+        "dtype": "float64"
+      },
+      "obs/ee_states": {
+        "shape": [
+          123,
+          6
+        ],
+        "dtype": "float64"
+      },
+      "obs/eye_in_hand_rgb": {
+        "shape": [
+          123,
+          128,
+          128,
+          3
+        ],
+        "dtype": "uint8"
+      },
+      "obs/gripper_states": {
+        "shape": [
+          123,
+          2
+        ],
+        "dtype": "float64"
+      },
+      "obs/joint_states": {
+        "shape": [
+          123,
+          7
+        ],
+        "dtype": "float64"
+      },
+      "rewards": {
+        "shape": [
+          123
+        ],
+        "dtype": "uint8"
+      },
+      "robot_states": {
+        "shape": [
+          123,
+          9
+        ],
+        "dtype": "float64"
+      },
+      "states": {
+        "shape": [
+          123,
+          92
+        ],
+        "dtype": "float64"
+      }
+    },
+    "data_attributes": [
+      "bddl_file_name",
+      "env_args",
+      "env_name",
+      "macros_image_convention",
+      "num_demos",
+      "problem_info",
+      "tag",
+      "total"
+    ],
+    "demo_attributes": [
+      "init_state",
+      "model_file",
+      "num_samples"
+    ]
+  },
+  {
+    "file": "libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_demo.hdf5",
+    "bytes": 597677074,
+    "sha256": "3961cb7126eaca47d0f5be29eb297bb62e7591e3c86172c9587c0bf670112f84",
+    "demonstrations": 50,
+    "sample_schema": {
+      "actions": {
+        "shape": [
+          115,
+          7
+        ],
+        "dtype": "float64"
+      },
+      "dones": {
+        "shape": [
+          115
+        ],
+        "dtype": "uint8"
+      },
+      "obs/agentview_rgb": {
+        "shape": [
+          115,
+          128,
+          128,
+          3
+        ],
+        "dtype": "uint8"
+      },
+      "obs/ee_ori": {
+        "shape": [
+          115,
+          3
+        ],
+        "dtype": "float64"
+      },
+      "obs/ee_pos": {
+        "shape": [
+          115,
+          3
+        ],
+        "dtype": "float64"
+      },
+      "obs/ee_states": {
+        "shape": [
+          115,
+          6
+        ],
+        "dtype": "float64"
+      },
+      "obs/eye_in_hand_rgb": {
+        "shape": [
+          115,
+          128,
+          128,
+          3
+        ],
+        "dtype": "uint8"
+      },
+      "obs/gripper_states": {
+        "shape": [
+          115,
+          2
+        ],
+        "dtype": "float64"
+      },
+      "obs/joint_states": {
+        "shape": [
+          115,
+          7
+        ],
+        "dtype": "float64"
+      },
+      "rewards": {
+        "shape": [
+          115
+        ],
+        "dtype": "uint8"
+      },
+      "robot_states": {
+        "shape": [
+          115,
+          9
+        ],
+        "dtype": "float64"
+      },
+      "states": {
+        "shape": [
+          115,
+          92
+        ],
+        "dtype": "float64"
+      }
+    },
+    "data_attributes": [
+      "bddl_file_name",
+      "env_args",
+      "env_name",
+      "macros_image_convention",
+      "num_demos",
+      "problem_info",
+      "tag",
+      "total"
+    ],
+    "demo_attributes": [
+      "init_state",
+      "model_file",
+      "num_samples"
+    ]
+  },
+  {
+    "file": "libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+    "bytes": 671583385,
+    "sha256": "bf1090dd4826eacb49eb052f17d04798e2a1eb2f74f8d024bc3b9c5d234c25f9",
+    "demonstrations": 50,
+    "sample_schema": {
+      "actions": {
+        "shape": [
+          152,
+          7
+        ],
+        "dtype": "float64"
+      },
+      "dones": {
+        "shape": [
+          152
+        ],
+        "dtype": "uint8"
+      },
+      "obs/agentview_rgb": {
+        "shape": [
+          152,
+          128,
+          128,
+          3
+        ],
+        "dtype": "uint8"
+      },
+      "obs/ee_ori": {
+        "shape": [
+          152,
+          3
+        ],
+        "dtype": "float64"
+      },
+      "obs/ee_pos": {
+        "shape": [
+          152,
+          3
+        ],
+        "dtype": "float64"
+      },
+      "obs/ee_states": {
+        "shape": [
+          152,
+          6
+        ],
+        "dtype": "float64"
+      },
+      "obs/eye_in_hand_rgb": {
+        "shape": [
+          152,
+          128,
+          128,
+          3
+        ],
+        "dtype": "uint8"
+      },
+      "obs/gripper_states": {
+        "shape": [
+          152,
+          2
+        ],
+        "dtype": "float64"
+      },
+      "obs/joint_states": {
+        "shape": [
+          152,
+          7
+        ],
+        "dtype": "float64"
+      },
+      "rewards": {
+        "shape": [
+          152
+        ],
+        "dtype": "uint8"
+      },
+      "robot_states": {
+        "shape": [
+          152,
+          9
+        ],
+        "dtype": "float64"
+      },
+      "states": {
+        "shape": [
+          152,
+          92
+        ],
+        "dtype": "float64"
+      }
+    },
+    "data_attributes": [
+      "bddl_file_name",
+      "env_args",
+      "env_name",
+      "macros_image_convention",
+      "num_demos",
+      "problem_info",
+      "tag",
+      "total"
+    ],
+    "demo_attributes": [
+      "init_state",
+      "model_file",
+      "num_samples"
+    ]
+  },
+  {
+    "file": "libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_demo.hdf5",
+    "bytes": 507189857,
+    "sha256": "0c053db7317e584632549bddb963bee8a237661b4bd29f0581a245f715e8eb72",
+    "demonstrations": 50,
+    "sample_schema": {
+      "actions": {
+        "shape": [
+          99,
+          7
+        ],
+        "dtype": "float64"
+      },
+      "dones": {
+        "shape": [
+          99
+        ],
+        "dtype": "uint8"
+      },
+      "obs/agentview_rgb": {
+        "shape": [
+          99,
+          128,
+          128,
+          3
+        ],
+        "dtype": "uint8"
+      },
+      "obs/ee_ori": {
+        "shape": [
+          99,
+          3
+        ],
+        "dtype": "float64"
+      },
+      "obs/ee_pos": {
+        "shape": [
+          99,
+          3
+        ],
+        "dtype": "float64"
+      },
+      "obs/ee_states": {
+        "shape": [
+          99,
+          6
+        ],
+        "dtype": "float64"
+      },
+      "obs/eye_in_hand_rgb": {
+        "shape": [
+          99,
+          128,
+          128,
+          3
+        ],
+        "dtype": "uint8"
+      },
+      "obs/gripper_states": {
+        "shape": [
+          99,
+          2
+        ],
+        "dtype": "float64"
+      },
+      "obs/joint_states": {
+        "shape": [
+          99,
+          7
+        ],
+        "dtype": "float64"
+      },
+      "rewards": {
+        "shape": [
+          99
+        ],
+        "dtype": "uint8"
+      },
+      "robot_states": {
+        "shape": [
+          99,
+          9
+        ],
+        "dtype": "float64"
+      },
+      "states": {
+        "shape": [
+          99,
+          92
+        ],
+        "dtype": "float64"
+      }
+    },
+    "data_attributes": [
+      "bddl_file_name",
+      "env_args",
+      "env_name",
+      "macros_image_convention",
+      "num_demos",
+      "problem_info",
+      "tag",
+      "total"
+    ],
+    "demo_attributes": [
+      "init_state",
+      "model_file",
+      "num_samples"
+    ]
+  },
+  {
+    "file": "libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+    "bytes": 581087722,
+    "sha256": "d9b2da7399a88bea39024c8ef97713a20734e9b765e14b3399e2755890c828b7",
+    "demonstrations": 50,
+    "sample_schema": {
+      "actions": {
+        "shape": [
+          137,
+          7
+        ],
+        "dtype": "float64"
+      },
+      "dones": {
+        "shape": [
+          137
+        ],
+        "dtype": "uint8"
+      },
+      "obs/agentview_rgb": {
+        "shape": [
+          137,
+          128,
+          128,
+          3
+        ],
+        "dtype": "uint8"
+      },
+      "obs/ee_ori": {
+        "shape": [
+          137,
+          3
+        ],
+        "dtype": "float64"
+      },
+      "obs/ee_pos": {
+        "shape": [
+          137,
+          3
+        ],
+        "dtype": "float64"
+      },
+      "obs/ee_states": {
+        "shape": [
+          137,
+          6
+        ],
+        "dtype": "float64"
+      },
+      "obs/eye_in_hand_rgb": {
+        "shape": [
+          137,
+          128,
+          128,
+          3
+        ],
+        "dtype": "uint8"
+      },
+      "obs/gripper_states": {
+        "shape": [
+          137,
+          2
+        ],
+        "dtype": "float64"
+      },
+      "obs/joint_states": {
+        "shape": [
+          137,
+          7
+        ],
+        "dtype": "float64"
+      },
+      "rewards": {
+        "shape": [
+          137
+        ],
+        "dtype": "uint8"
+      },
+      "robot_states": {
+        "shape": [
+          137,
+          9
+        ],
+        "dtype": "float64"
+      },
+      "states": {
+        "shape": [
+          137,
+          92
+        ],
+        "dtype": "float64"
+      }
+    },
+    "data_attributes": [
+      "bddl_file_name",
+      "env_args",
+      "env_name",
+      "macros_image_convention",
+      "num_demos",
+      "problem_info",
+      "tag",
+      "total"
+    ],
+    "demo_attributes": [
+      "init_state",
+      "model_file",
+      "num_samples"
+    ]
+  },
+  {
+    "file": "libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_demo.hdf5",
+    "bytes": 711715594,
+    "sha256": "1fcb3990cf9fd6185f56531cc9f6dec0a77a59bfa0c7f39dff95b7e43cf6aeaa",
+    "demonstrations": 50,
+    "sample_schema": {
+      "actions": {
+        "shape": [
+          155,
+          7
+        ],
+        "dtype": "float64"
+      },
+      "dones": {
+        "shape": [
+          155
+        ],
+        "dtype": "uint8"
+      },
+      "obs/agentview_rgb": {
+        "shape": [
+          155,
+          128,
+          128,
+          3
+        ],
+        "dtype": "uint8"
+      },
+      "obs/ee_ori": {
+        "shape": [
+          155,
+          3
+        ],
+        "dtype": "float64"
+      },
+      "obs/ee_pos": {
+        "shape": [
+          155,
+          3
+        ],
+        "dtype": "float64"
+      },
+      "obs/ee_states": {
+        "shape": [
+          155,
+          6
+        ],
+        "dtype": "float64"
+      },
+      "obs/eye_in_hand_rgb": {
+        "shape": [
+          155,
+          128,
+          128,
+          3
+        ],
+        "dtype": "uint8"
+      },
+      "obs/gripper_states": {
+        "shape": [
+          155,
+          2
+        ],
+        "dtype": "float64"
+      },
+      "obs/joint_states": {
+        "shape": [
+          155,
+          7
+        ],
+        "dtype": "float64"
+      },
+      "rewards": {
+        "shape": [
+          155
+        ],
+        "dtype": "uint8"
+      },
+      "robot_states": {
+        "shape": [
+          155,
+          9
+        ],
+        "dtype": "float64"
+      },
+      "states": {
+        "shape": [
+          155,
+          92
+        ],
+        "dtype": "float64"
+      }
+    },
+    "data_attributes": [
+      "bddl_file_name",
+      "env_args",
+      "env_name",
+      "macros_image_convention",
+      "num_demos",
+      "problem_info",
+      "tag",
+      "total"
+    ],
+    "demo_attributes": [
+      "init_state",
+      "model_file",
+      "num_samples"
+    ]
+  },
+  {
+    "file": "libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5",
+    "bytes": 688768764,
+    "sha256": "4d503d447028f437211880bea4ee1a7f6732113ea8560181fcca163251864794",
+    "demonstrations": 50,
+    "sample_schema": {
+      "actions": {
+        "shape": [
+          136,
+          7
+        ],
+        "dtype": "float64"
+      },
+      "dones": {
+        "shape": [
+          136
+        ],
+        "dtype": "uint8"
+      },
+      "obs/agentview_rgb": {
+        "shape": [
+          136,
+          128,
+          128,
+          3
+        ],
+        "dtype": "uint8"
+      },
+      "obs/ee_ori": {
+        "shape": [
+          136,
+          3
+        ],
+        "dtype": "float64"
+      },
+      "obs/ee_pos": {
+        "shape": [
+          136,
+          3
+        ],
+        "dtype": "float64"
+      },
+      "obs/ee_states": {
+        "shape": [
+          136,
+          6
+        ],
+        "dtype": "float64"
+      },
+      "obs/eye_in_hand_rgb": {
+        "shape": [
+          136,
+          128,
+          128,
+          3
+        ],
+        "dtype": "uint8"
+      },
+      "obs/gripper_states": {
+        "shape": [
+          136,
+          2
+        ],
+        "dtype": "float64"
+      },
+      "obs/joint_states": {
+        "shape": [
+          136,
+          7
+        ],
+        "dtype": "float64"
+      },
+      "rewards": {
+        "shape": [
+          136
+        ],
+        "dtype": "uint8"
+      },
+      "robot_states": {
+        "shape": [
+          136,
+          9
+        ],
+        "dtype": "float64"
+      },
+      "states": {
+        "shape": [
+          136,
+          92
+        ],
+        "dtype": "float64"
+      }
+    },
+    "data_attributes": [
+      "bddl_file_name",
+      "env_args",
+      "env_name",
+      "macros_image_convention",
+      "num_demos",
+      "problem_info",
+      "tag",
+      "total"
+    ],
+    "demo_attributes": [
+      "init_state",
+      "model_file",
+      "num_samples"
+    ]
+  }
+]
