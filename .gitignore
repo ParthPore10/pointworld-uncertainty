@@ -146,3 +146,19 @@ stats/refactor_*
 !third_party/
 !third_party/dinov3/
 !third_party/dinov3/**
+
+# Local datasets and generated artifacts
+/datasets/libero/
+/outputs/
+/pretrained_checkpoints/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Model checkpoints
+*.pt
+*.pth
+
+# Credentials
+.env
