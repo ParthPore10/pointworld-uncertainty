@@ -1,4 +1,4 @@
-"""3D geometry-aware closed-loop PointWorld robotic planning."""
+"""3D geometry-aware PointWorld planning with adaptive belief and POMDP."""
 
 import os
 import sys
@@ -23,7 +23,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "zero_shots"))
 
-
 from run_inference import (
     setup_environment,
     load_checkpoint,
@@ -31,12 +30,9 @@ from run_inference import (
 )
 
 from planning.belief import ParticleBelief
-
-from planning.batch_builder import (
-    PointWorldBatchBuilder
-)
-
+from planning.batch_builder import PointWorldBatchBuilder
 from planning.pointworld import PointWorldEvaluator
+from planning.pomdp_adapter import run_pointworld_pomdp
 
 from planning.planner import (
     UncertaintyAwareGoal,
@@ -51,8 +47,7 @@ from planning.actions import (
 
 
 LIBERO_PYTHON = (
-    Path.home()
-    / "work/envs/libero/bin/python"
+    Path.home() / "work/envs/libero/bin/python"
 )
 
 
@@ -67,16 +62,12 @@ class Simulator:
         command = [
             str(LIBERO_PYTHON),
             str(ROOT / "planning/libero_live.py"),
-            "--task-id",
-            str(args.task_id),
-            "--demo-id",
-            str(args.demo_id),
-            "--start-frame",
-            str(args.start_frame)
+            "--task-id", str(args.task_id),
+            "--demo-id", str(args.demo_id),
+            "--start-frame", str(args.start_frame)
         ]
 
         if args.object_name:
-
             command.extend([
                 "--object-name",
                 args.object_name
@@ -85,7 +76,6 @@ class Simulator:
         environment = os.environ.copy()
 
         environment["MUJOCO_GL"] = "egl"
-
         environment["PYTHONUNBUFFERED"] = "1"
 
         environment["PATH"] = (
@@ -93,9 +83,6 @@ class Simulator:
             + os.pathsep
             + environment.get("PATH", "")
         )
-
-        # Avoid excessive CPU threading during
-        # the multi-start geometry optimization.
 
         environment["OPENBLAS_NUM_THREADS"] = "1"
         environment["OMP_NUM_THREADS"] = "1"
@@ -113,11 +100,16 @@ class Simulator:
         response = self.receive()
 
         if response["status"] != "ready":
-
             raise RuntimeError(response)
+
+        self.corruption = response.get(
+            "observation_corruption",
+            {}
+        )
 
         print("Simulator ready")
         print("Task:", response["task"])
+        print("Corruption:", self.corruption)
 
     def receive(self):
 
@@ -126,17 +118,14 @@ class Simulator:
             line = self.process.stdout.readline()
 
             if not line:
-
                 raise RuntimeError(
                     "LIBERO subprocess terminated"
                 )
 
             try:
-
                 message = json.loads(line)
 
             except json.JSONDecodeError:
-
                 print(line.rstrip())
                 continue
 
@@ -144,7 +133,6 @@ class Simulator:
                 isinstance(message, dict)
                 and "status" in message
             ):
-
                 return message
 
     def request(self, operation, **kwargs):
@@ -163,7 +151,6 @@ class Simulator:
         response = self.receive()
 
         if response["status"] == "error":
-
             raise RuntimeError(
                 response["message"]
             )
@@ -196,22 +183,14 @@ class Simulator:
             None
         )
 
-        for key in [
-            "__key__",
-            "__domain__"
-        ]:
-
+        for key in ["__key__", "__domain__"]:
             sample[key] = str(
                 sample[key].item()
             )
 
         return sample, object_points, response
 
-    def execute(
-        self,
-        action,
-        action_scale=0.5
-    ):
+    def execute(self, action, action_scale=0.5):
 
         return self.request(
             "execute",
@@ -222,7 +201,6 @@ class Simulator:
     def close(self):
 
         if self.process.poll() is not None:
-
             return
 
         try:
@@ -234,7 +212,6 @@ class Simulator:
             )
 
             self.process.stdin.flush()
-
             self.process.wait(timeout=10)
 
         except Exception:
@@ -244,11 +221,10 @@ class Simulator:
 
 
 # ============================================================
-# GEOMETRY-AWARE OBSERVATION
+# GEOMETRY-AWARE OBSERVATIONS
 # ============================================================
 
 def get_valid_bowl_base(observation):
-    """Return a valid 3D bowl base measurement."""
 
     geometry = (
         observation.get("object_geometry")
@@ -256,11 +232,9 @@ def get_valid_bowl_base(observation):
     )
 
     if not geometry.get("valid", False):
-
         return None
 
     if geometry.get("reference") != "bowl_base":
-
         return None
 
     center = observation.get(
@@ -268,7 +242,6 @@ def get_valid_bowl_base(observation):
     )
 
     if center is None:
-
         return None
 
     center = np.asarray(
@@ -277,14 +250,12 @@ def get_valid_bowl_base(observation):
     ).reshape(3)
 
     if not np.isfinite(center).all():
-
         return None
 
     return center
 
 
 def get_valid_bowl_rim(observation):
-    """Return the observed geometric rim center."""
 
     geometry = (
         observation.get("object_geometry")
@@ -292,7 +263,6 @@ def get_valid_bowl_rim(observation):
     )
 
     if not geometry.get("valid", False):
-
         return None
 
     rim = geometry.get(
@@ -300,7 +270,6 @@ def get_valid_bowl_rim(observation):
     )
 
     if rim is None:
-
         return None
 
     rim = np.asarray(
@@ -309,17 +278,12 @@ def get_valid_bowl_rim(observation):
     ).reshape(3)
 
     if not np.isfinite(rim).all():
-
         return None
 
     return rim
 
 
-def get_observation_std(
-    observation,
-    base_std
-):
-    """Adjust measurement noise using geometry fit quality."""
+def get_observation_std(observation, base_std):
 
     diagnostics = (
         observation.get("object_geometry")
@@ -327,7 +291,6 @@ def get_observation_std(
     )
 
     if get_valid_bowl_base(observation) is None:
-
         return None
 
     fit_rmse = float(
@@ -338,11 +301,7 @@ def get_observation_std(
     )
 
     if not np.isfinite(fit_rmse):
-
         return None
-
-    # Preliminary noise heuristic.
-    # Fit residual is not calibrated pose uncertainty.
 
     effective_std = np.clip(
         max(
@@ -357,7 +316,6 @@ def get_observation_std(
 
 
 def get_localization_metrics(observation):
-    """Collect evaluation fields without using them for control."""
 
     keys = (
         "raw_object_centroid",
@@ -375,7 +333,11 @@ def get_localization_metrics(observation):
         "true_horizontal_error",
         "bowl_tilt_deg",
         "true_object_rotation",
-        "geometry_snapshot"
+        "geometry_snapshot",
+        "observation_corruption",
+        "observation_index",
+        "dropout_active",
+        "removed_object_points"
     )
 
     return {
@@ -416,6 +378,7 @@ def print_localization_metrics(observation):
         )
 
     metric_names = {
+
         "raw_object_error":
             "Raw bowl localization error",
 
@@ -442,6 +405,270 @@ def print_localization_metrics(observation):
                 f"{label} (mm):",
                 float(value) * 1000
             )
+
+
+# ============================================================
+# PERSISTENT SCENE MEMORY
+# ============================================================
+
+class SceneMemory:
+
+    """
+    Cache the most recent valid scene.
+
+    During missing observations, reconstruct the object
+    point cloud using the current particle belief.
+
+    Current robot proprioception remains available.
+    """
+
+    def __init__(self):
+
+        self.sample = None
+        self.object_points = None
+        self.object_base = None
+        self.observation_index = None
+
+        self.camera_object_masks = {}
+
+        self.missing_steps = 0
+
+    @property
+    def available(self):
+
+        return (
+            self.sample is not None
+            and self.object_points is not None
+            and self.object_base is not None
+        )
+
+    def update(
+        self,
+        sample,
+        object_points,
+        object_base,
+        observation_index
+    ):
+
+        if (
+            object_base is None
+            or len(object_points) == 0
+        ):
+            return False
+
+        object_points = np.asarray(
+            object_points,
+            dtype=np.float32
+        ).reshape(-1, 3)
+
+        object_base = np.asarray(
+            object_base,
+            dtype=np.float64
+        ).reshape(3)
+
+        if not np.isfinite(object_base).all():
+            return False
+
+        if not np.isfinite(object_points).all():
+            return False
+
+        tree = cKDTree(object_points)
+
+        camera_masks = {}
+
+        for key, value in sample.items():
+
+            if (
+                key.startswith("camera_")
+                and key.endswith("_scene_flows")
+            ):
+
+                camera_points = np.asarray(
+                    value[0]
+                )
+
+                distances, _ = tree.query(
+                    camera_points,
+                    k=1
+                )
+
+                camera_masks[key] = (
+                    distances <= 0.0001
+                )
+
+        if not camera_masks:
+            return False
+
+        if not any(
+            np.any(mask)
+            for mask in camera_masks.values()
+        ):
+            return False
+
+        self.sample = copy.deepcopy(sample)
+
+        self.object_points = (
+            object_points.copy()
+        )
+
+        self.object_base = object_base.copy()
+
+        self.observation_index = observation_index
+
+        self.camera_object_masks = camera_masks
+
+        self.missing_steps = 0
+
+        return True
+
+    def mark_missing(self):
+
+        self.missing_steps += 1
+
+    def reconstruct(
+        self,
+        current_sample,
+        predicted_base
+    ):
+
+        if not self.available:
+
+            raise RuntimeError(
+                "No valid cached scene available"
+            )
+
+        predicted_base = np.asarray(
+            predicted_base,
+            dtype=np.float64
+        ).reshape(3)
+
+        if not np.isfinite(predicted_base).all():
+
+            raise ValueError(
+                "Invalid predicted bowl base"
+            )
+
+        translation = (
+            predicted_base - self.object_base
+        )
+
+        reconstructed = copy.deepcopy(
+            self.sample
+        )
+
+        robot_keys = (
+            "robot_flows",
+            "robot_normals",
+            "robot_colors",
+            "right_gripper_pose",
+            "right_gripper_open",
+            "joint_positions",
+            "finger_positions"
+        )
+
+        for key in robot_keys:
+
+            if key in current_sample:
+
+                reconstructed[key] = (
+                    current_sample[key].copy()
+                )
+
+        metadata_keys = (
+            "__key__",
+            "__domain__",
+            "task_id",
+            "demo_id",
+            "start_frame",
+            "frame_indices"
+        )
+
+        for key in metadata_keys:
+
+            if key in current_sample:
+
+                reconstructed[key] = copy.deepcopy(
+                    current_sample[key]
+                )
+
+        for key, mask in (
+            self.camera_object_masks.items()
+        ):
+
+            flows = reconstructed[key].copy()
+
+            flows[:, mask, :] += translation.astype(
+                flows.dtype
+            )
+
+            reconstructed[key] = flows
+
+        reconstructed_object_points = (
+            self.object_points
+            + translation.astype(np.float32)
+        )
+
+        print(
+            "Cached scene observation:",
+            self.observation_index
+        )
+
+        print(
+            "Predicted scene translation (mm):",
+            translation * 1000
+        )
+
+        print(
+            "Reconstructed object points:",
+            len(reconstructed_object_points)
+        )
+
+        return (
+            reconstructed,
+            reconstructed_object_points
+        )
+
+
+# ============================================================
+# DROPOUT RECOVERY POLICY
+# ============================================================
+
+def can_plan_without_observation(
+    belief,
+    scene_memory,
+    stage,
+    args
+):
+
+    if args.mode != "belief":
+        return False, "No persistent belief"
+
+    if belief is None:
+        return False, "Belief unavailable"
+
+    if not scene_memory.available:
+        return False, "Cached scene unavailable"
+
+    if stage != "TRANSPORT":
+        return False, "Stage requires observation"
+
+    if (
+        scene_memory.missing_steps
+        > args.max_prediction_steps
+    ):
+        return False, "Prediction horizon exceeded"
+
+    uncertainty = float(
+        belief.uncertainty
+    )
+
+    if not np.isfinite(uncertainty):
+        return False, "Invalid belief uncertainty"
+
+    if uncertainty > args.max_blind_uncertainty:
+        return False, "Belief uncertainty too high"
+
+    return True, "Bounded prediction-only planning"
 
 
 # ============================================================
@@ -494,9 +721,6 @@ class ClosedLoopGoal(UncertaintyAwareGoal):
                 "scene_flows"
             ][0, 0, self.point_mask]
 
-            # Approximate bowl-base translation from
-            # predicted displacement of object points.
-
             displacement = (
                 next_points - initial_points
             ).mean(dim=0)
@@ -523,13 +747,14 @@ def build_reference(builder):
 
         with redirect_stdout(devnull):
 
-            reference, _ = builder(("hold",))
+            reference, _ = builder(
+                ("hold",)
+            )
 
     return reference
 
 
 def get_coordinate_shift(builder):
-    """Retrieve PointWorld's native coordinate translation."""
 
     shift = np.asarray(
         builder.shift_amount,
@@ -550,7 +775,6 @@ def get_object_mask(
     object_points,
     shift
 ):
-    """Associate processed scene points with visible object."""
 
     initial_scene = reference[
         "scene_flows"
@@ -584,7 +808,7 @@ def get_object_mask(
 
 
 # ============================================================
-# GEOMETRY-CONSISTENT POINTWORLD PLANNING
+# UNIFIED BEAM AND POMDP PLANNING
 # ============================================================
 
 def plan_action(
@@ -597,20 +821,100 @@ def plan_action(
     belief,
     args,
     object_center_world,
-    forced_action=None
+    forced_action=None,
+    current_stage=None,
+    currently_visible=True
 ):
 
     initial_scene = reference[
         "scene_flows"
     ][0, 0].clone()
 
-    # Sampled surface centroid.
+    def build_checked_batch(prefix):
+
+        with open(os.devnull, "w") as devnull:
+
+            with redirect_stdout(devnull):
+
+                batch, endpoint = builder(
+                    prefix
+                )
+
+        torch.testing.assert_close(
+            batch["scene_flows"][0, 0],
+            initial_scene,
+            rtol=0,
+            atol=1e-6
+        )
+
+        return batch, endpoint
+
+    # ========================================================
+    # POMDP BELIEF-TREE SEARCH
+    # ========================================================
+
+    use_pomdp = (
+        args.planner == "pomdp"
+        and args.mode == "belief"
+        and belief is not None
+        and current_stage == "TRANSPORT"
+        and forced_action is None
+    )
+
+    if use_pomdp:
+
+        # The POMDP operates in world coordinates.
+        # Do not translate its particles into the PointWorld
+        # surface-centroid coordinate system.
+        #
+        # Incremental PointWorld displacement is unaffected
+        # by the constant coordinate translation.
+
+        action, predicted_motion, metrics = (
+            run_pointworld_pomdp(
+                model=model,
+                build_batch=build_checked_batch,
+                point_mask=point_mask,
+                belief=belief,
+                goal=goal_world,
+                currently_visible=currently_visible,
+                horizon=args.horizon,
+                observation_samples=(
+                    args.pomdp_observation_samples
+                ),
+                missing_probability=(
+                    args.pomdp_missing_probability
+                ),
+                process_std=args.process_std,
+                observation_std=args.observation_std,
+                risk_weight=args.risk_weight,
+                uncertainty_weight=(
+                    args.pomdp_uncertainty_weight
+                ),
+                max_blind_uncertainty=(
+                    args.max_blind_uncertainty
+                ),
+                max_evaluations=(
+                    args.pomdp_max_evaluations
+                ),
+                allowed_actions=None,
+                seed=42
+            )
+        )
+
+        return (
+            action,
+            predicted_motion,
+            metrics
+        )
+
+    # ========================================================
+    # EXISTING BEAM-SEARCH BASELINE
+    # ========================================================
 
     surface_centroid = initial_scene[
         point_mask
     ].mean(dim=0)
-
-    # The physical reference is now the bowl base.
 
     object_center_model = torch.as_tensor(
         np.asarray(object_center_world) + shift,
@@ -623,9 +927,6 @@ def plan_action(
         dtype=initial_scene.dtype,
         device=initial_scene.device
     )
-
-    # Convert between the observed surface centroid
-    # and the fitted bowl-base reference.
 
     surface_offset = (
         surface_centroid
@@ -646,10 +947,6 @@ def plan_action(
     active_belief = None
 
     if args.mode == "belief":
-
-        # Persistent particles represent bowl bases.
-        # Candidate scoring operates on point geometry.
-        # Convert only the copied belief.
 
         active_belief = copy.deepcopy(
             belief
@@ -674,32 +971,15 @@ def plan_action(
         process_std=args.process_std
     )
 
-    def build_checked_batch(prefix):
-
-        with open(os.devnull, "w") as devnull:
-
-            with redirect_stdout(devnull):
-
-                batch, endpoint = builder(
-                    prefix
-                )
-
-        torch.testing.assert_close(
-            batch["scene_flows"][0, 0],
-            initial_scene,
-            rtol=0,
-            atol=1e-6
-        )
-
-        return batch, endpoint
-
     evaluator = PointWorldEvaluator(
         model=model,
         build_batch=build_checked_batch,
         score=scorer
     )
 
-    # Explicit manipulation primitives.
+    # ========================================================
+    # FORCED MANIPULATION ACTION
+    # ========================================================
 
     if forced_action is not None:
 
@@ -715,11 +995,21 @@ def plan_action(
                 {}
             )
 
+        metrics = dict(
+            scorer.metrics[sequence]
+        )
+
+        metrics["planner"] = "forced"
+
         return (
             forced_action,
             scorer.first_step_motion[sequence],
-            scorer.metrics[sequence]
+            metrics
         )
+
+    # ========================================================
+    # NORMAL BEAM SEARCH
+    # ========================================================
 
     risk_weight = (
         0.0
@@ -747,14 +1037,16 @@ def plan_action(
         result.best.actions
     )
 
-    displacement = scorer.first_step_motion[
-        sequence
-    ]
+    metrics = dict(
+        scorer.metrics[sequence]
+    )
+
+    metrics["planner"] = "beam"
 
     return (
         result.first_action,
-        displacement,
-        scorer.metrics[sequence]
+        scorer.first_step_motion[sequence],
+        metrics
     )
 
 
@@ -774,7 +1066,6 @@ def direction_to_target(current, target):
     )
 
     if abs(delta[axis]) < 0.003:
-
         return "hold"
 
     directions = [
@@ -803,18 +1094,15 @@ def select_action_scale(
         "GRASP",
         "LIFT"
     ):
-
         return COARSE_SCALE
 
     if stage == "RELEASE":
-
         return FINE_SCALE
 
     if (
         position_estimate is None
         or goal_world is None
     ):
-
         return PRECISION_SCALE
 
     distance = np.linalg.norm(
@@ -823,18 +1111,16 @@ def select_action_scale(
     )
 
     if distance > 0.060:
-
         return COARSE_SCALE
 
     if distance > 0.020:
-
         return FINE_SCALE
 
     return PRECISION_SCALE
 
 
 # ============================================================
-# BASE-AWARE MANIPULATION PLANNER
+# MANIPULATION STAGES
 # ============================================================
 
 class ManipulationStages:
@@ -852,8 +1138,6 @@ class ManipulationStages:
 
         self.failure_reason = None
 
-        # This represents the estimated bowl base.
-
         self.initial_object = np.asarray(
             object_centroid,
             dtype=np.float64
@@ -863,9 +1147,6 @@ class ManipulationStages:
             plate_centroid,
             dtype=np.float64
         )
-
-        # No visible-centroid-to-bottom offset.
-        # The estimator already returns a base reference.
 
         self.object_bottom_offset = 0.0
 
@@ -878,9 +1159,6 @@ class ManipulationStages:
         self.placement_tolerance = 0.008
 
         self.vertical_placement_tolerance = 0.010
-
-        # Small release clearance above estimated
-        # plate surface. This is a preliminary setting.
 
         self.release_clearance = 0.008
 
@@ -895,6 +1173,7 @@ class ManipulationStages:
         )
 
         self.max_stage_steps = {
+
             "APPROACH": 30,
             "GRASP": 5,
             "LIFT": 25,
@@ -920,6 +1199,43 @@ class ManipulationStages:
 
         self.transition("FAILED")
 
+    def current_goal(
+        self,
+        position_estimate=None
+    ):
+
+        if self.stage in (
+            "APPROACH",
+            "GRASP"
+        ):
+
+            if position_estimate is not None:
+
+                return np.asarray(
+                    position_estimate,
+                    dtype=np.float64
+                ).copy()
+
+            return self.initial_object.copy()
+
+        if self.stage == "LIFT":
+
+            goal = self.initial_object.copy()
+
+            goal[2] = self.clearance_z
+
+            return goal
+
+        goal = self.plate.copy()
+
+        if self.stage == "TRANSPORT":
+            goal[2] = self.clearance_z
+
+        else:
+            goal[2] = self.placement_z
+
+        return goal
+
     def select(
         self,
         observation,
@@ -927,9 +1243,7 @@ class ManipulationStages:
         position_estimate
     ):
 
-        if observation.get(
-            "task_success"
-        ) is True:
+        if observation.get("task_success") is True:
 
             self.transition("SUCCESS")
 
@@ -939,7 +1253,6 @@ class ManipulationStages:
             "SUCCESS",
             "FAILED"
         ):
-
             return None, None
 
         gripper = np.asarray(
@@ -951,12 +1264,26 @@ class ManipulationStages:
             observation["gripper_opening"]
         )
 
+        observed_base = get_valid_bowl_base(
+            observation
+        )
+
+        # ====================================================
+        # MISSING OBSERVATION
+        # ====================================================
+
+        if observed_base is None:
+
+            return (
+                "hold",
+                self.current_goal(
+                    position_estimate
+                )
+            )
+
         # ====================================================
         # RELEASE
         # ====================================================
-
-        # Once release has started, completing it should
-        # not depend on seeing the bowl at every step.
 
         if self.stage == "RELEASE":
 
@@ -969,11 +1296,7 @@ class ManipulationStages:
                 and opening >= 0.70
             ):
 
-                # Retract for a limited number of actions,
-                # then allow the object to settle.
-
                 if self.stage_steps < 10:
-
                     return "up", goal
 
                 return "hold", goal
@@ -981,20 +1304,11 @@ class ManipulationStages:
             return "release", goal
 
         if position_estimate is None:
-
-            self.fail(
-                "Object position unavailable"
-            )
-
-            return None, None
+            return "hold", self.current_goal()
 
         obj = np.asarray(
             position_estimate,
             dtype=np.float64
-        )
-
-        observed_base = (
-            get_valid_bowl_base(observation)
         )
 
         # ====================================================
@@ -1003,16 +1317,14 @@ class ManipulationStages:
 
         if self.stage == "APPROACH":
 
-            rim_center = (
-                get_valid_bowl_rim(observation)
+            rim_center = get_valid_bowl_rim(
+                observation
             )
 
             if (
                 len(object_points) == 0
                 or rim_center is None
-                or observed_base is None
             ):
-
                 return "hold", obj.copy()
 
             nearest_distance = np.linalg.norm(
@@ -1020,12 +1332,8 @@ class ManipulationStages:
                 axis=1
             ).min()
 
-            # Grasping uses the observed rim rather
-            # than the estimated bowl base.
-
             xy_distance = np.linalg.norm(
-                gripper[:2]
-                - rim_center[:2]
+                gripper[:2] - rim_center[:2]
             )
 
             print(
@@ -1039,8 +1347,7 @@ class ManipulationStages:
             )
 
             if (
-                nearest_distance
-                    <= self.grasp_distance
+                nearest_distance <= self.grasp_distance
                 and xy_distance <= 0.055
             ):
 
@@ -1049,7 +1356,6 @@ class ManipulationStages:
                 return "grasp", obj.copy()
 
             if opening < 0.70:
-
                 return "release", obj.copy()
 
             approach_target = rim_center.copy()
@@ -1074,10 +1380,6 @@ class ManipulationStages:
                 opening
             )
 
-            if observed_base is None:
-
-                return "hold", obj.copy()
-
             if self.stage_steps >= 4:
 
                 self.transition("LIFT")
@@ -1100,23 +1402,18 @@ class ManipulationStages:
 
             goal[2] = self.clearance_z
 
-            observed_rise = None
+            observed_rise = (
+                observed_base[2]
+                - self.initial_object[2]
+            )
 
-            if observed_base is not None:
-
-                observed_rise = (
-                    observed_base[2]
-                    - self.initial_object[2]
-                )
-
-                print(
-                    "Observed bowl-base elevation (mm):",
-                    observed_rise * 1000
-                )
+            print(
+                "Observed bowl-base elevation (mm):",
+                observed_rise * 1000
+            )
 
             if (
                 self.stage_steps >= 12
-                and observed_rise is not None
                 and observed_rise < 0.015
             ):
 
@@ -1127,11 +1424,11 @@ class ManipulationStages:
                 return None, None
 
             if (
-                observed_base is not None
-                and observed_base[2] >=
-                    self.clearance_z - 0.015
-                and obj[2] >=
-                    self.clearance_z - 0.025
+                observed_base[2]
+                    >= self.clearance_z - 0.015
+
+                and obj[2]
+                    >= self.clearance_z - 0.025
             ):
 
                 self.transition("TRANSPORT")
@@ -1141,10 +1438,6 @@ class ManipulationStages:
                 goal[2] = self.clearance_z
 
                 return None, goal
-
-            if observed_base is None:
-
-                return "hold", goal
 
             return "up", goal
 
@@ -1170,8 +1463,6 @@ class ManipulationStages:
                 np.linalg.norm(
                     observed_base[:2] - goal[:2]
                 )
-                if observed_base is not None
-                else np.inf
             )
 
             print(
@@ -1189,17 +1480,19 @@ class ManipulationStages:
                 vertical_error * 1000
             )
 
-            # Require agreement with a current observation
-            # before entering the lowering stage.
-
             if (
                 horizontal_error
                     <= self.transport_tolerance
-                and observed_horizontal_error <= 0.015
-                and vertical_error <= 0.025
-                and observed_base is not None
+
+                and observed_horizontal_error
+                    <= 0.015
+
+                and vertical_error
+                    <= 0.025
+
                 and abs(
-                    observed_base[2] - self.clearance_z
+                    observed_base[2]
+                    - self.clearance_z
                 ) <= 0.025
             ):
 
@@ -1229,20 +1522,12 @@ class ManipulationStages:
                 obj[2] - goal[2]
             )
 
-            observed_horizontal_error = (
-                np.linalg.norm(
-                    observed_base[:2] - goal[:2]
-                )
-                if observed_base is not None
-                else np.inf
+            observed_horizontal_error = np.linalg.norm(
+                observed_base[:2] - goal[:2]
             )
 
-            observed_vertical_error = (
-                abs(
-                    observed_base[2] - goal[2]
-                )
-                if observed_base is not None
-                else np.inf
+            observed_vertical_error = abs(
+                observed_base[2] - goal[2]
             )
 
             print(
@@ -1265,17 +1550,16 @@ class ManipulationStages:
                 observed_vertical_error * 1000
             )
 
-            # Do not release based solely on belief.
-            # A current valid 3D observation must agree.
-
             if (
-                observed_base is not None
-                and belief_horizontal_error
+                belief_horizontal_error
                     <= self.placement_tolerance
+
                 and observed_horizontal_error
                     <= self.placement_tolerance
+
                 and belief_vertical_error
                     <= self.vertical_placement_tolerance
+
                 and observed_vertical_error
                     <= self.vertical_placement_tolerance
             ):
@@ -1310,10 +1594,10 @@ class ManipulationStages:
 
 
 # ============================================================
-# MAIN CLOSED-LOOP EXPERIMENT
+# COMMAND-LINE CONFIGURATION
 # ============================================================
 
-def main():
+def parse_arguments():
 
     parser = argparse.ArgumentParser()
 
@@ -1348,6 +1632,15 @@ def main():
             "belief"
         ],
         default="belief"
+    )
+
+    parser.add_argument(
+        "--planner",
+        choices=[
+            "beam",
+            "pomdp"
+        ],
+        default="beam"
     )
 
     parser.add_argument(
@@ -1392,13 +1685,186 @@ def main():
         default=None
     )
 
+    # ========================================================
+    # PREDICTION-ONLY CONFIGURATION
+    # ========================================================
+
+    parser.add_argument(
+        "--max-prediction-steps",
+        type=int,
+        default=3
+    )
+
+    parser.add_argument(
+        "--max-blind-uncertainty",
+        type=float,
+        default=0.030
+    )
+
+    parser.add_argument(
+        "--blind-action-scale",
+        type=float,
+        default=0.2
+    )
+
+    # ========================================================
+    # ADAPTIVE BELIEF CONFIGURATION
+    # ========================================================
+
+    parser.add_argument(
+        "--belief-filter",
+        choices=[
+            "original",
+            "adaptive"
+        ],
+        default="adaptive"
+    )
+
+    parser.add_argument(
+        "--proprioception-weight",
+        type=float,
+        default=0.7
+    )
+
+    # ========================================================
+    # POMDP CONFIGURATION
+    # ========================================================
+
+    parser.add_argument(
+        "--pomdp-observation-samples",
+        type=int,
+        default=3
+    )
+
+    parser.add_argument(
+        "--pomdp-missing-probability",
+        type=float,
+        default=0.3
+    )
+
+    parser.add_argument(
+        "--pomdp-max-evaluations",
+        type=int,
+        default=64
+    )
+
+    parser.add_argument(
+        "--pomdp-uncertainty-weight",
+        type=float,
+        default=0.1
+    )
+
     args = parser.parse_args()
 
-    if args.observation_std < 0.005:
+    # ========================================================
+    # VALIDATION
+    # ========================================================
 
+    if (
+        not np.isfinite(args.process_std)
+        or args.process_std < 0
+    ):
+        parser.error(
+            "Invalid process standard deviation"
+        )
+
+    if (
+        not np.isfinite(args.observation_std)
+        or args.observation_std < 0.005
+    ):
         parser.error(
             "--observation-std must be at least 0.005"
         )
+
+    if args.max_prediction_steps < 0:
+        parser.error(
+            "--max-prediction-steps must be non-negative"
+        )
+
+    if (
+        not np.isfinite(args.max_blind_uncertainty)
+        or args.max_blind_uncertainty <= 0
+    ):
+        parser.error(
+            "Invalid blind uncertainty threshold"
+        )
+
+    if not 0 < args.blind_action_scale <= 0.2:
+        parser.error(
+            "Blind action scale must be in (0, 0.2]"
+        )
+
+    if not 0.0 <= args.proprioception_weight <= 1.0:
+        parser.error(
+            "Invalid proprioception weight"
+        )
+
+    if args.steps < 1:
+        parser.error(
+            "--steps must be positive"
+        )
+
+    if not 1 <= args.horizon <= 10:
+        parser.error(
+            "--horizon must be between 1 and 10"
+        )
+
+    if args.beam_width < 1:
+        parser.error(
+            "--beam-width must be positive"
+        )
+
+    if (
+        not np.isfinite(args.risk_weight)
+        or args.risk_weight < 0
+    ):
+        parser.error(
+            "Invalid risk weight"
+        )
+
+    if (
+        args.planner == "pomdp"
+        and args.mode != "belief"
+    ):
+        parser.error(
+            "POMDP requires --mode belief"
+        )
+
+    if args.pomdp_observation_samples < 1:
+        parser.error(
+            "Invalid POMDP observation sample count"
+        )
+
+    if not 0 <= args.pomdp_missing_probability <= 1:
+        parser.error(
+            "Invalid POMDP missing probability"
+        )
+
+    if args.pomdp_max_evaluations < 1:
+        parser.error(
+            "Invalid POMDP evaluation budget"
+        )
+
+    if (
+        not np.isfinite(
+            args.pomdp_uncertainty_weight
+        )
+        or args.pomdp_uncertainty_weight < 0
+    ):
+        parser.error(
+            "Invalid POMDP uncertainty weight"
+        )
+
+    return args
+
+
+# ============================================================
+# MAIN CLOSED-LOOP EXPERIMENT
+# ============================================================
+
+def main():
+
+    args = parse_arguments()
 
     setup_environment()
 
@@ -1409,16 +1875,22 @@ def main():
     simulator = Simulator(args)
 
     model = None
-
     belief = None
-
     stages = None
-
     goal_world = None
 
     history = []
 
     initial_localization = {}
+
+    scene_memory = SceneMemory()
+
+    missing_observation_steps = 0
+    prediction_only_steps = 0
+    prediction_only_motion_steps = 0
+    missing_observation_hold_steps = 0
+
+    consecutive_missing = 0
 
     task_success = False
 
@@ -1431,22 +1903,19 @@ def main():
         with tempfile.TemporaryDirectory() as tmp:
 
             observation_path = (
-                Path(tmp)
-                / "observation.npz"
+                Path(tmp) / "observation.npz"
             )
 
             sample, object_points, observation = (
-                simulator.observe(
-                    observation_path
-                )
+                simulator.observe(observation_path)
             )
 
-            # ================================================
-            # INITIALIZE 3D GEOMETRY-AWARE MANIPULATION
-            # ================================================
+            # =================================================
+            # INITIALIZATION
+            # =================================================
 
-            observed_base = (
-                get_valid_bowl_base(observation)
+            observed_base = get_valid_bowl_base(
+                observation
             )
 
             plate_centroid = observation.get(
@@ -1506,6 +1975,20 @@ def main():
 
             print("-" * 60)
 
+            print("Mode:", args.mode)
+
+            print("Planner:", args.planner)
+
+            print(
+                "Belief filter:",
+                args.belief_filter
+            )
+
+            print(
+                "Proprioception weight:",
+                args.proprioception_weight
+            )
+
             print(
                 "Initial bowl base:",
                 observed_base
@@ -1552,21 +2035,51 @@ def main():
             )
 
             print(
-                "Action scales:",
-                {
-                    "coarse": COARSE_SCALE,
-                    "fine": FINE_SCALE,
-                    "precision": PRECISION_SCALE
-                }
+                "Max prediction-only steps:",
+                args.max_prediction_steps
             )
+
+            print(
+                "Max blind uncertainty (mm):",
+                args.max_blind_uncertainty * 1000
+            )
+
+            print(
+                "Blind action scale:",
+                args.blind_action_scale
+            )
+
+            if args.planner == "pomdp":
+
+                print("\nPOMDP CONFIGURATION")
+
+                print(
+                    "Observation samples:",
+                    args.pomdp_observation_samples
+                )
+
+                print(
+                    "Missing observation probability:",
+                    args.pomdp_missing_probability
+                )
+
+                print(
+                    "Max transition evaluations:",
+                    args.pomdp_max_evaluations
+                )
+
+                print(
+                    "Belief uncertainty weight:",
+                    args.pomdp_uncertainty_weight
+                )
 
             print_localization_metrics(
                 observation
             )
 
-            # ================================================
+            # =================================================
             # CLOSED-LOOP MANIPULATION
-            # ================================================
+            # =================================================
 
             for step in range(args.steps):
 
@@ -1578,12 +2091,10 @@ def main():
                 )
 
                 print("Mode:", args.mode)
-
+                print("Planner:", args.planner)
                 print("Stage:", stages.stage)
 
-                if observation.get(
-                    "task_success"
-                ) is True:
+                if observation.get("task_success") is True:
 
                     task_success = True
 
@@ -1595,14 +2106,47 @@ def main():
 
                     break
 
-                observed_base = (
-                    get_valid_bowl_base(observation)
+                observed_base = get_valid_bowl_base(
+                    observation
                 )
 
                 position_estimate = (
                     belief.mean
                     if belief is not None
                     else observed_base
+                )
+
+                observation_index = observation.get(
+                    "observation_index",
+                    step
+                )
+
+                dropout_active = bool(
+                    observation.get(
+                        "dropout_active",
+                        False
+                    )
+                )
+
+                observation_missing = (
+                    observed_base is None
+                    or len(object_points) == 0
+                    or dropout_active
+                )
+
+                print(
+                    "Observation index:",
+                    observation_index
+                )
+
+                print(
+                    "Dropout active:",
+                    dropout_active
+                )
+
+                print(
+                    "Visible object points:",
+                    len(object_points)
                 )
 
                 if belief is not None:
@@ -1617,14 +2161,39 @@ def main():
                         belief.uncertainty * 1000
                     )
 
-                print(
-                    "Visible object points:",
-                    len(object_points)
-                )
+                # =============================================
+                # UPDATE SCENE MEMORY
+                # =============================================
 
-                # ============================================
+                if observation_missing:
+
+                    consecutive_missing += 1
+
+                    missing_observation_steps += 1
+
+                    scene_memory.mark_missing()
+
+                    print(
+                        "Consecutive missing observations:",
+                        consecutive_missing
+                    )
+
+                else:
+
+                    consecutive_missing = 0
+
+                    if args.mode == "belief":
+
+                        scene_memory.update(
+                            sample=sample,
+                            object_points=object_points,
+                            object_base=observed_base,
+                            observation_index=observation_index
+                        )
+
+                # =============================================
                 # SELECT MANIPULATION STAGE
-                # ============================================
+                # =============================================
 
                 forced_action, goal_world = (
                     stages.select(
@@ -1659,15 +2228,90 @@ def main():
 
                 current_stage = stages.stage
 
-                # ============================================
-                # ADAPTIVE ACTION SCALE
-                # ============================================
-
                 action_scale = select_action_scale(
                     stage=current_stage,
                     position_estimate=position_estimate,
                     goal_world=goal_world
                 )
+
+                # =============================================
+                # PREPARE PLANNING INPUT
+                # =============================================
+
+                planning_sample = sample
+
+                planning_object_points = object_points
+
+                planning_base = observed_base
+
+                prediction_only = False
+
+                recovery_reason = None
+
+                cached_observation_index = None
+
+                belief_uncertainty_before_action = (
+                    float(belief.uncertainty)
+                    if belief is not None
+                    else None
+                )
+
+                if observation_missing:
+
+                    can_recover, recovery_reason = (
+                        can_plan_without_observation(
+                            belief=belief,
+                            scene_memory=scene_memory,
+                            stage=current_stage,
+                            args=args
+                        )
+                    )
+
+                    if can_recover:
+
+                        planning_base = np.asarray(
+                            belief.mean,
+                            dtype=np.float64
+                        ).copy()
+
+                        (
+                            planning_sample,
+                            planning_object_points
+                        ) = scene_memory.reconstruct(
+                            current_sample=sample,
+                            predicted_base=planning_base
+                        )
+
+                        prediction_only = True
+
+                        cached_observation_index = (
+                            scene_memory.observation_index
+                        )
+
+                        forced_action = None
+
+                        action_scale = min(
+                            action_scale,
+                            args.blind_action_scale
+                        )
+
+                        print(
+                            "PREDICTION-ONLY PLANNING"
+                        )
+
+                        print(
+                            "Predicted bowl base:",
+                            planning_base
+                        )
+
+                    else:
+
+                        forced_action = "hold"
+
+                        print(
+                            "Holding during missing observation:",
+                            recovery_reason
+                        )
 
                 print(
                     "Active stage:",
@@ -1684,16 +2328,6 @@ def main():
                     goal_world
                 )
 
-                if position_estimate is not None:
-
-                    print(
-                        "Estimated goal distance (mm):",
-                        np.linalg.norm(
-                            position_estimate
-                            - goal_world
-                        ) * 1000
-                    )
-
                 metrics = {}
 
                 predicted_motion = np.zeros(
@@ -1703,44 +2337,28 @@ def main():
 
                 prediction_available = False
 
-                # ============================================
+                # =============================================
                 # POINTWORLD ACTION EVALUATION
-                # ============================================
+                # =============================================
 
                 if (
-                    len(object_points) == 0
-                    or observed_base is None
+                    observation_missing
+                    and not prediction_only
                 ):
 
-                    # Invalid geometry is treated as
-                    # a missing measurement, never replaced
-                    # with a biased visible centroid.
+                    action = "hold"
 
-                    if (
-                        current_stage == "RELEASE"
-                        and forced_action is not None
-                    ):
+                elif (
+                    planning_base is None
+                    or len(planning_object_points) == 0
+                ):
 
-                        action = forced_action
-
-                        print(
-                            "Completing release without "
-                            "a current bowl measurement"
-                        )
-
-                    else:
-
-                        action = "hold"
-
-                        print(
-                            "3D bowl localization unavailable; "
-                            "holding"
-                        )
+                    action = "hold"
 
                 else:
 
                     builder = PointWorldBatchBuilder(
-                        observation=sample,
+                        observation=planning_sample,
                         args=model_args,
                         device="cuda:0",
                         step_size=0.005,
@@ -1770,7 +2388,7 @@ def main():
 
                     point_mask = get_object_mask(
                         reference,
-                        object_points,
+                        planning_object_points,
                         shift
                     )
 
@@ -1781,16 +2399,13 @@ def main():
 
                     if not point_mask.any():
 
-                        action = (
-                            forced_action
-                            if (
-                                current_stage == "RELEASE"
-                                and forced_action is not None
-                            )
-                            else "hold"
-                        )
+                        action = "hold"
 
                     else:
+
+                        # =====================================
+                        # SELECT BEAM OR POMDP
+                        # =====================================
 
                         (
                             action,
@@ -1805,19 +2420,134 @@ def main():
                             shift=shift,
                             belief=belief,
                             args=args,
-                            object_center_world=observed_base,
-                            forced_action=forced_action
+                            object_center_world=planning_base,
+                            forced_action=forced_action,
+                            current_stage=current_stage,
+                            currently_visible=(
+                                not observation_missing
+                            )
                         )
 
                         prediction_available = bool(
                             metrics
                         )
 
-                # ============================================
-                # EXECUTE SCALED ACTION
-                # ============================================
+                        # =====================================
+                        # BLIND MOTION RESTRICTIONS
+                        # =====================================
+
+                        if prediction_only:
+
+                            allowed_actions = (
+                                "forward",
+                                "backward",
+                                "left",
+                                "right",
+                                "hold"
+                            )
+
+                            if action not in allowed_actions:
+
+                                print(
+                                    "Rejected blind action:",
+                                    action
+                                )
+
+                                (
+                                    action,
+                                    predicted_motion,
+                                    metrics
+                                ) = plan_action(
+                                    model=model,
+                                    builder=builder,
+                                    reference=reference,
+                                    point_mask=point_mask,
+                                    goal_world=goal_world,
+                                    shift=shift,
+                                    belief=belief,
+                                    args=args,
+                                    object_center_world=planning_base,
+                                    forced_action="hold",
+                                    current_stage=current_stage,
+                                    currently_visible=False
+                                )
+
+                                prediction_available = bool(
+                                    metrics
+                                )
+
+                # =============================================
+                # FINAL EXECUTION GUARDS
+                # =============================================
+
+                if not np.isfinite(
+                    predicted_motion
+                ).all():
+
+                    action = "hold"
+
+                    predicted_motion = np.zeros(
+                        3,
+                        dtype=np.float32
+                    )
+
+                    metrics = {}
+
+                    prediction_available = False
+
+                if (
+                    observation_missing
+                    and action in (
+                        "release",
+                        "grasp",
+                        "down",
+                        "up"
+                    )
+                ):
+
+                    action = "hold"
+
+                    predicted_motion = np.zeros(
+                        3,
+                        dtype=np.float32
+                    )
+
+                    metrics = {}
+
+                    prediction_available = False
+
+                if prediction_only and prediction_available:
+
+                    prediction_only_steps += 1
+
+                    if action != "hold":
+
+                        prediction_only_motion_steps += 1
+
+                if observation_missing and action == "hold":
+
+                    missing_observation_hold_steps += 1
+
+                planner_used = metrics.get(
+                    "planner",
+                    "none"
+                )
+
+                # =============================================
+                # EXECUTE ACTION
+                # =============================================
 
                 print("\nExecuting:", action)
+
+                print(
+                    "Planner used:",
+                    planner_used
+                )
+
+                print(
+                    "Prediction-only:",
+                    prediction_only
+                )
 
                 print(
                     "Execution scale:",
@@ -1832,7 +2562,7 @@ def main():
                 actual_robot_motion = np.asarray(
                     execution["actual_displacement"],
                     dtype=np.float64
-                )
+                ).reshape(3)
 
                 print(
                     "Actual robot displacement (mm):",
@@ -1846,22 +2576,30 @@ def main():
 
                 print(
                     "Gripper opening:",
-                    execution.get(
-                        "gripper_opening"
-                    )
+                    execution.get("gripper_opening")
                 )
 
-                # ============================================
-                # BELIEF PREDICTION
-                # ============================================
+                # =============================================
+                # ADAPTIVE BELIEF PREDICTION
+                # =============================================
 
                 belief_motion = np.asarray(
                     predicted_motion,
                     dtype=np.float32
                 ).copy()
 
-                # Existing stationary-hold consistency
-                # heuristic from Experiment 3.
+                prediction_diagnostics = None
+                update_diagnostics = None
+
+                prior_mean = None
+                prior_uncertainty = None
+                prior_error = None
+
+                grasp_assumed = False
+
+                motion_source = "none"
+
+                adaptive_active = False
 
                 if (
                     action == "hold"
@@ -1878,14 +2616,171 @@ def main():
 
                 if belief is not None:
 
-                    belief.predict(
-                        displacement=belief_motion,
-                        process_std=args.process_std
+                    adaptive_active = (
+                        args.belief_filter == "adaptive"
+                        and observation_missing
                     )
 
-                # ============================================
+                    gripper_opening = float(
+                        execution.get(
+                            "gripper_opening",
+                            1.0
+                        )
+                    )
+
+                    grasp_assumed = (
+                        current_stage == "TRANSPORT"
+
+                        and action not in (
+                            "release",
+                            "grasp"
+                        )
+
+                        and np.isfinite(
+                            gripper_opening
+                        )
+
+                        and gripper_opening < 0.70
+                    )
+
+                    if adaptive_active:
+
+                        motion_input = (
+                            belief_motion.copy()
+                        )
+
+                        weight = (
+                            args.proprioception_weight
+                        )
+
+                        if (
+                            not prediction_available
+                            and grasp_assumed
+                        ):
+
+                            weight = 1.0
+
+                        belief.predict(
+                            displacement=motion_input,
+                            process_std=args.process_std,
+                            gripper_displacement=(
+                                actual_robot_motion
+                            ),
+                            grasped=grasp_assumed,
+                            missing_steps=consecutive_missing,
+                            proprioception_weight=weight
+                        )
+
+                    else:
+
+                        belief.predict(
+                            displacement=belief_motion,
+                            process_std=args.process_std
+                        )
+
+                    prediction_diagnostics = (
+                        copy.deepcopy(
+                            belief.last_prediction
+                        )
+                    )
+
+                    belief_motion = np.asarray(
+                        prediction_diagnostics[
+                            "fused_motion"
+                        ],
+                        dtype=np.float64
+                    )
+
+                    if prediction_diagnostics[
+                        "proprioception_used"
+                    ]:
+
+                        if (
+                            prediction_diagnostics[
+                                "proprioception_weight"
+                            ] == 1.0
+                        ):
+
+                            motion_source = (
+                                "proprioception"
+                            )
+
+                        else:
+
+                            motion_source = (
+                                "pointworld_proprioception"
+                            )
+
+                    else:
+
+                        motion_source = (
+                            "pointworld"
+                            if prediction_available
+                            else "zero_motion"
+                        )
+
+                    prior_mean = belief.mean.copy()
+
+                    prior_uncertainty = float(
+                        belief.uncertainty
+                    )
+
+                    print(
+                        "Belief filter:",
+                        args.belief_filter
+                    )
+
+                    print(
+                        "Adaptive prediction active:",
+                        adaptive_active
+                    )
+
+                    print(
+                        "Grasp assumed:",
+                        grasp_assumed
+                    )
+
+                    print(
+                        "Belief motion source:",
+                        motion_source
+                    )
+
+                    print(
+                        "Proprioception used:",
+                        prediction_diagnostics[
+                            "proprioception_used"
+                        ]
+                    )
+
+                    print(
+                        "Fused object motion (mm):",
+                        belief_motion * 1000
+                    )
+
+                    print(
+                        "Effective process std (mm):",
+                        np.asarray(
+                            prediction_diagnostics[
+                                "effective_process_std"
+                            ]
+                        ) * 1000
+                    )
+
+                    print(
+                        "Motion disagreement (mm):",
+                        prediction_diagnostics[
+                            "motion_disagreement_norm"
+                        ] * 1000
+                    )
+
+                    print(
+                        "Prior uncertainty (mm):",
+                        prior_uncertainty * 1000
+                    )
+
+                # =============================================
                 # RECEIVE NEXT OBSERVATION
-                # ============================================
+                # =============================================
 
                 (
                     sample,
@@ -1895,13 +2790,13 @@ def main():
                     observation_path
                 )
 
-                next_base = (
-                    get_valid_bowl_base(observation)
+                next_base = get_valid_bowl_base(
+                    observation
                 )
 
-                # ============================================
-                # GEOMETRY-AWARE BELIEF CORRECTION
-                # ============================================
+                # =============================================
+                # ADAPTIVE BELIEF CORRECTION
+                # =============================================
 
                 effective_observation_std = (
                     get_observation_std(
@@ -1912,37 +2807,103 @@ def main():
 
                 measurement_used = False
 
+                observation_recovered = (
+                    observation_missing
+                    and next_base is not None
+                    and effective_observation_std is not None
+                )
+
+                recovery_innovation = None
+
                 if (
                     belief is not None
                     and next_base is not None
-                    and effective_observation_std
-                        is not None
+                    and effective_observation_std is not None
                 ):
+
+                    if observation_recovered:
+
+                        recovery_innovation = float(
+                            np.linalg.norm(
+                                next_base - belief.mean
+                            )
+                        )
+
+                        print(
+                            "OBSERVATION RECOVERED"
+                        )
+
+                        print(
+                            "Recovery innovation (mm):",
+                            recovery_innovation * 1000
+                        )
+
+                    recovering = (
+                        args.belief_filter == "adaptive"
+                        and observation_recovered
+                    )
 
                     belief.update(
                         observation=next_base,
                         observation_std=(
                             effective_observation_std
-                        )
+                        ),
+                        recovering=recovering
                     )
 
                     measurement_used = True
+
+                    update_diagnostics = (
+                        copy.deepcopy(
+                            belief.last_update
+                        )
+                    )
 
                     print(
                         "Effective observation std (mm):",
                         effective_observation_std * 1000
                     )
 
+                    print(
+                        "Normalized innovation:",
+                        update_diagnostics[
+                            "normalized_innovation"
+                        ]
+                    )
+
+                    print(
+                        "Particle recovery used:",
+                        update_diagnostics[
+                            "recovery_used"
+                        ]
+                    )
+
+                    print(
+                        "Injected particles:",
+                        update_diagnostics[
+                            "injected_particles"
+                        ]
+                    )
+
                 elif belief is not None:
 
                     print(
-                        "Invalid 3D measurement; "
-                        "prediction-only belief"
+                        "Prediction-only belief update; "
+                        "no measurement available"
                     )
 
-                # ============================================
-                # OBSERVED MOTION AND GOAL DISTANCE
-                # ============================================
+                if (
+                    observation_recovered
+                    and belief is None
+                ):
+
+                    print(
+                        "OBSERVATION RECOVERED"
+                    )
+
+                # =============================================
+                # OBSERVED MOTION
+                # =============================================
 
                 measured_distance = None
 
@@ -1956,35 +2917,31 @@ def main():
 
                     measured_distance = float(
                         np.linalg.norm(
-                            next_base
-                            - goal_world
+                            next_base - goal_world
                         )
                     )
 
                     measured_horizontal_distance = float(
                         np.linalg.norm(
-                            next_base[:2]
-                            - goal_world[:2]
+                            next_base[:2] - goal_world[:2]
                         )
                     )
 
                     measured_vertical_distance = float(
                         abs(
-                            next_base[2]
-                            - goal_world[2]
+                            next_base[2] - goal_world[2]
                         )
                     )
 
                     if observed_base is not None:
 
                         actual_object_motion = (
-                            next_base
-                            - observed_base
+                            next_base - observed_base
                         ).tolist()
 
-                # ============================================
+                # =============================================
                 # GROUND-TRUTH EVALUATION ONLY
-                # ============================================
+                # =============================================
 
                 localization = (
                     get_localization_metrics(
@@ -1996,18 +2953,15 @@ def main():
                     observation
                 )
 
-                true_object_position = (
-                    observation.get(
-                        "true_object_position"
-                    )
+                true_object_position = observation.get(
+                    "true_object_position"
                 )
 
                 belief_body_origin_error = None
-
                 belief_vertical_error = None
+                belief_3d_error = None
 
                 geometry_vertical_error = None
-
                 geometry_3d_error = None
 
                 if true_object_position is not None:
@@ -2016,6 +2970,20 @@ def main():
                         true_object_position,
                         dtype=np.float64
                     )
+
+                    if prior_mean is not None:
+
+                        prior_error = float(
+                            np.linalg.norm(
+                                prior_mean
+                                - true_position
+                            )
+                        )
+
+                        print(
+                            "Belief prior error (mm):",
+                            prior_error * 1000
+                        )
 
                     if next_base is not None:
 
@@ -2059,6 +3027,13 @@ def main():
                             )
                         )
 
+                        belief_3d_error = float(
+                            np.linalg.norm(
+                                belief.mean
+                                - true_position
+                            )
+                        )
+
                         print(
                             "Belief horizontal error (mm):",
                             belief_body_origin_error * 1000
@@ -2069,18 +3044,19 @@ def main():
                             belief_vertical_error * 1000
                         )
 
-                # Simulator ground-truth position and
-                # orientation are never passed to the
-                # action planner or belief update.
+                        print(
+                            "Belief 3D error (mm):",
+                            belief_3d_error * 1000
+                        )
 
                 task_success = bool(
                     observation.get("task_success")
                     or execution.get("task_success")
                 )
 
-                # ============================================
+                # =============================================
                 # EXPERIMENT LOGGING
-                # ============================================
+                # =============================================
 
                 history.append({
 
@@ -2099,8 +3075,55 @@ def main():
                     "forced_action":
                         forced_action,
 
+                    "planner_requested":
+                        args.planner,
+
+                    "planner_used":
+                        planner_used,
+
                     "goal_world":
                         goal_world.tolist(),
+
+                    "belief_filter":
+                        args.belief_filter,
+
+                    "adaptive_prediction_active":
+                        adaptive_active,
+
+                    "planning_observation_index":
+                        observation_index,
+
+                    "planning_dropout_active":
+                        dropout_active,
+
+                    "planning_observation_missing":
+                        observation_missing,
+
+                    "consecutive_missing_observations":
+                        consecutive_missing,
+
+                    "prediction_only":
+                        prediction_only,
+
+                    "recovery_reason":
+                        recovery_reason,
+
+                    "cached_observation_index":
+                        cached_observation_index,
+
+                    "planning_base":
+                        planning_base.tolist()
+                        if planning_base is not None
+                        else None,
+
+                    "belief_uncertainty_before_action":
+                        belief_uncertainty_before_action,
+
+                    "observation_recovered":
+                        observation_recovered,
+
+                    "recovery_innovation":
+                        recovery_innovation,
 
                     "prediction_available":
                         prediction_available,
@@ -2110,6 +3133,38 @@ def main():
 
                     "belief_prediction_motion":
                         belief_motion.tolist(),
+
+                    "belief_motion_source":
+                        motion_source,
+
+                    "actual_robot_motion":
+                        actual_robot_motion.tolist(),
+
+                    "grasp_assumed":
+                        bool(grasp_assumed),
+
+                    "belief_prediction_diagnostics":
+                        prediction_diagnostics,
+
+                    "belief_update_diagnostics":
+                        update_diagnostics,
+
+                    "belief_prior_mean":
+                        prior_mean.tolist()
+                        if prior_mean is not None
+                        else None,
+
+                    "belief_prior_uncertainty":
+                        prior_uncertainty,
+
+                    "belief_prior_3d_error":
+                        prior_error,
+
+                    "belief_error_before_correction":
+                        prior_error,
+
+                    "belief_error_after_correction":
+                        belief_3d_error,
 
                     "observed_object_motion":
                         actual_object_motion,
@@ -2164,6 +3219,9 @@ def main():
                     "belief_vertical_error":
                         belief_vertical_error,
 
+                    "belief_3d_error":
+                        belief_3d_error,
+
                     "geometry_vertical_error":
                         geometry_vertical_error,
 
@@ -2182,9 +3240,9 @@ def main():
                     **localization
                 })
 
-                # ============================================
-                # OFFICIAL TASK SUCCESS
-                # ============================================
+                # =============================================
+                # TERMINATION
+                # =============================================
 
                 if task_success:
 
@@ -2220,9 +3278,9 @@ def main():
 
                     break
 
-        # ====================================================
+        # =====================================================
         # SAVE EXPERIMENT RESULTS
-        # ====================================================
+        # =====================================================
 
         output_dir = (
             ROOT / "outputs/planning"
@@ -2243,6 +3301,69 @@ def main():
             "%Y%m%d_%H%M%S_%f"
         )
 
+        corruption = simulator.corruption
+
+        noise_std_mm = float(
+            corruption.get(
+                "noise_std_mm",
+                0.0
+            )
+        )
+
+        dropout_start = int(
+            corruption.get(
+                "dropout_start",
+                25
+            )
+        )
+
+        dropout_duration = int(
+            corruption.get(
+                "dropout_duration",
+                0
+            )
+        )
+
+        corruption_seed = int(
+            corruption.get(
+                "seed",
+                42
+            )
+        )
+
+        noise_tag = (
+            f"_noise{noise_std_mm:g}mm"
+            if noise_std_mm > 0
+            else ""
+        )
+
+        dropout_tag = (
+            f"_dropout{dropout_start}x{dropout_duration}"
+            if dropout_duration > 0
+            else ""
+        )
+
+        seed_tag = (
+            f"_seed{corruption_seed}"
+            if (
+                noise_std_mm > 0
+                or dropout_duration > 0
+            )
+            else ""
+        )
+
+        filter_tag = (
+            f"_{args.belief_filter}"
+            if args.mode == "belief"
+            else ""
+        )
+
+        planner_tag = (
+            "_pomdp"
+            if args.planner == "pomdp"
+            else ""
+        )
+
         output_path = (
             output_dir
             / (
@@ -2251,63 +3372,370 @@ def main():
                 f"_task{args.task_id}"
                 f"_demo{args.demo_id}"
                 f"_frame{args.start_frame}"
+                f"{noise_tag}"
+                f"{dropout_tag}"
+                f"{seed_tag}"
+                f"{filter_tag}"
+                f"{planner_tag}"
                 f"_{timestamp}.json"
             )
         )
 
+        # =====================================================
+        # DROPOUT-SPECIFIC METRICS
+        # =====================================================
+
+        dropout_history = [
+
+            h for h in history
+
+            if h.get(
+                "planning_dropout_active",
+                False
+            )
+        ]
+
+        dropout_prior_errors = [
+
+            h["belief_prior_3d_error"]
+
+            for h in dropout_history
+
+            if h.get(
+                "belief_prior_3d_error"
+            ) is not None
+        ]
+
+        dropout_prior_uncertainties = [
+
+            h["belief_prior_uncertainty"]
+
+            for h in dropout_history
+
+            if h.get(
+                "belief_prior_uncertainty"
+            ) is not None
+        ]
+
+        proprioception_steps = sum(
+
+            bool(
+                (
+                    h.get(
+                        "belief_prediction_diagnostics"
+                    ) or {}
+                ).get(
+                    "proprioception_used",
+                    False
+                )
+            )
+
+            for h in dropout_history
+        )
+
+        recovery_steps = sum(
+
+            bool(
+                (
+                    h.get(
+                        "belief_update_diagnostics"
+                    ) or {}
+                ).get(
+                    "recovery_used",
+                    False
+                )
+            )
+
+            for h in history
+        )
+
+        peak_dropout_prior_error = (
+            max(dropout_prior_errors)
+            if dropout_prior_errors
+            else None
+        )
+
+        mean_dropout_prior_error = (
+            float(
+                np.mean(dropout_prior_errors)
+            )
+            if dropout_prior_errors
+            else None
+        )
+
+        peak_dropout_prior_uncertainty = (
+            max(dropout_prior_uncertainties)
+            if dropout_prior_uncertainties
+            else None
+        )
+
+        # =====================================================
+        # POMDP-SPECIFIC METRICS
+        # =====================================================
+
+        pomdp_history = [
+
+            h for h in history
+
+            if h.get("planner_used")
+                == "scenario_pomdp"
+        ]
+
+        pomdp_latencies = [
+
+            h["planning_metrics"][
+                "planning_latency"
+            ]
+
+            for h in pomdp_history
+
+            if h["planning_metrics"].get(
+                "planning_latency"
+            ) is not None
+        ]
+
+        pomdp_evaluations = [
+
+            h["planning_metrics"][
+                "transition_evaluations"
+            ]
+
+            for h in pomdp_history
+
+            if h["planning_metrics"].get(
+                "transition_evaluations"
+            ) is not None
+        ]
+
+        pomdp_belief_nodes = [
+
+            h["planning_metrics"][
+                "belief_nodes"
+            ]
+
+            for h in pomdp_history
+
+            if h["planning_metrics"].get(
+                "belief_nodes"
+            ) is not None
+        ]
+
+        pomdp_observation_branches = [
+
+            h["planning_metrics"][
+                "observation_branches"
+            ]
+
+            for h in pomdp_history
+
+            if h["planning_metrics"].get(
+                "observation_branches"
+            ) is not None
+        ]
+
+        contingent_policy_steps = 0
+
+        for h in pomdp_history:
+
+            policy = h["planning_metrics"].get(
+                "observation_policy",
+                []
+            )
+
+            future_actions = {
+
+                branch["next_action"]
+
+                for branch in policy
+
+                if branch.get(
+                    "next_action"
+                ) is not None
+            }
+
+            if len(future_actions) > 1:
+
+                contingent_policy_steps += 1
+
+        mean_pomdp_latency = (
+            float(np.mean(pomdp_latencies))
+            if pomdp_latencies
+            else None
+        )
+
+        mean_pomdp_evaluations = (
+            float(np.mean(pomdp_evaluations))
+            if pomdp_evaluations
+            else None
+        )
+
+        mean_pomdp_belief_nodes = (
+            float(np.mean(pomdp_belief_nodes))
+            if pomdp_belief_nodes
+            else None
+        )
+
+        mean_pomdp_observation_branches = (
+            float(
+                np.mean(
+                    pomdp_observation_branches
+                )
+            )
+            if pomdp_observation_branches
+            else None
+        )
+
+        pomdp_dropout_steps = sum(
+
+            bool(
+                h.get(
+                    "planning_dropout_active",
+                    False
+                )
+            )
+
+            for h in pomdp_history
+        )
+
+        # =====================================================
+        # FINAL RESULT
+        # =====================================================
+
+        result = {
+
+            "configuration":
+                vars(args),
+
+            "planner":
+                args.planner,
+
+            "belief_filter":
+                args.belief_filter,
+
+            "observation_corruption":
+                corruption,
+
+            "geometry_aware":
+                True,
+
+            "geometry_method":
+                "3d_bowl_surface_fit",
+
+            "object_reference":
+                "bowl_base",
+
+            "dropout_recovery_enabled":
+                args.mode == "belief",
+
+            "task_success":
+                task_success,
+
+            "final_stage":
+                stages.stage,
+
+            "termination_reason":
+                termination_reason,
+
+            "destination_plate":
+                stages.plate.tolist(),
+
+            "placement_height":
+                stages.placement_z,
+
+            "initial_localization":
+                initial_localization,
+
+            "goal_world":
+                goal_world.tolist()
+                if goal_world is not None
+                else None,
+
+            "executed_steps":
+                len(history),
+
+            "missing_observation_steps":
+                missing_observation_steps,
+
+            "prediction_only_steps":
+                prediction_only_steps,
+
+            "prediction_only_motion_steps":
+                prediction_only_motion_steps,
+
+            "missing_observation_hold_steps":
+                missing_observation_hold_steps,
+
+            "proprioception_steps":
+                proprioception_steps,
+
+            "particle_recovery_steps":
+                recovery_steps,
+
+            "peak_dropout_prior_error":
+                peak_dropout_prior_error,
+
+            "mean_dropout_prior_error":
+                mean_dropout_prior_error,
+
+            "peak_dropout_prior_uncertainty":
+                peak_dropout_prior_uncertainty,
+
+            "pomdp_steps":
+                len(pomdp_history),
+
+            "pomdp_dropout_steps":
+                pomdp_dropout_steps,
+
+            "contingent_policy_steps":
+                contingent_policy_steps,
+
+            "mean_pomdp_latency":
+                mean_pomdp_latency,
+
+            "mean_pomdp_evaluations":
+                mean_pomdp_evaluations,
+
+            "mean_pomdp_belief_nodes":
+                mean_pomdp_belief_nodes,
+
+            "mean_pomdp_observation_branches":
+                mean_pomdp_observation_branches,
+
+            "history":
+                history
+        }
+
         with open(output_path, "w") as f:
 
             json.dump(
-                {
-                    "configuration":
-                        vars(args),
-
-                    "geometry_aware":
-                        True,
-
-                    "geometry_method":
-                        "3d_bowl_surface_fit",
-
-                    "object_reference":
-                        "bowl_base",
-
-                    "task_success":
-                        task_success,
-
-                    "final_stage":
-                        stages.stage,
-
-                    "termination_reason":
-                        termination_reason,
-
-                    "destination_plate":
-                        stages.plate.tolist(),
-
-                    "placement_height":
-                        stages.placement_z,
-
-                    "initial_localization":
-                        initial_localization,
-
-                    "goal_world":
-                        goal_world.tolist()
-                        if goal_world is not None
-                        else None,
-
-                    "executed_steps":
-                        len(history),
-
-                    "history":
-                        history
-                },
+                result,
                 f,
                 indent=2
             )
+
+        # =====================================================
+        # FINAL TERMINAL SUMMARY
+        # =====================================================
 
         print("\n" + "=" * 60)
 
         print(
             "3D GEOMETRY-AWARE MANIPULATION FINISHED"
+        )
+
+        print(
+            "Mode:",
+            args.mode
+        )
+
+        print(
+            "Planner:",
+            args.planner
+        )
+
+        print(
+            "Belief filter:",
+            args.belief_filter
         )
 
         print(
@@ -2330,6 +3758,102 @@ def main():
             len(history)
         )
 
+        print(
+            "Missing observation steps:",
+            missing_observation_steps
+        )
+
+        print(
+            "Prediction-only steps:",
+            prediction_only_steps
+        )
+
+        print(
+            "Prediction-only motion steps:",
+            prediction_only_motion_steps
+        )
+
+        print(
+            "Missing observation hold steps:",
+            missing_observation_hold_steps
+        )
+
+        print(
+            "Proprioception steps:",
+            proprioception_steps
+        )
+
+        print(
+            "Particle recovery steps:",
+            recovery_steps
+        )
+
+        if peak_dropout_prior_error is not None:
+
+            print(
+                "Peak dropout prior belief error (mm):",
+                peak_dropout_prior_error * 1000
+            )
+
+        if mean_dropout_prior_error is not None:
+
+            print(
+                "Mean dropout prior belief error (mm):",
+                mean_dropout_prior_error * 1000
+            )
+
+        if peak_dropout_prior_uncertainty is not None:
+
+            print(
+                "Peak dropout prior uncertainty (mm):",
+                peak_dropout_prior_uncertainty * 1000
+            )
+
+        # =====================================================
+        # POMDP SUMMARY
+        # =====================================================
+
+        if args.planner == "pomdp":
+
+            print("\nPOMDP SUMMARY")
+
+            print("-" * 60)
+
+            print(
+                "POMDP steps:",
+                len(pomdp_history)
+            )
+
+            print(
+                "POMDP dropout steps:",
+                pomdp_dropout_steps
+            )
+
+            print(
+                "Contingent policy steps:",
+                contingent_policy_steps
+            )
+
+            print(
+                "Mean POMDP latency (s):",
+                mean_pomdp_latency
+            )
+
+            print(
+                "Mean POMDP evaluations:",
+                mean_pomdp_evaluations
+            )
+
+            print(
+                "Mean explored belief nodes:",
+                mean_pomdp_belief_nodes
+            )
+
+            print(
+                "Mean observation branches:",
+                mean_pomdp_observation_branches
+            )
+
         if history:
 
             final_error = history[-1].get(
@@ -2343,7 +3867,9 @@ def main():
                     final_error * 1000
                 )
 
-            print("\nFINAL LOCALIZATION METRICS")
+            print(
+                "\nFINAL LOCALIZATION METRICS"
+            )
 
             print_localization_metrics(
                 history[-1]

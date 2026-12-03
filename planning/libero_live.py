@@ -1,4 +1,4 @@
-"""Persistent LIBERO simulator for closed-loop planning."""
+"""Persistent LIBERO simulator with noise and observation dropout."""
 
 import os
 import sys
@@ -49,7 +49,6 @@ from robot_trajectory import (
 
 HORIZON = 10
 
-
 DIRECTIONS = {
     "forward":  [1, 0, 0],
     "backward": [-1, 0, 0],
@@ -70,6 +69,149 @@ def repeat_frames(array):
     )
 
 
+# ============================================================
+# CONTROLLED OBSERVATION CORRUPTION
+# ============================================================
+
+class ObservationCorruption:
+    """Controlled Gaussian noise and temporary object dropout."""
+
+    def __init__(
+        self,
+        noise_std_mm=0.0,
+        seed=42,
+        dropout_start=25,
+        dropout_duration=0
+    ):
+
+        self.noise_std_mm = float(noise_std_mm)
+
+        if (
+            not np.isfinite(self.noise_std_mm)
+            or self.noise_std_mm < 0
+        ):
+
+            raise ValueError(
+                "Invalid noise standard deviation"
+            )
+
+        self.noise_std = self.noise_std_mm / 1000.0
+
+        self.seed = int(seed)
+
+        self.dropout_start = int(dropout_start)
+
+        self.dropout_duration = int(dropout_duration)
+
+        if self.seed < 0:
+
+            raise ValueError("Invalid seed")
+
+        if self.dropout_start < 1:
+
+            raise ValueError(
+                "Dropout must occur after initialization"
+            )
+
+        if self.dropout_duration < 0:
+
+            raise ValueError("Invalid dropout duration")
+
+    def is_dropout_active(self, step_index):
+
+        return (
+            self.dropout_duration > 0
+            and self.dropout_start <= step_index
+            < self.dropout_start + self.dropout_duration
+        )
+
+    def apply(
+        self,
+        points,
+        step_index,
+        camera_index
+    ):
+
+        if self.noise_std == 0.0:
+
+            return points
+
+        seed_sequence = np.random.SeedSequence([
+            self.seed,
+            int(step_index),
+            int(camera_index)
+        ])
+
+        rng = np.random.default_rng(
+            seed_sequence
+        )
+
+        points = np.asarray(points)
+
+        noise = rng.normal(
+            loc=0.0,
+            scale=self.noise_std,
+            size=points.shape
+        )
+
+        return (
+            points.astype(np.float64) + noise
+        ).astype(points.dtype)
+
+    def configuration(self, step_index=None):
+
+        if self.dropout_duration > 0:
+
+            corruption_type = (
+                "gaussian_xyz_and_dropout"
+                if self.noise_std > 0
+                else "object_dropout"
+            )
+
+        else:
+
+            corruption_type = (
+                "gaussian_xyz"
+                if self.noise_std > 0
+                else "clean"
+            )
+
+        return {
+
+            "type":
+                corruption_type,
+
+            "noise_std_mm":
+                self.noise_std_mm,
+
+            "noise_std_m":
+                self.noise_std,
+
+            "seed":
+                self.seed,
+
+            "dropout_start":
+                self.dropout_start,
+
+            "dropout_duration":
+                self.dropout_duration,
+
+            "dropout_active":
+                self.is_dropout_active(step_index)
+                if step_index is not None
+                else False,
+
+            "observation_index":
+                int(step_index)
+                if step_index is not None
+                else None
+        }
+
+
+# ============================================================
+# PERSISTENT LIBERO SIMULATOR
+# ============================================================
+
 class LiveLIBERO:
 
     def __init__(
@@ -77,8 +219,19 @@ class LiveLIBERO:
         task_id,
         demo_id,
         start_frame,
-        object_name=None
+        object_name=None,
+        noise_std_mm=0.0,
+        corruption_seed=42,
+        dropout_start=25,
+        dropout_duration=0
     ):
+
+        self.corruption = ObservationCorruption(
+            noise_std_mm=noise_std_mm,
+            seed=corruption_seed,
+            dropout_start=dropout_start,
+            dropout_duration=dropout_duration
+        )
 
         task, dataset_path, bddl_path = (
             load_task(task_id)
@@ -102,6 +255,7 @@ class LiveLIBERO:
         )
 
         # Synchronize controller with restored state.
+
         self.env.env.sim.forward()
 
         controller = self.env.env.robots[0].controller
@@ -140,12 +294,18 @@ class LiveLIBERO:
         )
 
         # Persistent gripper command.
+
         self.gripper_command = (
             -1.0 if opening > 0.5 else 1.0
         )
 
         print("Task:", self.task)
         print("Initial opening:", opening)
+
+        print(
+            "Observation corruption:",
+            self.corruption.configuration()
+        )
 
         # ====================================================
         # UNIQUE EXPERIMENT IDENTIFIER
@@ -155,15 +315,31 @@ class LiveLIBERO:
             "%Y%m%d_%H%M%S_%f"
         )
 
+        noise_tag = (
+            f"_noise{self.corruption.noise_std_mm:g}mm"
+            f"_seed{self.corruption.seed}"
+            if self.corruption.noise_std > 0
+            else ""
+        )
+
+        dropout_tag = (
+            f"_dropout{self.corruption.dropout_start}"
+            f"x{self.corruption.dropout_duration}"
+            if self.corruption.dropout_duration > 0
+            else ""
+        )
+
         self.run_id = (
             f"robot_task{task_id}"
             f"_demo{demo_id}"
             f"_frame{start_frame}"
+            f"{noise_tag}"
+            f"{dropout_tag}"
             f"_{timestamp}"
         )
 
         # ====================================================
-        # POINT-CLOUD RECORDING
+        # GEOMETRY RECORDING
         # ====================================================
 
         self.geometry_dir = (
@@ -231,7 +407,6 @@ class LiveLIBERO:
         body_ids,
         gripper_position
     ):
-        """Select a visible movable body near the gripper."""
 
         sim = self.env.env.sim
 
@@ -257,7 +432,6 @@ class LiveLIBERO:
 
             else:
 
-                # Prefer bodies with free joints.
                 joint_count = int(
                     sim.model.body_jntnum[body_id]
                 )
@@ -314,7 +488,6 @@ class LiveLIBERO:
     # ========================================================
 
     def task_success(self):
-        """Check official LIBERO task success."""
 
         check = getattr(
             self.env,
@@ -345,7 +518,6 @@ class LiveLIBERO:
         points,
         body_ids
     ):
-        """Extract visible destination plate points."""
 
         sim = self.env.env.sim
 
@@ -409,7 +581,6 @@ class LiveLIBERO:
     # ========================================================
 
     def get_object_orientation(self):
-        """Measure orientation of the selected simulator body."""
 
         sim = self.env.env.sim
 
@@ -418,7 +589,6 @@ class LiveLIBERO:
             dtype=np.float64
         ).reshape(3, 3).copy()
 
-        # Assumes local Z corresponds to the upright bowl axis.
         object_axis = rotation[:, 2]
 
         vertical_axis = np.array(
@@ -444,7 +614,7 @@ class LiveLIBERO:
         return rotation, tilt_deg
 
     # ========================================================
-    # PERSISTENT GEOMETRY RECORDING — EVALUATION ONLY
+    # GEOMETRY RECORDING — EVALUATION ONLY
     # ========================================================
 
     def record_geometry(
@@ -461,10 +631,6 @@ class LiveLIBERO:
         object_geometry,
         plate_geometry
     ):
-        """Save observations for independent geometry analysis."""
-
-        # Reproduce the existing geometry.py rim candidate
-        # selection based on the upper 30% of observed points.
 
         finite_object_points = object_points[
             np.isfinite(object_points).all(axis=1)
@@ -511,15 +677,10 @@ class LiveLIBERO:
             / f"step_{self.step_index:04d}.npz"
         )
 
-        # Save separately from PointWorld's model inputs.
-        # Ground truth must never enter the planning batch.
-
         np.savez_compressed(
             output_path,
 
-            step=np.int32(
-                self.step_index
-            ),
+            step=np.int32(self.step_index),
 
             object_points=object_points,
 
@@ -572,6 +733,14 @@ class LiveLIBERO:
 
             plate_geometry_json=np.asarray(
                 json.dumps(plate_geometry)
+            ),
+
+            corruption_json=np.asarray(
+                json.dumps(
+                    self.corruption.configuration(
+                        self.step_index
+                    )
+                )
             )
         )
 
@@ -596,6 +765,18 @@ class LiveLIBERO:
                 self.robot
             )
         )
+
+        corruption_metadata = (
+            self.corruption.configuration(
+                self.step_index
+            )
+        )
+
+        dropout_active = (
+            corruption_metadata["dropout_active"]
+        )
+
+        removed_object_points = 0
 
         # ====================================================
         # ROBOT INPUT
@@ -695,16 +876,78 @@ class LiveLIBERO:
                     f"No scene points: {camera_name}"
                 )
 
-            all_points.append(points)
+            # =================================================
+            # GAUSSIAN POINT-CLOUD NOISE
+            # =================================================
 
-            all_body_ids.append(
+            points = self.corruption.apply(
+                points=points,
+                step_index=self.step_index,
+                camera_index=index
+            )
+
+            body_ids = np.asarray(
                 scene["body_ids"]
             )
+
+            colors = scene["colors"].astype(
+                np.uint8
+            )
+
+            # =================================================
+            # TEMPORARY OBJECT DROPOUT
+            # =================================================
+
+            if dropout_active:
+
+                if self.target_body is None:
+
+                    raise RuntimeError(
+                        "Dropout requires initialized object"
+                    )
+
+                # Remove bowl observations using simulator
+                # segmentation, without modifying physics.
+
+                keep_mask = (
+                    body_ids != self.target_body
+                )
+
+                removed_points = int(
+                    np.count_nonzero(~keep_mask)
+                )
+
+                removed_object_points += (
+                    removed_points
+                )
+
+                points = points[keep_mask]
+
+                normals = normals[keep_mask]
+
+                colors = colors[keep_mask]
+
+                body_ids = body_ids[keep_mask]
+
+                print(
+                    f"OBJECT DROPOUT: "
+                    f"step={self.step_index}, "
+                    f"camera={camera_name}, "
+                    f"removed_points={removed_points}"
+                )
+
+            all_points.append(points)
+
+            all_body_ids.append(body_ids)
 
             visible = np.ones(
                 len(points),
                 dtype=bool
             )
+
+            # Raw camera images are retained for compatibility.
+            # The dropout planner must not reconstruct bowl
+            # geometry from these current RGB-D images.
 
             camera_sample = {
 
@@ -717,9 +960,7 @@ class LiveLIBERO:
                 ),
 
                 "scene_colors": repeat_frames(
-                    scene["colors"].astype(
-                        np.uint8
-                    )
+                    colors
                 ),
 
                 "scene_visibility": repeat_frames(
@@ -753,7 +994,7 @@ class LiveLIBERO:
                 ] = value
 
         # ====================================================
-        # COMBINE SCENE POINT CLOUDS
+        # COMBINE CORRUPTED SCENE POINT CLOUDS
         # ====================================================
 
         points = np.concatenate(
@@ -780,6 +1021,56 @@ class LiveLIBERO:
         plate_points = self.observe_plate(
             points,
             body_ids
+        )
+
+        # ====================================================
+        # VERIFY DROPOUT
+        # ====================================================
+
+        if dropout_active:
+
+            if len(object_points) != 0:
+
+                raise RuntimeError(
+                    "Dropout failed: bowl points remain"
+                )
+
+            print(
+                "Object observation unavailable"
+            )
+
+            print(
+                "Total removed object points:",
+                removed_object_points
+            )
+
+        corruption_metadata[
+            "removed_object_points"
+        ] = removed_object_points
+
+        print(
+            "Observation index:",
+            self.step_index
+        )
+
+        print(
+            "Observation noise std (mm):",
+            self.corruption.noise_std_mm
+        )
+
+        print(
+            "Corruption seed:",
+            self.corruption.seed
+        )
+
+        print(
+            "Dropout active:",
+            dropout_active
+        )
+
+        print(
+            "Visible object points:",
+            len(object_points)
         )
 
         # ====================================================
@@ -813,18 +1104,50 @@ class LiveLIBERO:
         # GEOMETRY-AWARE LOCALIZATION
         # ====================================================
 
-        object_center, object_geometry = (
-            estimate_object_center(
-                object_points,
-                object_type="bowl"
+        if dropout_active:
+
+            object_center = None
+
+            object_geometry = {
+
+                "method":
+                    "unavailable",
+
+                "valid":
+                    False,
+
+                "reference":
+                    "bowl_base",
+
+                "reason":
+                    "Scheduled observation dropout",
+
+                "num_points":
+                    0
+            }
+
+        else:
+
+            object_center, object_geometry = (
+                estimate_object_center(
+                    object_points,
+                    object_type="bowl"
+                )
             )
-        )
 
         plate_center, plate_geometry = (
             estimate_object_center(
                 plate_points,
                 object_type="plate"
             )
+        )
+
+        object_geometry["observation_corruption"] = (
+            corruption_metadata
+        )
+
+        plate_geometry["observation_corruption"] = (
+            corruption_metadata
         )
 
         object_centroid = (
@@ -951,11 +1274,9 @@ class LiveLIBERO:
         # ====================================================
 
         raw_object_error = None
-
         geometry_object_error = None
 
         raw_plate_error = None
-
         geometry_plate_error = None
 
         if raw_object_centroid is not None:
@@ -1005,7 +1326,7 @@ class LiveLIBERO:
                 )
 
         # ====================================================
-        # PERSISTENT POINT-CLOUD SNAPSHOT
+        # PERSISTENT GEOMETRY SNAPSHOT
         # ====================================================
 
         geometry_snapshot = self.record_geometry(
@@ -1028,46 +1349,51 @@ class LiveLIBERO:
 
         return {
 
-            # Geometry-aware localization.
             "object_centroid":
                 object_centroid,
 
             "plate_centroid":
                 plate_centroid,
 
-            # Raw localization.
             "raw_object_centroid":
                 raw_object_centroid,
 
             "raw_plate_centroid":
                 raw_plate_centroid,
 
-            # Geometry fitting diagnostics.
             "object_geometry":
                 object_geometry,
 
             "plate_geometry":
                 plate_geometry,
 
-            # Visibility.
+            "observation_corruption":
+                corruption_metadata,
+
+            "observation_index":
+                self.step_index,
+
+            "dropout_active":
+                dropout_active,
+
+            "removed_object_points":
+                removed_object_points,
+
             "visible_points":
                 len(object_points),
 
             "plate_visible_points":
                 len(plate_points),
 
-            # Robot state.
             "gripper_position":
                 pose[:3].tolist(),
 
             "gripper_opening":
                 float(opening),
 
-            # Official task result.
             "task_success":
                 self.task_success(),
 
-            # Ground-truth positions.
             "true_object_position":
                 true_object_position.tolist(),
 
@@ -1079,18 +1405,15 @@ class LiveLIBERO:
             "true_horizontal_error":
                 true_horizontal_error,
 
-            # Ground-truth orientation.
             "bowl_tilt_deg":
                 bowl_tilt_deg,
 
             "true_object_rotation":
                 object_rotation.tolist(),
 
-            # Persistent geometry snapshot.
             "geometry_snapshot":
                 geometry_snapshot,
 
-            # Localization errors in meters.
             "raw_object_error":
                 raw_object_error,
 
@@ -1105,11 +1428,10 @@ class LiveLIBERO:
         }
 
     # ========================================================
-    # VIDEO FRAME RECORDING
+    # VIDEO RECORDING
     # ========================================================
 
     def record_frame(self):
-        """Record the current external camera observation."""
 
         camera = extract_camera(
             self.env,
@@ -1133,7 +1455,6 @@ class LiveLIBERO:
         action,
         action_scale=0.5
     ):
-        """Execute a manipulation action over 100 ms."""
 
         action_scale = float(action_scale)
 
@@ -1190,7 +1511,8 @@ class LiveLIBERO:
         done = False
         executed_steps = 0
 
-        # Two control steps at 20 Hz.
+        # Two simulator control steps per planning action.
+
         for _ in range(2):
 
             self.obs, r, done, info = (
@@ -1249,7 +1571,7 @@ class LiveLIBERO:
         }
 
     # ========================================================
-    # SIMULATOR CLEANUP
+    # CLEANUP
     # ========================================================
 
     def close(self):
@@ -1306,9 +1628,62 @@ def main():
         default=None
     )
 
+    # ========================================================
+    # GAUSSIAN NOISE CONFIGURATION
+    # ========================================================
+
+    parser.add_argument(
+        "--noise-std-mm",
+        type=float,
+        default=float(
+            os.environ.get(
+                "PW_NOISE_STD_MM",
+                "0.0"
+            )
+        )
+    )
+
+    parser.add_argument(
+        "--corruption-seed",
+        type=int,
+        default=int(
+            os.environ.get(
+                "PW_CORRUPTION_SEED",
+                "42"
+            )
+        )
+    )
+
+    # ========================================================
+    # OBSERVATION DROPOUT CONFIGURATION
+    # ========================================================
+
+    parser.add_argument(
+        "--dropout-start",
+        type=int,
+        default=int(
+            os.environ.get(
+                "PW_DROPOUT_START",
+                "25"
+            )
+        )
+    )
+
+    parser.add_argument(
+        "--dropout-duration",
+        type=int,
+        default=int(
+            os.environ.get(
+                "PW_DROPOUT_DURATION",
+                "0"
+            )
+        )
+    )
+
     args = parser.parse_args()
 
-    # Reserve stdout for communication with planner.
+    # Reserve stdout for planner communication.
+
     protocol = sys.stdout
 
     with redirect_stdout(sys.stderr):
@@ -1317,7 +1692,11 @@ def main():
             task_id=args.task_id,
             demo_id=args.demo_id,
             start_frame=args.start_frame,
-            object_name=args.object_name
+            object_name=args.object_name,
+            noise_std_mm=args.noise_std_mm,
+            corruption_seed=args.corruption_seed,
+            dropout_start=args.dropout_start,
+            dropout_duration=args.dropout_duration
         )
 
     def respond(message):
@@ -1332,7 +1711,10 @@ def main():
 
         "status": "ready",
 
-        "task": simulator.task
+        "task": simulator.task,
+
+        "observation_corruption":
+            simulator.corruption.configuration()
     })
 
     try:

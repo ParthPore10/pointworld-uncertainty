@@ -223,43 +223,103 @@ def grid_sample_transform(sample, grid_size, mode):
     return sample
 
 
-def filter_within_bounds(sample, bounds_min=[-3.0, -3.0, -3.0], bounds_max=[3.0, 3.0, 3.0]):
+def filter_within_bounds(
+    sample,
+    bounds_min=[-3.0, -3.0, -3.0],
+    bounds_max=[3.0, 3.0, 3.0],
+    initial_frame_only=False
+):
     """
-    Filter points to be within the bounds.
-    For scene_flows, if a point is out of bounds at ANY timestep,
-    remove that point from all timesteps.
+    Filter scene points within spatial bounds.
+
+    initial_frame_only=False:
+        Preserve original PointWorld behavior.
+
+    initial_frame_only=True:
+        Select points exclusively from the initial
+        observation to prevent future-dependent
+        scene selection.
     """
-    scene_flows = sample['scene_flows']
-    T = scene_flows.shape[0]
-    N = scene_flows.shape[1]
 
-    # Convert bounds to numpy arrays with correct dtype
-    if not isinstance(bounds_min, np.ndarray):
-        bounds_min = np.array(bounds_min, dtype=scene_flows.dtype)
-    if not isinstance(bounds_max, np.ndarray):
-        bounds_max = np.array(bounds_max, dtype=scene_flows.dtype)
+    scene_flows = sample["scene_flows"]
 
-    # Use numba-optimized function to compute bounds mask for all timesteps at once
-    keep_mask = _compute_bounds_mask_all_timesteps(scene_flows, bounds_min, bounds_max)
+    T, N = scene_flows.shape[:2]
 
-    if keep_mask.sum() < N:
-        prefix = f"[{sample['__key__']}] " if '__key__' in sample else ''
-        print(f"{prefix}Scene points out of bounds (keep percentage: {keep_mask.sum() / N:.6%})")
-        sample['__out_of_bounds__'] = True
+    bounds_min = np.asarray(
+        bounds_min,
+        dtype=scene_flows.dtype
+    )
+
+    bounds_max = np.asarray(
+        bounds_max,
+        dtype=scene_flows.dtype
+    )
+
+    # Select which frames determine point retention.
+    if initial_frame_only:
+
+        selection_frames = scene_flows[0:1]
+
     else:
-        sample['__out_of_bounds__'] = False
 
-    # Apply the keep_mask to all scene_* tensors
-    N_og = scene_flows.shape[1]
-    for k, v in sample.items():
-        if '__' not in k and 'scene_' in k and v.shape[0] == T and v.shape[1] == N_og:
-            if v.ndim == 3:
-                sample[k] = v[:, keep_mask, :]
-            elif v.ndim == 2:
-                sample[k] = v[:, keep_mask]
+        selection_frames = scene_flows
+
+    keep_mask = _compute_bounds_mask_all_timesteps(
+        selection_frames,
+        bounds_min,
+        bounds_max
+    )
+
+    retained_points = int(keep_mask.sum())
+
+    sample["__out_of_bounds__"] = (
+        retained_points < N
+    )
+
+    if retained_points < N:
+
+        prefix = (
+            f"[{sample['__key__']}] "
+            if "__key__" in sample
+            else ""
+        )
+
+        print(
+            f"{prefix}Scene points out of bounds "
+            f"(keep percentage: "
+            f"{retained_points / N:.6%})"
+        )
+
+    # Preserve temporal point correspondences.
+    for key, value in list(sample.items()):
+
+        if (
+            "__" not in key
+            and "scene_" in key
+            and isinstance(value, np.ndarray)
+            and value.ndim >= 2
+            and value.shape[0] == T
+            and value.shape[1] == N
+        ):
+
+            if value.ndim == 3:
+
+                sample[key] = value[:, keep_mask, :]
+
+            elif value.ndim == 2:
+
+                sample[key] = value[:, keep_mask]
+
             else:
-                raise ValueError(f'{k} must have 2 or 3 dimensions')
-    assert sample['scene_flows'].shape[1] > 0, "No scene points left after filtering"
+
+                raise ValueError(
+                    f"{key} must have 2 or 3 dimensions"
+                )
+
+    assert sample["scene_flows"].shape[1] > 0, (
+        "No scene points left after filtering"
+    )
+
     return sample
 
 

@@ -236,12 +236,20 @@ def apply_release_pipeline_to_sample(
     # shared sample-specific transformations across all modes (train, test)
     # -------------------------------------
     sample = center_shift(sample)
-    if skip_scene_sampling:
-        # Teleop uses pre-filtered scenes; keep counts stable.
-        sample.setdefault('__out_of_bounds__', False)
-    else:
-        sample = filter_within_bounds(sample)
 
+    if skip_scene_sampling:
+
+        sample.setdefault(
+            "__out_of_bounds__",
+            False
+        )
+
+    else:
+
+        sample = filter_within_bounds(
+            sample,
+            initial_frame_only=(domain == "libero")
+        )
     # Fail-fast: camera payloads must already match the release contract resolution.
     sample = assert_camera_payload_resolution(sample, expected_hw=(180, 320))
 
