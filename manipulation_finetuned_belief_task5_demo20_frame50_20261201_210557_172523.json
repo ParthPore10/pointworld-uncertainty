@@ -1,0 +1,6506 @@
+{
+  "configuration": {
+    "task_id": 5,
+    "demo_id": 20,
+    "start_frame": 50,
+    "object_name": "akita_black_bowl",
+    "mode": "belief",
+    "steps": 180,
+    "horizon": 2,
+    "beam_width": 3,
+    "risk_weight": 0.01,
+    "process_std": 0.005,
+    "observation_std": 0.02,
+    "checkpoint": "/work/dal438241/pointworld-uncertainty/outputs/finetuning/production/model-best.pt"
+  },
+  "task_success": false,
+  "final_stage": "FAILED",
+  "termination_reason": "Stage LOWER exceeded its action budget",
+  "destination_plate": [
+    0.019292129203677177,
+    0.21309635043144226,
+    0.911821186542511
+  ],
+  "goal_world": [
+    0.019292129203677177,
+    0.21309635043144226,
+    0.9361203150749207
+  ],
+  "executed_steps": 78,
+  "history": [
+    {
+      "step": 1,
+      "stage": "GRASP",
+      "action": "grasp",
+      "action_scale": 0.5,
+      "forced_action": "grasp",
+      "goal_world": [
+        -0.16413856135401939,
+        0.2367612593872322,
+        0.9575873360007041
+      ],
+      "predicted_object_motion": [
+        0.00023604305170010775,
+        -0.0009966399520635605,
+        -0.00054746720707044
+      ],
+      "observed_object_motion": [
+        -0.004259750247001648,
+        -0.00013716518878936768,
+        0.00035136938095092773
+      ],
+      "observed_centroid": [
+        -0.16870738565921783,
+        0.23676444590091705,
+        0.9580641984939575
+      ],
+      "observed_goal_distance": 0.004593643817615098,
+      "visible_points": 2800,
+      "gripper_position": [
+        -0.1970887286932612,
+        0.19533423513812162,
+        0.9679978254098018
+      ],
+      "gripper_opening": 0.31060451249350823,
+      "belief_mean": [
+        -0.1651029666655502,
+        0.23540788663615106,
+        0.9569270459134208
+      ],
+      "belief_uncertainty": 0.011378588822562095,
+      "planning_metrics": {
+        "nominal_distance": 0.021657409146428108,
+        "expected_distance": 0.011270924471318722,
+        "uncertainty": 0.04559972509741783,
+        "belief_uncertainty": 0.012042564258241973
+      },
+      "execution": {
+        "status": "ok",
+        "action": "grasp",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.0047114955069638975,
+          0.002491412149889044,
+          -0.0005087693758930589
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.31060451249350823,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.22218616132047972,
+        0.24898484990768058,
+        0.9416355084765831
+      ],
+      "true_plate_position": [
+        0.045782937326337564,
+        0.19919453439314463,
+        0.9024998219002016
+      ],
+      "true_horizontal_error": 0.27255552342343886
+    },
+    {
+      "step": 2,
+      "stage": "GRASP",
+      "action": "grasp",
+      "action_scale": 0.5,
+      "forced_action": "grasp",
+      "goal_world": [
+        -0.1651029666655502,
+        0.23540788663615106,
+        0.9569270459134208
+      ],
+      "predicted_object_motion": [
+        0.00011113903019577265,
+        -0.0007956917397677898,
+        -0.0002033627242781222
+      ],
+      "observed_object_motion": [
+        -0.00241030752658844,
+        0.00313393771648407,
+        9.262561798095703e-05
+      ],
+      "observed_centroid": [
+        -0.17111769318580627,
+        0.23989838361740112,
+        0.9581568241119385
+      ],
+      "observed_goal_distance": 0.007606172011573047,
+      "visible_points": 3010,
+      "gripper_position": [
+        -0.2009879464918579,
+        0.19694712255906954,
+        0.965824274304026
+      ],
+      "gripper_opening": 0.23014698249046814,
+      "belief_mean": [
+        -0.16525670135469026,
+        0.23505006819118077,
+        0.9566547541106316
+      ],
+      "belief_uncertainty": 0.012981406857605765,
+      "planning_metrics": {
+        "nominal_distance": 0.022772621363401413,
+        "expected_distance": 0.01296251267194748,
+        "uncertainty": 0.04563327133655548,
+        "belief_uncertainty": 0.01394130835581838
+      },
+      "execution": {
+        "status": "ok",
+        "action": "grasp",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.003899217798596699,
+          0.0016128874209479227,
+          -0.002173551105775884
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.23014698249046814,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.22404326961651352,
+        0.25148173405147634,
+        0.9410193916322732
+      ],
+      "true_plate_position": [
+        0.04578292967574737,
+        0.19919453547187607,
+        0.9024998337516563
+      ],
+      "true_horizontal_error": 0.2748456456991986
+    },
+    {
+      "step": 3,
+      "stage": "GRASP",
+      "action": "grasp",
+      "action_scale": 0.5,
+      "forced_action": "grasp",
+      "goal_world": [
+        -0.16525670135469026,
+        0.23505006819118077,
+        0.9566547541106316
+      ],
+      "predicted_object_motion": [
+        9.503358887741342e-05,
+        -0.0008508703904226422,
+        -0.00039837861550040543
+      ],
+      "observed_object_motion": [
+        -0.0016435980796813965,
+        0.0003163367509841919,
+        5.334615707397461e-05
+      ],
+      "observed_centroid": [
+        -0.17276129126548767,
+        0.24021472036838531,
+        0.9582101702690125
+      ],
+      "observed_goal_distance": 0.009241851614611558,
+      "visible_points": 3062,
+      "gripper_position": [
+        -0.2024941067929599,
+        0.19739838902215487,
+        0.9651693624888389
+      ],
+      "gripper_opening": 0.21261763652119714,
+      "belief_mean": [
+        -0.1668008104605923,
+        0.2338458247122666,
+        0.9562493081190171
+      ],
+      "belief_uncertainty": 0.015118898641748445,
+      "planning_metrics": {
+        "nominal_distance": 0.02398437075316906,
+        "expected_distance": 0.015286114066839218,
+        "uncertainty": 0.05523032322525978,
+        "belief_uncertainty": 0.01639362261199247
+      },
+      "execution": {
+        "status": "ok",
+        "action": "grasp",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.0015061603011020108,
+          0.0004512664630853258,
+          -0.0006549118151870648
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.21261763652119714,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.22548764512311628,
+        0.2521244161281708,
+        0.941039462815429
+      ],
+      "true_plate_position": [
+        0.045782929121460675,
+        0.1991945355498339,
+        0.9024998346012127
+      ],
+      "true_horizontal_error": 0.2763861369696743
+    },
+    {
+      "step": 4,
+      "stage": "GRASP",
+      "action": "grasp",
+      "action_scale": 0.5,
+      "forced_action": "grasp",
+      "goal_world": [
+        -0.1668008104605923,
+        0.2338458247122666,
+        0.9562493081190171
+      ],
+      "predicted_object_motion": [
+        0.00024350866442546248,
+        -0.0006070320960134268,
+        -0.00018915909458883107
+      ],
+      "observed_object_motion": [
+        -0.0003313720226287842,
+        0.00022742152214050293,
+        0.00010263919830322266
+      ],
+      "observed_centroid": [
+        -0.17309266328811646,
+        0.24044214189052582,
+        0.9583128094673157
+      ],
+      "observed_goal_distance": 0.009346488652635892,
+      "visible_points": 3106,
+      "gripper_position": [
+        -0.2029205211411538,
+        0.19741138888135112,
+        0.9651444730681256
+      ],
+      "gripper_opening": 0.2079916931122409,
+      "belief_mean": [
+        -0.1681739579612975,
+        0.2338566055259073,
+        0.9554445513161616
+      ],
+      "belief_uncertainty": 0.015336795239820778,
+      "planning_metrics": {
+        "nominal_distance": 0.025399629026651382,
+        "expected_distance": 0.015724480152130127,
+        "uncertainty": 0.04359966889023781,
+        "belief_uncertainty": 0.016897383928107402
+      },
+      "execution": {
+        "status": "ok",
+        "action": "grasp",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.0004264143481939042,
+          1.2999859196255459e-05,
+          -2.488942071332545e-05
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.2079916931122409,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.22567139915276044,
+        0.25226673666393223,
+        0.9412122760839934
+      ],
+      "true_plate_position": [
+        0.045782929081302624,
+        0.19919453555546782,
+        0.9024998346620883
+      ],
+      "true_horizontal_error": 0.27659376501921323
+    },
+    {
+      "step": 5,
+      "stage": "LIFT",
+      "action": "up",
+      "action_scale": 0.5,
+      "forced_action": "up",
+      "goal_world": [
+        -0.1644476354122162,
+        0.23690161108970642,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        -0.0007639932446181774,
+        7.71780833019875e-05,
+        0.00023176989634521306
+      ],
+      "observed_object_motion": [
+        -0.00019378960132598877,
+        0.004405081272125244,
+        0.0008986592292785645
+      ],
+      "observed_centroid": [
+        -0.17328645288944244,
+        0.24484722316265106,
+        0.9592114686965942
+      ],
+      "observed_goal_distance": 0.08929584671845145,
+      "visible_points": 3863,
+      "gripper_position": [
+        -0.205415827028794,
+        0.19776951609792676,
+        0.9726310569174434
+      ],
+      "gripper_opening": 0.16301118675513465,
+      "belief_mean": [
+        -0.1697690258232143,
+        0.23605138225778666,
+        0.9561793250941245
+      ],
+      "belief_uncertainty": 0.015903177184758335,
+      "planning_metrics": {
+        "nominal_distance": 0.0961960107088089,
+        "expected_distance": 0.09363886713981628,
+        "uncertainty": 0.08192631602287292,
+        "belief_uncertainty": 0.017749035285927965
+      },
+      "execution": {
+        "status": "ok",
+        "action": "up",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.002495305887640187,
+          0.0003581272165756322,
+          0.007486583849317885
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.16301118675513465,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.2221212928344008,
+        0.25235984953626717,
+        0.9430536598356508
+      ],
+      "true_plate_position": [
+        0.045782929078393174,
+        0.19919453555587496,
+        0.9024998346664486
+      ],
+      "true_horizontal_error": 0.2731285827761958
+    },
+    {
+      "step": 6,
+      "stage": "LIFT",
+      "action": "up",
+      "action_scale": 0.5,
+      "forced_action": "up",
+      "goal_world": [
+        -0.1644476354122162,
+        0.23690161108970642,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        -0.0011611178051680326,
+        -9.285235864808783e-05,
+        0.00017025692795868963
+      ],
+      "observed_object_motion": [
+        -0.0007701963186264038,
+        0.0034531205892562866,
+        0.004019439220428467
+      ],
+      "observed_centroid": [
+        -0.17405664920806885,
+        0.24830034375190735,
+        0.9632309079170227
+      ],
+      "observed_goal_distance": 0.0857872907918047,
+      "visible_points": 4827,
+      "gripper_position": [
+        -0.20940226040874996,
+        0.19820067712775555,
+        0.9830637649360637
+      ],
+      "gripper_opening": 0.10965941589834993,
+      "belief_mean": [
+        -0.17086026126635306,
+        0.23929506459706779,
+        0.9571124927016106
+      ],
+      "belief_uncertainty": 0.01578719827611755,
+      "planning_metrics": {
+        "nominal_distance": 0.09215938299894333,
+        "expected_distance": 0.0928574800491333,
+        "uncertainty": 0.0849643126130104,
+        "belief_uncertainty": 0.017664655533842902
+      },
+      "execution": {
+        "status": "ok",
+        "action": "up",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.003986433379955967,
+          0.00043116102982879156,
+          0.010432708018620285
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.10965941589834993,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.2190588107243177,
+        0.25290724184385927,
+        0.9493598573904709
+      ],
+      "true_plate_position": [
+        0.04578292907818239,
+        0.19919453555590433,
+        0.9024998346667606
+      ],
+      "true_horizontal_error": 0.27023360627129867
+    },
+    {
+      "step": 7,
+      "stage": "LIFT",
+      "action": "up",
+      "action_scale": 0.5,
+      "forced_action": "up",
+      "goal_world": [
+        -0.1644476354122162,
+        0.23690161108970642,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        -0.002229650504887104,
+        0.0012429625494405627,
+        0.0009319005766883492
+      ],
+      "observed_object_motion": [
+        -0.0046675801277160645,
+        -0.0004560500383377075,
+        0.0018735527992248535
+      ],
+      "observed_centroid": [
+        -0.1787242293357849,
+        0.24784429371356964,
+        0.9651044607162476
+      ],
+      "observed_goal_distance": 0.08454410663221741,
+      "visible_points": 4658,
+      "gripper_position": [
+        -0.2126024738692765,
+        0.19836763374110822,
+        0.9940938857877631
+      ],
+      "gripper_opening": 0.06707970974061005,
+      "belief_mean": [
+        -0.17424904649958706,
+        0.2423838210815225,
+        0.9600815387789027
+      ],
+      "belief_uncertainty": 0.01587454223146805,
+      "planning_metrics": {
+        "nominal_distance": 0.08510935306549072,
+        "expected_distance": 0.09142065048217773,
+        "uncertainty": 0.08038061112165451,
+        "belief_uncertainty": 0.018343997228665945
+      },
+      "execution": {
+        "status": "ok",
+        "action": "up",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.003200213460526541,
+          0.0001669566133526701,
+          0.01103012085169941
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.06707970974061005,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.22176930277731402,
+        0.24813847176311715,
+        0.9530051953655604
+      ],
+      "true_plate_position": [
+        0.045782929078167146,
+        0.1991945355559064,
+        0.902499834666783
+      ],
+      "true_horizontal_error": 0.2719921058823301
+    },
+    {
+      "step": 8,
+      "stage": "LIFT",
+      "action": "up",
+      "action_scale": 0.5,
+      "forced_action": "up",
+      "goal_world": [
+        -0.1644476354122162,
+        0.23690161108970642,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        -0.0034728385508060455,
+        0.0012444594176486135,
+        0.0011552522191777825
+      ],
+      "observed_object_motion": [
+        -0.004511773586273193,
+        -0.0008741021156311035,
+        0.008641421794891357
+      ],
+      "observed_centroid": [
+        -0.1832360029220581,
+        0.24697019159793854,
+        0.9737458825111389
+      ],
+      "observed_goal_distance": 0.076977193094703,
+      "visible_points": 4244,
+      "gripper_position": [
+        -0.21488402105338894,
+        0.19830335923060413,
+        1.0057205407802088
+      ],
+      "gripper_opening": 0.061044829038121924,
+      "belief_mean": [
+        -0.17906528903213584,
+        0.2443999857583836,
+        0.9648501647407306
+      ],
+      "belief_uncertainty": 0.015621871113308093,
+      "planning_metrics": {
+        "nominal_distance": 0.08269154280424118,
+        "expected_distance": 0.08804955333471298,
+        "uncertainty": 0.09904687106609344,
+        "belief_uncertainty": 0.01798492864767514
+      },
+      "execution": {
+        "status": "ok",
+        "action": "up",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.0022815471841124424,
+          -6.42745105040865e-05,
+          0.01162665499244564
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.061044829038121924,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.22701826423599222,
+        0.2457774080569663,
+        0.9628496758974904
+      ],
+      "true_plate_position": [
+        0.04578292907816604,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.2767498059332269
+    },
+    {
+      "step": 9,
+      "stage": "LIFT",
+      "action": "up",
+      "action_scale": 0.5,
+      "forced_action": "up",
+      "goal_world": [
+        -0.1644476354122162,
+        0.23690161108970642,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        -0.0026919336523860693,
+        0.0010742794256657362,
+        0.0010614568600431085
+      ],
+      "observed_object_motion": [
+        -0.001622810959815979,
+        -0.00011071562767028809,
+        0.012092351913452148
+      ],
+      "observed_centroid": [
+        -0.18485881388187408,
+        0.24685947597026825,
+        0.9858382344245911
+      ],
+      "observed_goal_distance": 0.06591085454881815,
+      "visible_points": 4249,
+      "gripper_position": [
+        -0.21633898303978122,
+        0.19808724637596897,
+        1.0179332329547173
+      ],
+      "gripper_opening": 0.06009624461580502,
+      "belief_mean": [
+        -0.18281233308759592,
+        0.24461800889555996,
+        0.9697607887561808
+      ],
+      "belief_uncertainty": 0.015765844604074854,
+      "planning_metrics": {
+        "nominal_distance": 0.07577455043792725,
+        "expected_distance": 0.08555397391319275,
+        "uncertainty": 0.10467198491096497,
+        "belief_uncertainty": 0.01733101499332019
+      },
+      "execution": {
+        "status": "ok",
+        "action": "up",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.001454961986392278,
+          -0.00021611285463515872,
+          0.012212692174508488
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.06009624461580502,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.2286073712896213,
+        0.2455525974477694,
+        0.975081329745938
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.2782788293030829
+    },
+    {
+      "step": 10,
+      "stage": "LIFT",
+      "action": "up",
+      "action_scale": 0.5,
+      "forced_action": "up",
+      "goal_world": [
+        -0.1644476354122162,
+        0.23690161108970642,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        -0.0034304948057979345,
+        0.0009793343488126993,
+        0.0020889935549348593
+      ],
+      "observed_object_motion": [
+        -0.0010397881269454956,
+        -0.00029015541076660156,
+        0.012568473815917969
+      ],
+      "observed_centroid": [
+        -0.18589860200881958,
+        0.24656932055950165,
+        0.998406708240509
+      ],
+      "observed_goal_distance": 0.05463242745672491,
+      "visible_points": 4254,
+      "gripper_position": [
+        -0.2171684863668143,
+        0.19778667244533715,
+        1.030619283343862
+      ],
+      "gripper_opening": 0.05975586993380769,
+      "belief_mean": [
+        -0.18685055372454798,
+        0.2463632088294887,
+        0.9765387591594001
+      ],
+      "belief_uncertainty": 0.015410344787619192,
+      "planning_metrics": {
+        "nominal_distance": 0.06648454815149307,
+        "expected_distance": 0.08164003491401672,
+        "uncertainty": 0.08333028107881546,
+        "belief_uncertainty": 0.017286598811433067
+      },
+      "execution": {
+        "status": "ok",
+        "action": "up",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.0008295033270330765,
+          -0.00030057393063182003,
+          0.012686050389144832
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05975586993380769,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.2295952411771572,
+        0.24522068301528202,
+        0.98778024851064
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.2791980352780477
+    },
+    {
+      "step": 11,
+      "stage": "LIFT",
+      "action": "up",
+      "action_scale": 0.5,
+      "forced_action": "up",
+      "goal_world": [
+        -0.1644476354122162,
+        0.23690161108970642,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        -0.0036201400216668844,
+        0.0013838090235367417,
+        0.0031512416899204254
+      ],
+      "observed_object_motion": [
+        -0.0005793124437332153,
+        -0.0002770274877548218,
+        0.012927234172821045
+      ],
+      "observed_centroid": [
+        -0.1864779144525528,
+        0.24629229307174683,
+        1.01133394241333
+      ],
+      "observed_goal_distance": 0.04355389190635918,
+      "visible_points": 4260,
+      "gripper_position": [
+        -0.2176095871237781,
+        0.19747236519741823,
+        1.0436177043561907
+      ],
+      "gripper_opening": 0.05963698903991944,
+      "belief_mean": [
+        -0.18746705727224536,
+        0.24758781325474838,
+        0.9885732915701622
+      ],
+      "belief_uncertainty": 0.016881697486145077,
+      "planning_metrics": {
+        "nominal_distance": 0.058446500450372696,
+        "expected_distance": 0.07480821013450623,
+        "uncertainty": 0.0697517842054367,
+        "belief_uncertainty": 0.01849384177331188
+      },
+      "execution": {
+        "status": "ok",
+        "action": "up",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.000441100756963797,
+          -0.0003143072479189213,
+          0.01299842101232862
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05963698903991944,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.23016494477669977,
+        0.24487437940843318,
+        1.0007865569237033
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.2797031948680818
+    },
+    {
+      "step": 12,
+      "stage": "LIFT",
+      "action": "up",
+      "action_scale": 0.5,
+      "forced_action": "up",
+      "goal_world": [
+        -0.1644476354122162,
+        0.23690161108970642,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        -0.003957503475248814,
+        0.0020089566241949797,
+        0.0028358367271721363
+      ],
+      "observed_object_motion": [
+        -0.0004611760377883911,
+        -0.0003370940685272217,
+        0.013173580169677734
+      ],
+      "observed_centroid": [
+        -0.1869390904903412,
+        0.2459551990032196,
+        1.0245075225830078
+      ],
+      "observed_goal_distance": 0.03356068021942098,
+      "visible_points": 4274,
+      "gripper_position": [
+        -0.21787116885076233,
+        0.19719745098958297,
+        1.0567693735364858
+      ],
+      "gripper_opening": 0.05959782906184317,
+      "belief_mean": [
+        -0.18881885996786732,
+        0.24914212329341454,
+        1.0008518972017655
+      ],
+      "belief_uncertainty": 0.01585265244730434,
+      "planning_metrics": {
+        "nominal_distance": 0.05084686353802681,
+        "expected_distance": 0.06498551368713379,
+        "uncertainty": 0.06475228816270828,
+        "belief_uncertainty": 0.019512928563344734
+      },
+      "execution": {
+        "status": "ok",
+        "action": "up",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.00026158172698423354,
+          -0.000274914207835264,
+          0.01315166918029509
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05959782906184317,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.23051080444636998,
+        0.24457315282114425,
+        1.013940640719998
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.27999543940898797
+    },
+    {
+      "step": 13,
+      "stage": "LIFT",
+      "action": "up",
+      "action_scale": 0.5,
+      "forced_action": "up",
+      "goal_world": [
+        -0.1644476354122162,
+        0.23690161108970642,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        -0.0038088581059128046,
+        0.001996804727241397,
+        0.0033413206692785025
+      ],
+      "observed_object_motion": [
+        -0.00032733380794525146,
+        -0.00014415383338928223,
+        0.013088703155517578
+      ],
+      "observed_centroid": [
+        -0.18726642429828644,
+        0.24581104516983032,
+        1.0375962257385254
+      ],
+      "observed_goal_distance": 0.02650322255295915,
+      "visible_points": 4270,
+      "gripper_position": [
+        -0.2181426940422171,
+        0.19696060190938466,
+        1.0699263850697385
+      ],
+      "gripper_opening": 0.05958683712730863,
+      "belief_mean": [
+        -0.19175012887595538,
+        0.2500880820401129,
+        1.0113185671320208
+      ],
+      "belief_uncertainty": 0.015828999151428734,
+      "planning_metrics": {
+        "nominal_distance": 0.04539933800697327,
+        "expected_distance": 0.05594465881586075,
+        "uncertainty": 0.07152116298675537,
+        "belief_uncertainty": 0.0180267050135414
+      },
+      "execution": {
+        "status": "ok",
+        "action": "up",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.0002715251914547634,
+          -0.00023684908019830364,
+          0.01315701153325266
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05958683712730863,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.23082403406011612,
+        0.2443182385783414,
+        1.0270966806794934
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.28026337725618
+    },
+    {
+      "step": 14,
+      "stage": "LIFT",
+      "action": "up",
+      "action_scale": 0.5,
+      "forced_action": "up",
+      "goal_world": [
+        -0.1644476354122162,
+        0.23690161108970642,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        -0.0046665361151099205,
+        0.001939448993653059,
+        0.003594190115109086
+      ],
+      "observed_object_motion": [
+        -0.00044311583042144775,
+        -0.00021561980247497559,
+        0.013097047805786133
+      ],
+      "observed_centroid": [
+        -0.18770954012870789,
+        0.24559542536735535,
+        1.0506932735443115
+      ],
+      "observed_goal_distance": 0.02501163062939894,
+      "visible_points": 4280,
+      "gripper_position": [
+        -0.2185131548338289,
+        0.19673978622400795,
+        1.0830035073487745
+      ],
+      "gripper_opening": 0.059585569554571234,
+      "belief_mean": [
+        -0.19596660202836644,
+        0.25170620439875807,
+        1.0243013852733125
+      ],
+      "belief_uncertainty": 0.01595004370089848,
+      "planning_metrics": {
+        "nominal_distance": 0.04489973187446594,
+        "expected_distance": 0.05042298138141632,
+        "uncertainty": 0.06344147026538849,
+        "belief_uncertainty": 0.017533306234063944
+      },
+      "execution": {
+        "status": "ok",
+        "action": "up",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.00037046079161182077,
+          -0.00022081568537671292,
+          0.013077122279036013
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.059585569554571234,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.23119974284655134,
+        0.24408953954764076,
+        1.0401731209799574
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.28059750877364087
+    },
+    {
+      "step": 15,
+      "stage": "TRANSPORT",
+      "action": "forward",
+      "action_scale": 0.5,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        0.002581622451543808,
+        0.0018128477968275547,
+        -0.0011800720822066069
+      ],
+      "observed_object_motion": [
+        0.008259251713752747,
+        -0.0013873428106307983,
+        0.004058837890625
+      ],
+      "observed_centroid": [
+        -0.17945028841495514,
+        0.24420808255672455,
+        1.0547521114349365
+      ],
+      "observed_goal_distance": 0.20128596556228653,
+      "visible_points": 4283,
+      "gripper_position": [
+        -0.21036950071935162,
+        0.19520958498023738,
+        1.0866520069172656
+      ],
+      "gripper_opening": 0.059575148002744154,
+      "belief_mean": [
+        -0.19370663662179385,
+        0.25175735305116653,
+        1.031822003456505
+      ],
+      "belief_uncertainty": 0.014257604466123714,
+      "planning_metrics": {
+        "nominal_distance": 0.22202257812023163,
+        "expected_distance": 0.2175520956516266,
+        "uncertainty": 0.04203742742538452,
+        "belief_uncertainty": 0.01927338389321796
+      },
+      "execution": {
+        "status": "ok",
+        "action": "forward",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          0.008143654114477289,
+          -0.001530201243770568,
+          0.003648499568491115
+        ],
+        "controller_command": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.059575148002744154,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.2228821759393443,
+        0.24282504061367147,
+        1.0440649072954211
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.27218478948256003
+    },
+    {
+      "step": 16,
+      "stage": "TRANSPORT",
+      "action": "forward",
+      "action_scale": 0.5,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        0.003098641289398074,
+        0.0013926021056249738,
+        -0.001126210205256939
+      ],
+      "observed_object_motion": [
+        0.011844977736473083,
+        -0.0019048601388931274,
+        -0.0008170604705810547
+      ],
+      "observed_centroid": [
+        -0.16760531067848206,
+        0.24230322241783142,
+        1.0539350509643555
+      ],
+      "observed_goal_distance": 0.18926809147477036,
+      "visible_points": 4290,
+      "gripper_position": [
+        -0.19851208503317852,
+        0.1932214637562903,
+        1.0857272175227508
+      ],
+      "gripper_opening": 0.05954890352660013,
+      "belief_mean": [
+        -0.18770908233877828,
+        0.25173537778616,
+        1.0355822089426272
+      ],
+      "belief_uncertainty": 0.013704032186546982,
+      "planning_metrics": {
+        "nominal_distance": 0.21260856091976166,
+        "expected_distance": 0.21259504556655884,
+        "uncertainty": 0.0405103899538517,
+        "belief_uncertainty": 0.018042159869072386
+      },
+      "execution": {
+        "status": "ok",
+        "action": "forward",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          0.0118574156861731,
+          -0.0019881212239470925,
+          -0.0009247893945147911
+        ],
+        "controller_command": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05954890352660013,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.21098683078473598,
+        0.24086871603891158,
+        1.0431633222000918
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.26012967323814185
+    },
+    {
+      "step": 17,
+      "stage": "TRANSPORT",
+      "action": "forward",
+      "action_scale": 0.5,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        0.00318400701507926,
+        0.001968411961570382,
+        -0.0016540165524929762
+      ],
+      "observed_object_motion": [
+        0.01213081181049347,
+        -0.0011636912822723389,
+        -0.0011092424392700195
+      ],
+      "observed_centroid": [
+        -0.1554744988679886,
+        0.24113953113555908,
+        1.0528258085250854
+      ],
+      "observed_goal_distance": 0.17707607639094572,
+      "visible_points": 4298,
+      "gripper_position": [
+        -0.18636833605109507,
+        0.19210100720206655,
+        1.084671263076924
+      ],
+      "gripper_opening": 0.05952537947378331,
+      "belief_mean": [
+        -0.18133081326891837,
+        0.25339526932817613,
+        1.036815890970569
+      ],
+      "belief_uncertainty": 0.01454472646758033,
+      "planning_metrics": {
+        "nominal_distance": 0.2007962167263031,
+        "expected_distance": 0.20795489847660065,
+        "uncertainty": 0.041791535913944244,
+        "belief_uncertainty": 0.01750833109151471
+      },
+      "execution": {
+        "status": "ok",
+        "action": "forward",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          0.012143748982083452,
+          -0.0011204565542237421,
+          -0.0010559544458268455
+        ],
+        "controller_command": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05952537947378331,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.19884817536020122,
+        0.2396798109652591,
+        1.0420328216122101
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.24795853440385243
+    },
+    {
+      "step": 18,
+      "stage": "TRANSPORT",
+      "action": "forward",
+      "action_scale": 0.5,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        0.003143664915114641,
+        0.0016665472649037838,
+        -0.001084941322915256
+      ],
+      "observed_object_motion": [
+        0.012293994426727295,
+        -0.0005964785814285278,
+        -0.0009670257568359375
+      ],
+      "observed_centroid": [
+        -0.1431805044412613,
+        0.24054305255413055,
+        1.0518587827682495
+      ],
+      "observed_goal_distance": 0.16482677899129558,
+      "visible_points": 4303,
+      "gripper_position": [
+        -0.17401118840627253,
+        0.19158389855968566,
+        1.0837963051790267
+      ],
+      "gripper_opening": 0.059503888391821205,
+      "belief_mean": [
+        -0.1715197128213789,
+        0.25240151356632795,
+        1.0383838592530816
+      ],
+      "belief_uncertainty": 0.01410058569963143,
+      "planning_metrics": {
+        "nominal_distance": 0.1908954530954361,
+        "expected_distance": 0.20052459836006165,
+        "uncertainty": 0.038461215794086456,
+        "belief_uncertainty": 0.018566177725137446
+      },
+      "execution": {
+        "status": "ok",
+        "action": "forward",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          0.012357147644822541,
+          -0.0005171086423808868,
+          -0.0008749578978972661
+        ],
+        "controller_command": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.059503888391821205,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.18650412483659465,
+        0.23909080738524277,
+        1.041082402153663
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.23568832792966057
+    },
+    {
+      "step": 19,
+      "stage": "TRANSPORT",
+      "action": "forward",
+      "action_scale": 0.5,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        0.002763892523944378,
+        0.0015944917686283588,
+        -0.0011451963800936937
+      ],
+      "observed_object_motion": [
+        0.012572288513183594,
+        -0.00018516182899475098,
+        -0.0008587837219238281
+      ],
+      "observed_centroid": [
+        -0.1306082159280777,
+        0.2403578907251358,
+        1.0509999990463257
+      ],
+      "observed_goal_distance": 0.15239458827653435,
+      "visible_points": 4301,
+      "gripper_position": [
+        -0.16145672301412545,
+        0.1913751211634721,
+        1.0831111300956011
+      ],
+      "gripper_opening": 0.05948400524461732,
+      "belief_mean": [
+        -0.16043090862100856,
+        0.24948301565330008,
+        1.0377308538209653
+      ],
+      "belief_uncertainty": 0.01430635403013781,
+      "planning_metrics": {
+        "nominal_distance": 0.17750638723373413,
+        "expected_distance": 0.19100530445575714,
+        "uncertainty": 0.0388035923242569,
+        "belief_uncertainty": 0.018373297452747184
+      },
+      "execution": {
+        "status": "ok",
+        "action": "forward",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          0.01255446539214708,
+          -0.0002087773962135553,
+          -0.0006851750834255821
+        ],
+        "controller_command": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05948400524461732,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.17397443199404242,
+        0.23882666023241397,
+        1.0403439323466812
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.223302492265078
+    },
+    {
+      "step": 20,
+      "stage": "TRANSPORT",
+      "action": "forward",
+      "action_scale": 0.5,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        0.00282165571115911,
+        0.002151238266378641,
+        -0.001161983353085816
+      ],
+      "observed_object_motion": [
+        0.012647747993469238,
+        -0.00017815828323364258,
+        -0.0006105899810791016
+      ],
+      "observed_centroid": [
+        -0.11796046793460846,
+        0.24017973244190216,
+        1.0503894090652466
+      ],
+      "observed_goal_distance": 0.13992479795436466,
+      "visible_points": 4311,
+      "gripper_position": [
+        -0.1487566092117711,
+        0.19129151886469303,
+        1.0825669099785835
+      ],
+      "gripper_opening": 0.059465563190961135,
+      "belief_mean": [
+        -0.14961009227374458,
+        0.24681120890068173,
+        1.037855623242368
+      ],
+      "belief_uncertainty": 0.013549404391095468,
+      "planning_metrics": {
+        "nominal_distance": 0.1644124537706375,
+        "expected_distance": 0.1793147176504135,
+        "uncertainty": 0.0410011000931263,
+        "belief_uncertainty": 0.018224039144445342
+      },
+      "execution": {
+        "status": "ok",
+        "action": "forward",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          0.012700113802354335,
+          -8.360229877907299e-05,
+          -0.000544220117017602
+        ],
+        "controller_command": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.059465563190961135,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.16130582983583058,
+        0.23870584253600083,
+        1.0397688452845577
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.21082432840593768
+    },
+    {
+      "step": 21,
+      "stage": "TRANSPORT",
+      "action": "forward",
+      "action_scale": 0.5,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        0.002294252160936594,
+        0.001786554348655045,
+        -0.0014294848078861833
+      ],
+      "observed_object_motion": [
+        0.012800976634025574,
+        -7.91698694229126e-05,
+        -0.0005428791046142578
+      ],
+      "observed_centroid": [
+        -0.10515949130058289,
+        0.24010056257247925,
+        1.0498465299606323
+      ],
+      "observed_goal_distance": 0.12736556048948888,
+      "visible_points": 4314,
+      "gripper_position": [
+        -0.1359723352364631,
+        0.1912408833071141,
+        1.0821053654750834
+      ],
+      "gripper_opening": 0.059448458295381146,
+      "belief_mean": [
+        -0.13722784306291427,
+        0.24724262476956932,
+        1.0382827492570632
+      ],
+      "belief_uncertainty": 0.011400207815167806,
+      "planning_metrics": {
+        "nominal_distance": 0.15525706112384796,
+        "expected_distance": 0.1686623990535736,
+        "uncertainty": 0.038719065487384796,
+        "belief_uncertainty": 0.0183973669950521
+      },
+      "execution": {
+        "status": "ok",
+        "action": "forward",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          0.012784273975308014,
+          -5.06355575789208e-05,
+          -0.0004615445035001109
+        ],
+        "controller_command": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.059448458295381146,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.1485512848006632,
+        0.23863315857841805,
+        1.0392930018012247
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.19829571772939103
+    },
+    {
+      "step": 22,
+      "stage": "TRANSPORT",
+      "action": "forward",
+      "action_scale": 0.5,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        0.003151117591187358,
+        0.001718234270811081,
+        -0.0015925741754472256
+      ],
+      "observed_object_motion": [
+        0.012767486274242401,
+        -0.00010120868682861328,
+        -0.0004419088363647461
+      ],
+      "observed_centroid": [
+        -0.09239200502634048,
+        0.23999935388565063,
+        1.0494046211242676
+      ],
+      "observed_goal_distance": 0.11489116412403139,
+      "visible_points": 4326,
+      "gripper_position": [
+        -0.12315169183335899,
+        0.19117090316560723,
+        1.0816785625466958
+      ],
+      "gripper_opening": 0.059432560479901156,
+      "belief_mean": [
+        -0.12652160453408737,
+        0.2479474436276538,
+        1.0386345466341411
+      ],
+      "belief_uncertainty": 0.012222745951984476,
+      "planning_metrics": {
+        "nominal_distance": 0.13863196969032288,
+        "expected_distance": 0.1567184031009674,
+        "uncertainty": 0.0413748174905777,
+        "belief_uncertainty": 0.01701176289588715
+      },
+      "execution": {
+        "status": "ok",
+        "action": "forward",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          0.012820643403104112,
+          -6.99801415068868e-05,
+          -0.00042680292838759293
+        ],
+        "controller_command": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.059432560479901156,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.13575244767378364,
+        0.2385527401641062,
+        1.0388626687752183
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.18575295766811686
+    },
+    {
+      "step": 23,
+      "stage": "TRANSPORT",
+      "action": "forward",
+      "action_scale": 0.5,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        0.0034055232536047697,
+        0.0017362096114084125,
+        -0.00104815443046391
+      ],
+      "observed_object_motion": [
+        0.012751355767250061,
+        -8.988380432128906e-05,
+        -0.00041043758392333984
+      ],
+      "observed_centroid": [
+        -0.07964064925909042,
+        0.23990947008132935,
+        1.0489941835403442
+      ],
+      "observed_goal_distance": 0.1025099015163446,
+      "visible_points": 4336,
+      "gripper_position": [
+        -0.11033089205942039,
+        0.191067142240217,
+        1.0812545572398016
+      ],
+      "gripper_opening": 0.059417768675179235,
+      "belief_mean": [
+        -0.11431753290425115,
+        0.24921799543116901,
+        1.0407892016651727
+      ],
+      "belief_uncertainty": 0.012953923764918803,
+      "planning_metrics": {
+        "nominal_distance": 0.12655764818191528,
+        "expected_distance": 0.1461557149887085,
+        "uncertainty": 0.037553202360868454,
+        "belief_uncertainty": 0.017550330194070575
+      },
+      "execution": {
+        "status": "ok",
+        "action": "forward",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          0.012820799773938601,
+          -0.0001037609253902172,
+          -0.0004240053068942373
+        ],
+        "controller_command": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.059417768675179235,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.12294475978088423,
+        0.2384465297250353,
+        1.0384416654938493
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.17323323016664496
+    },
+    {
+      "step": 24,
+      "stage": "TRANSPORT",
+      "action": "forward",
+      "action_scale": 0.5,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        0.0029112857300788164,
+        0.0018253555754199624,
+        -0.0011777207255363464
+      ],
+      "observed_object_motion": [
+        0.012847580015659332,
+        -7.79181718826294e-05,
+        -0.0005021095275878906
+      ],
+      "observed_centroid": [
+        -0.06679306924343109,
+        0.23983155190944672,
+        1.0484920740127563
+      ],
+      "observed_goal_distance": 0.09014454843395295,
+      "visible_points": 4335,
+      "gripper_position": [
+        -0.09753419403465007,
+        0.19094042759215055,
+        1.0808143921880111
+      ],
+      "gripper_opening": 0.05940404163937707,
+      "belief_mean": [
+        -0.10554741171163153,
+        0.25063843021662213,
+        1.0409005156210394
+      ],
+      "belief_uncertainty": 0.013051001790973663,
+      "planning_metrics": {
+        "nominal_distance": 0.11425922065973282,
+        "expected_distance": 0.1363765001296997,
+        "uncertainty": 0.03595355525612831,
+        "belief_uncertainty": 0.01812844152888966
+      },
+      "execution": {
+        "status": "ok",
+        "action": "forward",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          0.01279669802477032,
+          -0.0001267146480664616,
+          -0.0004401650517904532
+        ],
+        "controller_command": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05940404163937707,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.11015343803717127,
+        0.2383216551221503,
+        1.0380072343575175
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.16077027733595656
+    },
+    {
+      "step": 25,
+      "stage": "TRANSPORT",
+      "action": "forward",
+      "action_scale": 0.5,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        0.002924838801845908,
+        0.0018432503566145897,
+        -0.0012743312399834394
+      ],
+      "observed_object_motion": [
+        0.012691739946603775,
+        -0.000167161226272583,
+        -0.0004096031188964844
+      ],
+      "observed_centroid": [
+        -0.054101329296827316,
+        0.23966439068317413,
+        1.0480824708938599
+      ],
+      "observed_goal_distance": 0.07805509047159623,
+      "visible_points": 4348,
+      "gripper_position": [
+        -0.08477169279083488,
+        0.19079776387018182,
+        1.0803490774190965
+      ],
+      "gripper_opening": 0.059391337444813674,
+      "belief_mean": [
+        -0.097170325177402,
+        0.2521222955321805,
+        1.039997551011496
+      ],
+      "belief_uncertainty": 0.013568876463961994,
+      "planning_metrics": {
+        "nominal_distance": 0.10165305435657501,
+        "expected_distance": 0.1291140913963318,
+        "uncertainty": 0.0406680665910244,
+        "belief_uncertainty": 0.017138223367958727
+      },
+      "execution": {
+        "status": "ok",
+        "action": "forward",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          0.012762501243815186,
+          -0.00014266372196872212,
+          -0.0004653147689146486
+        ],
+        "controller_command": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.059391337444813674,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.0973905524993678,
+        0.238182389926095,
+        1.0375479275266963
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.14838698937381084
+    },
+    {
+      "step": 26,
+      "stage": "TRANSPORT",
+      "action": "forward",
+      "action_scale": 0.5,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        0.002687479369342327,
+        0.002146771876141429,
+        -0.0011269537499174476
+      ],
+      "observed_object_motion": [
+        0.012704744935035706,
+        -8.282065391540527e-05,
+        -0.0005260705947875977
+      ],
+      "observed_centroid": [
+        -0.04139658436179161,
+        0.23958157002925873,
+        1.0475564002990723
+      ],
+      "observed_goal_distance": 0.06621639737519631,
+      "visible_points": 4354,
+      "gripper_position": [
+        -0.0720509758023144,
+        0.19065355995633523,
+        1.0798433113659616
+      ],
+      "gripper_opening": 0.05937960124628561,
+      "belief_mean": [
+        -0.08411338455290492,
+        0.2527547623236434,
+        1.0367266157852888
+      ],
+      "belief_uncertainty": 0.013523953127469105,
+      "planning_metrics": {
+        "nominal_distance": 0.08951777219772339,
+        "expected_distance": 0.11997676640748978,
+        "uncertainty": 0.03992806002497673,
+        "belief_uncertainty": 0.017845521666799598
+      },
+      "execution": {
+        "status": "ok",
+        "action": "forward",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          0.01272071698852048,
+          -0.00014420391384659115,
+          -0.000505766053134904
+        ],
+        "controller_command": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05937960124628561,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.0846694115830036,
+        0.23803260069498647,
+        1.0370384696485555
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.1361110153063494
+    },
+    {
+      "step": 27,
+      "stage": "TRANSPORT",
+      "action": "forward",
+      "action_scale": 0.5,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        0.0028805811889469624,
+        0.002119878539815545,
+        -0.0013692638603970408
+      ],
+      "observed_object_motion": [
+        0.012698469683527946,
+        -0.00014466047286987305,
+        -0.0005556344985961914
+      ],
+      "observed_centroid": [
+        -0.028698114678263664,
+        0.23943690955638885,
+        1.047000765800476
+      ],
+      "observed_goal_distance": 0.054748475750691174,
+      "visible_points": 4360,
+      "gripper_position": [
+        -0.0593891641559714,
+        0.19055069337461258,
+        1.0792926037853745
+      ],
+      "gripper_opening": 0.05936874838109833,
+      "belief_mean": [
+        -0.07322369028667881,
+        0.2550405739644432,
+        1.033809589715518
+      ],
+      "belief_uncertainty": 0.014603667321163269,
+      "planning_metrics": {
+        "nominal_distance": 0.07732125371694565,
+        "expected_distance": 0.11051885783672333,
+        "uncertainty": 0.039331648498773575,
+        "belief_uncertainty": 0.018078266256687337
+      },
+      "execution": {
+        "status": "ok",
+        "action": "forward",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          0.012661811646343002,
+          -0.00010286658172264929,
+          -0.000550707580587062
+        ],
+        "controller_command": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05936874838109833,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.07200213457472061,
+        0.23792300796224916,
+        1.036481712368119
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.12398877285723657
+    },
+    {
+      "step": 28,
+      "stage": "TRANSPORT",
+      "action": "forward",
+      "action_scale": 0.5,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        0.0031002317555248737,
+        0.0022842963226139545,
+        -0.0010986074339598417
+      ],
+      "observed_object_motion": [
+        0.012575233355164528,
+        -5.3763389587402344e-05,
+        -0.0005934238433837891
+      ],
+      "observed_centroid": [
+        -0.016122881323099136,
+        0.23938314616680145,
+        1.0464073419570923
+      ],
+      "observed_goal_distance": 0.04412394924934114,
+      "visible_points": 4368,
+      "gripper_position": [
+        -0.04677720036875461,
+        0.19046938373040723,
+        1.0787086618586117
+      ],
+      "gripper_opening": 0.05935888346838504,
+      "belief_mean": [
+        -0.06198743707380334,
+        0.25477922507583806,
+        1.0328290228356254
+      ],
+      "belief_uncertainty": 0.014992530861330136,
+      "planning_metrics": {
+        "nominal_distance": 0.0653739795088768,
+        "expected_distance": 0.1006227433681488,
+        "uncertainty": 0.039694689214229584,
+        "belief_uncertainty": 0.01848704493655847
+      },
+      "execution": {
+        "status": "ok",
+        "action": "forward",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          0.012611963787216789,
+          -8.130964420535736e-05,
+          -0.0005839419267628099
+        ],
+        "controller_command": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05935888346838504,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.05937984429798611,
+        0.237839552677649,
+        1.0358956504255719
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.11203859269244552
+    },
+    {
+      "step": 29,
+      "stage": "TRANSPORT",
+      "action": "forward",
+      "action_scale": 0.5,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        0.0030225159134715796,
+        0.0021186163648962975,
+        -0.0007679105037823319
+      ],
+      "observed_object_motion": [
+        0.012619090266525745,
+        -0.00011909008026123047,
+        -0.0006040334701538086
+      ],
+      "observed_centroid": [
+        -0.003503791056573391,
+        0.23926405608654022,
+        1.0458033084869385
+      ],
+      "observed_goal_distance": 0.03475700028461789,
+      "visible_points": 4378,
+      "gripper_position": [
+        -0.03420690746630273,
+        0.19038913806428764,
+        1.0780964275927956
+      ],
+      "gripper_opening": 0.05934999949937753,
+      "belief_mean": [
+        -0.04950788154254349,
+        0.25445269601309034,
+        1.0313910915548838
+      ],
+      "belief_uncertainty": 0.013596917387667922,
+      "planning_metrics": {
+        "nominal_distance": 0.05344080552458763,
+        "expected_distance": 0.09112894535064697,
+        "uncertainty": 0.03506731241941452,
+        "belief_uncertainty": 0.019051934936519816
+      },
+      "execution": {
+        "status": "ok",
+        "action": "forward",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          0.01257029290245188,
+          -8.024566611958273e-05,
+          -0.0006122342658161362
+        ],
+        "controller_command": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05934999949937753,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.046797872992566325,
+        0.23776040409955745,
+        1.0352847941908867
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.10029222865499743
+    },
+    {
+      "step": 30,
+      "stage": "TRANSPORT",
+      "action": "forward",
+      "action_scale": 0.5,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        0.0025785977486521006,
+        0.0023709945380687714,
+        -0.0012184075312688947
+      ],
+      "observed_object_motion": [
+        0.012513691559433937,
+        -4.242360591888428e-05,
+        -0.0006260871887207031
+      ],
+      "observed_centroid": [
+        0.009009900502860546,
+        0.23922163248062134,
+        1.0451772212982178
+      ],
+      "observed_goal_distance": 0.02819013827911233,
+      "visible_points": 4386,
+      "gripper_position": [
+        -0.02167654681504183,
+        0.19029994990185134,
+        1.0774558029694106
+      ],
+      "gripper_opening": 0.05934212220269036,
+      "belief_mean": [
+        -0.036629279356372446,
+        0.2542026070495452,
+        1.0319361633016986
+      ],
+      "belief_uncertainty": 0.013992309969042932,
+      "planning_metrics": {
+        "nominal_distance": 0.044526100158691406,
+        "expected_distance": 0.08202126622200012,
+        "uncertainty": 0.04245997592806816,
+        "belief_uncertainty": 0.017892321051407884
+      },
+      "execution": {
+        "status": "ok",
+        "action": "forward",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          0.012530360651260897,
+          -8.918816243630445e-05,
+          -0.0006406246233849888
+        ],
+        "controller_command": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05934212220269036,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.034255540831824055,
+        0.2376740952269034,
+        1.0346477785852224
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.08880784412430133
+    },
+    {
+      "step": 31,
+      "stage": "TRANSPORT",
+      "action": "forward",
+      "action_scale": 0.5,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        0.0026803486980497837,
+        0.0018730702577158809,
+        -0.0013688761973753572
+      ],
+      "observed_object_motion": [
+        0.012470279820263386,
+        -9.861588478088379e-05,
+        -0.0006738901138305664
+      ],
+      "observed_centroid": [
+        0.021480180323123932,
+        0.23912301659584045,
+        1.0445033311843872
+      ],
+      "observed_goal_distance": 0.02631493485243987,
+      "visible_points": 4395,
+      "gripper_position": [
+        -0.009189369512405045,
+        0.19019787698710558,
+        1.0767831966863624
+      ],
+      "gripper_opening": 0.059335302136191835,
+      "belief_mean": [
+        -0.022839288897819186,
+        0.2514228160871887,
+        1.0286362979426338
+      ],
+      "belief_uncertainty": 0.015396975314564864,
+      "planning_metrics": {
+        "nominal_distance": 0.03462718799710274,
+        "expected_distance": 0.0726732611656189,
+        "uncertainty": 0.0394672155380249,
+        "belief_uncertainty": 0.01890472224418549
+      },
+      "execution": {
+        "status": "ok",
+        "action": "forward",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          0.012487177302636786,
+          -0.00010207291474575997,
+          -0.000672606283048216
+        ],
+        "controller_command": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.059335302136191835,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.021755598228592955,
+        0.2375758489441012,
+        1.0339799828522587
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.07768254558244501
+    },
+    {
+      "step": 32,
+      "stage": "TRANSPORT",
+      "action": "forward",
+      "action_scale": 0.5,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        0.0028982951771467924,
+        0.0020284545607864857,
+        -0.0015143882483243942
+      ],
+      "observed_object_motion": [
+        0.012498505413532257,
+        -7.966160774230957e-05,
+        -0.0007392168045043945
+      ],
+      "observed_centroid": [
+        0.03397868573665619,
+        0.23904335498809814,
+        1.0437641143798828
+      ],
+      "observed_goal_distance": 0.03007547732460948,
+      "visible_points": 4401,
+      "gripper_position": [
+        0.003247761067958538,
+        0.1900813338636673,
+        1.0760723169539401
+      ],
+      "gripper_opening": 0.0593296036388706,
+      "belief_mean": [
+        -0.007741413353249574,
+        0.24831094910666796,
+        1.025311938744153
+      ],
+      "belief_uncertainty": 0.014172332530097314,
+      "planning_metrics": {
+        "nominal_distance": 0.027162879705429077,
+        "expected_distance": 0.0626726746559143,
+        "uncertainty": 0.03865282982587814,
+        "belief_uncertainty": 0.019232452094060718
+      },
+      "execution": {
+        "status": "ok",
+        "action": "forward",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          0.012437130580363583,
+          -0.0001165431234382841,
+          -0.0007108797324222316
+        ],
+        "controller_command": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.0593296036388706,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.009303913590742605,
+        0.2374637169191542,
+        1.0332744684993
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.06707525980152625
+    },
+    {
+      "step": 33,
+      "stage": "TRANSPORT",
+      "action": "right",
+      "action_scale": 0.2,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        -0.0016232351772487164,
+        -0.0021390465553849936,
+        2.2050078769098036e-05
+      ],
+      "observed_object_motion": [
+        0.005450010299682617,
+        -0.002735629677772522,
+        0.0008182525634765625
+      ],
+      "observed_centroid": [
+        0.039428696036338806,
+        0.23630772531032562,
+        1.0445823669433594
+      ],
+      "observed_goal_distance": 0.030887684292771105,
+      "visible_points": 4405,
+      "gripper_position": [
+        0.009051092711868962,
+        0.1876021971937023,
+        1.0776603926491037
+      ],
+      "gripper_opening": 0.05932972088320673,
+      "belief_mean": [
+        0.00028627157665385157,
+        0.24150397382570168,
+        1.0261661033201974
+      ],
+      "belief_uncertainty": 0.014064704080934753,
+      "planning_metrics": {
+        "nominal_distance": 0.02105318196117878,
+        "expected_distance": 0.051298923790454865,
+        "uncertainty": 0.040498215705156326,
+        "belief_uncertainty": 0.019511453884372334
+      },
+      "execution": {
+        "status": "ok",
+        "action": "right",
+        "action_scale": 0.2,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          0.005803331643910423,
+          -0.002479136669964993,
+          0.0015880756951636155
+        ],
+        "controller_command": [
+          0.0,
+          -0.20000000298023224,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05932972088320673,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.004068202554508586,
+        0.23473093528957764,
+        1.03474583200116
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.06122067486633513
+    },
+    {
+      "step": 34,
+      "stage": "TRANSPORT",
+      "action": "right",
+      "action_scale": 0.2,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        -0.0016030280385166407,
+        -0.0018814351642504334,
+        -0.00024208745162468404
+      ],
+      "observed_object_motion": [
+        0.003347795456647873,
+        -0.0034028589725494385,
+        0.002958536148071289
+      ],
+      "observed_centroid": [
+        0.04277649149298668,
+        0.23290486633777618,
+        1.0475409030914307
+      ],
+      "observed_goal_distance": 0.03072331578954201,
+      "visible_points": 4411,
+      "gripper_position": [
+        0.012701136792794457,
+        0.18426925910588957,
+        1.0810252473870583
+      ],
+      "gripper_opening": 0.05932977421523631,
+      "belief_mean": [
+        0.005953352510624437,
+        0.2371330987041477,
+        1.0287959415030121
+      ],
+      "belief_uncertainty": 0.01443809446720499,
+      "planning_metrics": {
+        "nominal_distance": 0.018757367506623268,
+        "expected_distance": 0.043279677629470825,
+        "uncertainty": 0.04362078011035919,
+        "belief_uncertainty": 0.01929197092963498
+      },
+      "execution": {
+        "status": "ok",
+        "action": "right",
+        "action_scale": 0.2,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          0.0036500440809254953,
+          -0.003332938087812737,
+          0.003364854737954559
+        ],
+        "controller_command": [
+          0.0,
+          -0.20000000298023224,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05932977421523631,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.0007742112801087288,
+        0.2312692789900436,
+        1.0380776616660865
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.05653632889307389
+    },
+    {
+      "step": 35,
+      "stage": "TRANSPORT",
+      "action": "right",
+      "action_scale": 0.2,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        -0.0010965230176225305,
+        -0.002203830284997821,
+        -0.00022732852085027844
+      ],
+      "observed_object_motion": [
+        0.00282900407910347,
+        -0.003917798399925232,
+        0.0026825666427612305
+      ],
+      "observed_centroid": [
+        0.04560549557209015,
+        0.22898706793785095,
+        1.050223469734192
+      ],
+      "observed_goal_distance": 0.030841716373048306,
+      "visible_points": 4416,
+      "gripper_position": [
+        0.015611926212585121,
+        0.1804215238652628,
+        1.0837666966503987
+      ],
+      "gripper_opening": 0.059324602660170346,
+      "belief_mean": [
+        0.01055959283136898,
+        0.23361283197652558,
+        1.0313125214405376
+      ],
+      "belief_uncertainty": 0.015129663919232763,
+      "planning_metrics": {
+        "nominal_distance": 0.01690663769841194,
+        "expected_distance": 0.03662531077861786,
+        "uncertainty": 0.04307211935520172,
+        "belief_uncertainty": 0.018973922620024095
+      },
+      "execution": {
+        "status": "ok",
+        "action": "right",
+        "action_scale": 0.2,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          0.0029107894197906645,
+          -0.0038477352406267595,
+          0.002741449263340412
+        ],
+        "controller_command": [
+          0.0,
+          -0.20000000298023224,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.059324602660170346,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        0.002060999653121158,
+        0.22741624455200377,
+        1.0408335840352538
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.05203913884096282
+    },
+    {
+      "step": 36,
+      "stage": "TRANSPORT",
+      "action": "right",
+      "action_scale": 0.2,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        -0.0001935076725203544,
+        -0.001016521011479199,
+        -0.0002866975264623761
+      ],
+      "observed_object_motion": [
+        0.002107076346874237,
+        -0.004229322075843811,
+        0.0020183324813842773
+      ],
+      "observed_centroid": [
+        0.047712571918964386,
+        0.22475774586200714,
+        1.0522418022155762
+      ],
+      "observed_goal_distance": 0.031051913063203034,
+      "visible_points": 4417,
+      "gripper_position": [
+        0.017673361839613884,
+        0.17613514069130676,
+        1.0856664953760429
+      ],
+      "gripper_opening": 0.05931630690584621,
+      "belief_mean": [
+        0.014934061880289624,
+        0.22872267957634534,
+        1.0339048992528386
+      ],
+      "belief_uncertainty": 0.01624886552578571,
+      "planning_metrics": {
+        "nominal_distance": 0.017862601205706596,
+        "expected_distance": 0.030939381569623947,
+        "uncertainty": 0.04512103646993637,
+        "belief_uncertainty": 0.019692657676622812
+      },
+      "execution": {
+        "status": "ok",
+        "action": "right",
+        "action_scale": 0.2,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          0.0020614356270287626,
+          -0.004286383173956049,
+          0.001899798725644164
+        ],
+        "controller_command": [
+          0.0,
+          -0.20000000298023224,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05931630690584621,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        0.004205540784919007,
+        0.2231810391834341,
+        1.04275913567759
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.04800032889013191
+    },
+    {
+      "step": 37,
+      "stage": "TRANSPORT",
+      "action": "right",
+      "action_scale": 0.2,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        -0.0013813877012580633,
+        -0.0022318395785987377,
+        -0.0002907448506448418
+      ],
+      "observed_object_motion": [
+        0.001446351408958435,
+        -0.004572004079818726,
+        0.0014660358428955078
+      ],
+      "observed_centroid": [
+        0.04915892332792282,
+        0.22018574178218842,
+        1.0537078380584717
+      ],
+      "observed_goal_distance": 0.03127658858060313,
+      "visible_points": 4419,
+      "gripper_position": [
+        0.01902565828369336,
+        0.17152620008850059,
+        1.0869413982139695
+      ],
+      "gripper_opening": 0.059306814612555825,
+      "belief_mean": [
+        0.017679095507771567,
+        0.22541980491848085,
+        1.0371297053991626
+      ],
+      "belief_uncertainty": 0.016234489965365844,
+      "planning_metrics": {
+        "nominal_distance": 0.016528936102986336,
+        "expected_distance": 0.02671607956290245,
+        "uncertainty": 0.047054313123226166,
+        "belief_uncertainty": 0.01999222703674622
+      },
+      "execution": {
+        "status": "ok",
+        "action": "right",
+        "action_scale": 0.2,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          0.0013522964440794774,
+          -0.004608940602806172,
+          0.0012749028379266392
+        ],
+        "controller_command": [
+          0.0,
+          -0.20000000298023224,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.059306814612555825,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        0.005704116502134273,
+        0.21863989033837922,
+        1.044058717964061
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.0445469756562768
+    },
+    {
+      "step": 38,
+      "stage": "TRANSPORT",
+      "action": "right",
+      "action_scale": 0.1,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        1.0477128291130067
+      ],
+      "predicted_object_motion": [
+        -0.0007823652704246342,
+        -0.0012150108814239502,
+        -0.00024172250414267182
+      ],
+      "observed_object_motion": [
+        0.0007872544229030609,
+        -0.0032326430082321167,
+        0.0009512901306152344
+      ],
+      "observed_centroid": [
+        0.04994617775082588,
+        0.2169530987739563,
+        1.054659128189087
+      ],
+      "observed_goal_distance": 0.03166695866297848,
+      "visible_points": 4423,
+      "gripper_position": [
+        0.01976167052569415,
+        0.1681840999974682,
+        1.0876041346447907
+      ],
+      "gripper_opening": 0.059296702670704415,
+      "belief_mean": [
+        0.02167827253275186,
+        0.222542841530131,
+        1.0396580627279102
+      ],
+      "belief_uncertainty": 0.01693789828053022,
+      "planning_metrics": {
+        "nominal_distance": 0.02013130858540535,
+        "expected_distance": 0.022918645292520523,
+        "uncertainty": 0.048559803515672684,
+        "belief_uncertainty": 0.02065378171978119
+      },
+      "execution": {
+        "status": "ok",
+        "action": "right",
+        "action_scale": 0.1,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          0.0007360122420007886,
+          -0.0033421000910323906,
+          0.0006627364308211536
+        ],
+        "controller_command": [
+          0.0,
+          -0.10000000149011612,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.059296702670704415,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        0.006589387713870595,
+        0.21539949923574064,
+        1.0447853361275994
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.042411490572007514
+    },
+    {
+      "step": 39,
+      "stage": "LOWER",
+      "action": "down",
+      "action_scale": 0.5,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0014370810240507126,
+        0.0012745700078085065,
+        -0.00631663529202342
+      ],
+      "observed_object_motion": [
+        0.0005556121468544006,
+        -0.001323595643043518,
+        -0.008480668067932129
+      ],
+      "observed_centroid": [
+        0.05050178989768028,
+        0.21562950313091278,
+        1.0461784601211548
+      ],
+      "observed_goal_distance": 0.11442576228389979,
+      "visible_points": 4418,
+      "gripper_position": [
+        0.020161708273611613,
+        0.16674505297598408,
+        1.0789197648032651
+      ],
+      "gripper_opening": 0.05928820525270624,
+      "belief_mean": [
+        0.02471361568204418,
+        0.22319241451387967,
+        1.0355651847724885
+      ],
+      "belief_uncertainty": 0.015919445960249617,
+      "planning_metrics": {
+        "nominal_distance": 0.11534566432237625,
+        "expected_distance": 0.0953635722398758,
+        "uncertainty": 0.028532791882753372,
+        "belief_uncertainty": 0.020359143281368886
+      },
+      "execution": {
+        "status": "ok",
+        "action": "down",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          0.000400037747917463,
+          -0.001439047021484119,
+          -0.008684369841525541
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          -0.5,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05928820525270624,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        0.007072599356358316,
+        0.2140779199846891,
+        1.0362047065838558
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.04147294008418018
+    },
+    {
+      "step": 40,
+      "stage": "LOWER",
+      "action": "down",
+      "action_scale": 0.5,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.001142179244197905,
+        0.0011152224615216255,
+        -0.006514605600386858
+      ],
+      "observed_object_motion": [
+        0.00029470399022102356,
+        -0.0006931722164154053,
+        -0.012868523597717285
+      ],
+      "observed_centroid": [
+        0.050796493887901306,
+        0.21493633091449738,
+        1.0333099365234375
+      ],
+      "observed_goal_distance": 0.10218479847629303,
+      "visible_points": 4404,
+      "gripper_position": [
+        0.020279824936340587,
+        0.16601584199046157,
+        1.0659496576300884
+      ],
+      "gripper_opening": 0.059283202567847686,
+      "belief_mean": [
+        0.02893577517998208,
+        0.22321406912462752,
+        1.0284976021819117
+      ],
+      "belief_uncertainty": 0.016597600757588087,
+      "planning_metrics": {
+        "nominal_distance": 0.10624904185533524,
+        "expected_distance": 0.0916508287191391,
+        "uncertainty": 0.0313093475997448,
+        "belief_uncertainty": 0.020328303674967484
+      },
+      "execution": {
+        "status": "ok",
+        "action": "down",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          0.00011811666272897384,
+          -0.0007292109855225049,
+          -0.012970107173176704
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          -0.5,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.059283202567847686,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        0.007287048391322599,
+        0.21339828478982445,
+        1.0232604858886203
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.041032661650881375
+    },
+    {
+      "step": 41,
+      "stage": "LOWER",
+      "action": "down",
+      "action_scale": 0.5,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0015617616008967161,
+        0.0008886994328349829,
+        -0.006200359668582678
+      ],
+      "observed_object_motion": [
+        -7.865950465202332e-05,
+        -0.0005505234003067017,
+        -0.013228893280029297
+      ],
+      "observed_centroid": [
+        0.05071783438324928,
+        0.21438580751419067,
+        1.0200810432434082
+      ],
+      "observed_goal_distance": 0.08965847154722353,
+      "visible_points": 4401,
+      "gripper_position": [
+        0.02011175324055449,
+        0.16553208157930838,
+        1.0526067870913833
+      ],
+      "gripper_opening": 0.05928050113283689,
+      "belief_mean": [
+        0.03413927281155703,
+        0.22238321507321182,
+        1.0207628578154486
+      ],
+      "belief_uncertainty": 0.01676301906882717,
+      "planning_metrics": {
+        "nominal_distance": 0.09447694569826126,
+        "expected_distance": 0.08535145968198776,
+        "uncertainty": 0.030482137575745583,
+        "belief_uncertainty": 0.020469806494948603
+      },
+      "execution": {
+        "status": "ok",
+        "action": "down",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.00016807169578609768,
+          -0.00048376041115319457,
+          -0.013342870538705087
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          -0.5,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05928050113283689,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        0.0072115258172866965,
+        0.2129281800341955,
+        1.009905374711903
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.040943450516162064
+    },
+    {
+      "step": 42,
+      "stage": "LOWER",
+      "action": "down",
+      "action_scale": 0.5,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0012389314360916615,
+        0.0012301375390961766,
+        -0.00617268355563283
+      ],
+      "observed_object_motion": [
+        -0.00011464208364486694,
+        -0.00037191808223724365,
+        -0.013496875762939453
+      ],
+      "observed_centroid": [
+        0.050603192299604416,
+        0.21401388943195343,
+        1.0065841674804688
+      ],
+      "observed_goal_distance": 0.07711276837103867,
+      "visible_points": 4383,
+      "gripper_position": [
+        0.019788156313242926,
+        0.1651931438007064,
+        1.039144988244884
+      ],
+      "gripper_opening": 0.05927804692216072,
+      "belief_mean": [
+        0.03870383350443023,
+        0.222081053384181,
+        1.0130566850499343
+      ],
+      "belief_uncertainty": 0.016400620842200724,
+      "planning_metrics": {
+        "nominal_distance": 0.08118432015180588,
+        "expected_distance": 0.07949698716402054,
+        "uncertainty": 0.032921433448791504,
+        "belief_uncertainty": 0.020546737074758535
+      },
+      "execution": {
+        "status": "ok",
+        "action": "down",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.00032359692731156325,
+          -0.00033893777860197205,
+          -0.01346179884649934
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          -0.5,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05927804692216072,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        0.0069619591002738675,
+        0.21259163735768444,
+        0.9964248074201948
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.04106762772198568
+    },
+    {
+      "step": 43,
+      "stage": "LOWER",
+      "action": "down",
+      "action_scale": 0.5,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0007911071297712624,
+        0.0011197577696293592,
+        -0.006516486871987581
+      ],
+      "observed_object_motion": [
+        -0.0002810545265674591,
+        -0.0003202110528945923,
+        -0.013489186763763428
+      ],
+      "observed_centroid": [
+        0.05032213777303696,
+        0.21369367837905884,
+        0.9930949807167053
+      ],
+      "observed_goal_distance": 0.0648793554028144,
+      "visible_points": 4374,
+      "gripper_position": [
+        0.019406983454557124,
+        0.1649281862398263,
+        1.0256425032757646
+      ],
+      "gripper_opening": 0.059275209716213924,
+      "belief_mean": [
+        0.04323314728818452,
+        0.22173340808503625,
+        1.0031778568077518
+      ],
+      "belief_uncertainty": 0.01651575057422541,
+      "planning_metrics": {
+        "nominal_distance": 0.06717181950807571,
+        "expected_distance": 0.0722472295165062,
+        "uncertainty": 0.03135281801223755,
+        "belief_uncertainty": 0.021174394063457277
+      },
+      "execution": {
+        "status": "ok",
+        "action": "down",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.0003811728586858021,
+          -0.00026495756088010247,
+          -0.013502484969119433
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          -0.5,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.059275209716213924,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        0.006628319570747649,
+        0.2123250662507457,
+        0.9829072986173227
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.0412976304647922
+    },
+    {
+      "step": 44,
+      "stage": "LOWER",
+      "action": "down",
+      "action_scale": 0.5,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0010751180816441774,
+        0.0009025651961565018,
+        -0.0065741450525820255
+      ],
+      "observed_object_motion": [
+        -0.00031087547540664673,
+        -0.00023122131824493408,
+        -0.013579070568084717
+      ],
+      "observed_centroid": [
+        0.05001126229763031,
+        0.2134624570608139,
+        0.9795159101486206
+      ],
+      "observed_goal_distance": 0.053169322394672355,
+      "visible_points": 4364,
+      "gripper_position": [
+        0.018958954548382426,
+        0.16468236210581264,
+        1.0120958217400045
+      ],
+      "gripper_opening": 0.05927195148376176,
+      "belief_mean": [
+        0.045933555950664555,
+        0.21973123342012651,
+        0.9913723605527902
+      ],
+      "belief_uncertainty": 0.016484813059592218,
+      "planning_metrics": {
+        "nominal_distance": 0.053146909922361374,
+        "expected_distance": 0.063164122402668,
+        "uncertainty": 0.030766043812036514,
+        "belief_uncertainty": 0.02026930139424425
+      },
+      "execution": {
+        "status": "ok",
+        "action": "down",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.0004480289061746974,
+          -0.00024582413401366687,
+          -0.013546681535760108
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          -0.5,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05927195148376176,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        0.006205208087988463,
+        0.21207669703741625,
+        0.9693514309461115
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.04162146181012911
+    },
+    {
+      "step": 45,
+      "stage": "LOWER",
+      "action": "down",
+      "action_scale": 0.5,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0009735715575516224,
+        0.0011354262242093682,
+        -0.006282193586230278
+      ],
+      "observed_object_motion": [
+        -0.000360049307346344,
+        -0.0002979785203933716,
+        -0.01355600357055664
+      ],
+      "observed_centroid": [
+        0.049651212990283966,
+        0.21316447854042053,
+        0.965959906578064
+      ],
+      "observed_goal_distance": 0.04256853099269349,
+      "visible_points": 4359,
+      "gripper_position": [
+        0.018494267869990012,
+        0.1644360107317229,
+        0.9985379995223962
+      ],
+      "gripper_opening": 0.05926845011124096,
+      "belief_mean": [
+        0.048172190123077774,
+        0.2191599858218803,
+        0.9802577214141989
+      ],
+      "belief_uncertainty": 0.01564951856192215,
+      "planning_metrics": {
+        "nominal_distance": 0.041228506714105606,
+        "expected_distance": 0.055117715150117874,
+        "uncertainty": 0.03529445081949234,
+        "belief_uncertainty": 0.0210849160567186
+      },
+      "execution": {
+        "status": "ok",
+        "action": "down",
+        "action_scale": 0.5,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.00046468667839241404,
+          -0.0002463513740897372,
+          -0.013557822217608262
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          -0.5,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05926845011124096,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        0.005754571370129818,
+        0.2118290281905701,
+        0.9557891302570343
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.04197499046977701
+    },
+    {
+      "step": 46,
+      "stage": "LOWER",
+      "action": "hold",
+      "action_scale": 0.2,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.002533663995563984,
+        0.0013028971152380109,
+        -0.0013610777677968144
+      ],
+      "observed_object_motion": [
+        -0.0003827102482318878,
+        -1.3425946235656738e-05,
+        -0.004591166973114014
+      ],
+      "observed_centroid": [
+        0.04926850274205208,
+        0.21315105259418488,
+        0.96136873960495
+      ],
+      "observed_goal_distance": 0.03919271493641869,
+      "visible_points": 4349,
+      "gripper_position": [
+        0.018076217526524566,
+        0.16443066028936854,
+        0.9940166697260941
+      ],
+      "gripper_opening": 0.05926270842804872,
+      "belief_mean": [
+        0.048060645355450654,
+        0.21827039375021148,
+        0.9755319887473665
+      ],
+      "belief_uncertainty": 0.016223961796081644,
+      "planning_metrics": {
+        "nominal_distance": 0.035617828369140625,
+        "expected_distance": 0.05294065177440643,
+        "uncertainty": 0.04744525998830795,
+        "belief_uncertainty": 0.02019212067162532
+      },
+      "execution": {
+        "status": "ok",
+        "action": "hold",
+        "action_scale": 0.2,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.00041805034346544673,
+          -5.350442354362661e-06,
+          -0.004521329796302043
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05926270842804872,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        0.00534428769026788,
+        0.21178741775541857,
+        0.9512243283624732
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.042354036400204145
+    },
+    {
+      "step": 47,
+      "stage": "LOWER",
+      "action": "hold",
+      "action_scale": 0.2,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0036636795848608017,
+        0.0017672423273324966,
+        -0.0006937172147445381
+      ],
+      "observed_object_motion": [
+        -0.000234261155128479,
+        0.00015248358249664307,
+        -0.00033593177795410156
+      ],
+      "observed_centroid": [
+        0.0490342415869236,
+        0.21330353617668152,
+        0.9610328078269958
+      ],
+      "observed_goal_distance": 0.03879778949982704,
+      "visible_points": 4350,
+      "gripper_position": [
+        0.017845265292841847,
+        0.16460546563729173,
+        0.9937093233409876
+      ],
+      "gripper_opening": 0.05925447317088547,
+      "belief_mean": [
+        0.045983941181709655,
+        0.2179657564415272,
+        0.9723202627726371
+      ],
+      "belief_uncertainty": 0.015361508201736398,
+      "planning_metrics": {
+        "nominal_distance": 0.03146355226635933,
+        "expected_distance": 0.048703018575906754,
+        "uncertainty": 0.05330117419362068,
+        "belief_uncertainty": 0.019506582289076452
+      },
+      "execution": {
+        "status": "ok",
+        "action": "hold",
+        "action_scale": 0.2,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.00023095223368271856,
+          0.00017480534792319036,
+          -0.0003073463851065439
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05925447317088547,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        0.005106148033848378,
+        0.2119458256130518,
+        0.9508987280274442
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.04262858095513869
+    },
+    {
+      "step": 48,
+      "stage": "LOWER",
+      "action": "hold",
+      "action_scale": 0.2,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.002418744843453169,
+        0.0011900517856702209,
+        -0.0011917171068489552
+      ],
+      "observed_object_motion": [
+        -0.00011642277240753174,
+        0.00011746585369110107,
+        -0.00012183189392089844
+      ],
+      "observed_centroid": [
+        0.04891781881451607,
+        0.21342100203037262,
+        0.960910975933075
+      ],
+      "observed_goal_distance": 0.03863112410171983,
+      "visible_points": 4348,
+      "gripper_position": [
+        0.01772389542172679,
+        0.16476822622059148,
+        0.9936226193881296
+      ],
+      "gripper_opening": 0.05924459557513381,
+      "belief_mean": [
+        0.045293835812919896,
+        0.216859616757913,
+        0.9682819975889968
+      ],
+      "belief_uncertainty": 0.016340814220506962,
+      "planning_metrics": {
+        "nominal_distance": 0.0310415867716074,
+        "expected_distance": 0.044907525181770325,
+        "uncertainty": 0.04880664497613907,
+        "belief_uncertainty": 0.02119432558812535
+      },
+      "execution": {
+        "status": "ok",
+        "action": "hold",
+        "action_scale": 0.2,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.0001213698711150582,
+          0.00016276058329975363,
+          -8.6703952858036e-05
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05924459557513381,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        0.004986568893525378,
+        0.21210988303802222,
+        0.9508107154669493
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.042791929202814945
+    },
+    {
+      "step": 49,
+      "stage": "LOWER",
+      "action": "hold",
+      "action_scale": 0.2,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.003788132918998599,
+        0.0017738401656970382,
+        -0.0006034370744600892
+      ],
+      "observed_object_motion": [
+        -9.086355566978455e-05,
+        0.00012604892253875732,
+        -6.747245788574219e-05
+      ],
+      "observed_centroid": [
+        0.04882695525884628,
+        0.21354705095291138,
+        0.9608435034751892
+      ],
+      "observed_goal_distance": 0.0385194123234548,
+      "visible_points": 4347,
+      "gripper_position": [
+        0.017630095127913102,
+        0.16492047225632062,
+        0.9935658048921816
+      ],
+      "gripper_opening": 0.05923405559395791,
+      "belief_mean": [
+        0.04262430575422523,
+        0.2168970112445871,
+        0.9661499718698383
+      ],
+      "belief_uncertainty": 0.01677207721662838,
+      "planning_metrics": {
+        "nominal_distance": 0.030881507322192192,
+        "expected_distance": 0.04078708589076996,
+        "uncertainty": 0.053745150566101074,
+        "belief_uncertainty": 0.019931299724962395
+      },
+      "execution": {
+        "status": "ok",
+        "action": "hold",
+        "action_scale": 0.2,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -9.380029381368671e-05,
+          0.00015224603572913664,
+          -5.6814495947965504e-05
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05923405559395791,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        0.004893053078471375,
+        0.21226637349379404,
+        0.9507562413201683
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.04292848595448949
+    },
+    {
+      "step": 50,
+      "stage": "LOWER",
+      "action": "backward",
+      "action_scale": 0.2,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0036539032589644194,
+        0.0011164762545377016,
+        -0.0003722767869476229
+      ],
+      "observed_object_motion": [
+        -0.002842262387275696,
+        0.00020535290241241455,
+        0.0005096197128295898
+      ],
+      "observed_centroid": [
+        0.04598469287157059,
+        0.2137524038553238,
+        0.9613531231880188
+      ],
+      "observed_goal_distance": 0.03673714695688767,
+      "visible_points": 4355,
+      "gripper_position": [
+        0.014966049185952277,
+        0.1651535166459461,
+        0.9942907753052563
+      ],
+      "gripper_opening": 0.05922175653164213,
+      "belief_mean": [
+        0.0407959409665659,
+        0.21517846096322404,
+        0.9656201649277764
+      ],
+      "belief_uncertainty": 0.016943689035143258,
+      "planning_metrics": {
+        "nominal_distance": 0.03125501424074173,
+        "expected_distance": 0.040264248847961426,
+        "uncertainty": 0.05307527631521225,
+        "belief_uncertainty": 0.02099123315505434
+      },
+      "execution": {
+        "status": "ok",
+        "action": "backward",
+        "action_scale": 0.2,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.0026640459419608256,
+          0.00023304438962548635,
+          0.0007249704130747325
+        ],
+        "controller_command": [
+          -0.20000000298023224,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05922175653164213,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        0.0019641444425217494,
+        0.21243367756063355,
+        0.9514842236165663
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.045775110791414844
+    },
+    {
+      "step": 51,
+      "stage": "LOWER",
+      "action": "hold",
+      "action_scale": 0.2,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.00373059487901628,
+        0.0014617831911891699,
+        -0.0006850447971373796
+      ],
+      "observed_object_motion": [
+        -0.0008706748485565186,
+        0.0002054274082183838,
+        0.0006173253059387207
+      ],
+      "observed_centroid": [
+        0.04511401802301407,
+        0.21395783126354218,
+        0.9619704484939575
+      ],
+      "observed_goal_distance": 0.03654779732356352,
+      "visible_points": 4349,
+      "gripper_position": [
+        0.014042334809020462,
+        0.16531957960091337,
+        0.9948429383857593
+      ],
+      "gripper_opening": 0.0592120539600614,
+      "belief_mean": [
+        0.03796198730327111,
+        0.21519565459414322,
+        0.9642407674075026
+      ],
+      "belief_uncertainty": 0.016786736493826844,
+      "planning_metrics": {
+        "nominal_distance": 0.03085854835808277,
+        "expected_distance": 0.03655596077442169,
+        "uncertainty": 0.05315649136900902,
+        "belief_uncertainty": 0.020647701891992887
+      },
+      "execution": {
+        "status": "ok",
+        "action": "hold",
+        "action_scale": 0.2,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.0009237143769318147,
+          0.00016606295496726653,
+          0.0005521630805029876
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.0592120539600614,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        0.0011071812294761092,
+        0.21261946868203843,
+        0.952037337599734
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.046649236599121714
+    },
+    {
+      "step": 52,
+      "stage": "LOWER",
+      "action": "hold",
+      "action_scale": 0.2,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.00359701388515532,
+        0.001774478005245328,
+        -0.0006438279524445534
+      ],
+      "observed_object_motion": [
+        -0.00025946274399757385,
+        -3.133714199066162e-05,
+        -0.00011861324310302734
+      ],
+      "observed_centroid": [
+        0.044854555279016495,
+        0.2139264941215515,
+        0.9618518352508545
+      ],
+      "observed_goal_distance": 0.036279993053581275,
+      "visible_points": 4346,
+      "gripper_position": [
+        0.01373455973347918,
+        0.16528168821514908,
+        0.9946261875758465
+      ],
+      "gripper_opening": 0.05920166480936198,
+      "belief_mean": [
+        0.03670696317107606,
+        0.216590439298158,
+        0.9628268789673501
+      ],
+      "belief_uncertainty": 0.01672059575243174,
+      "planning_metrics": {
+        "nominal_distance": 0.031218715012073517,
+        "expected_distance": 0.03605617582798004,
+        "uncertainty": 0.05258971080183983,
+        "belief_uncertainty": 0.02120035824196953
+      },
+      "execution": {
+        "status": "ok",
+        "action": "hold",
+        "action_scale": 0.2,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.0003077750755412813,
+          -3.789138576429374e-05,
+          -0.00021675080991279128
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05920166480936198,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        0.0008835118474254017,
+        0.212608980736158,
+        0.9518229872741929
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.0468604844955118
+    },
+    {
+      "step": 53,
+      "stage": "LOWER",
+      "action": "hold",
+      "action_scale": 0.2,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0023881958331912756,
+        0.000444583420176059,
+        -0.0011112630600109696
+      ],
+      "observed_object_motion": [
+        -0.00021186843514442444,
+        -8.860230445861816e-05,
+        -0.00018703937530517578
+      ],
+      "observed_centroid": [
+        0.04464268684387207,
+        0.2138378918170929,
+        0.9616647958755493
+      ],
+      "observed_goal_distance": 0.0359961269537316,
+      "visible_points": 4345,
+      "gripper_position": [
+        0.013487831808828375,
+        0.1652236026884688,
+        0.9944021311908686
+      ],
+      "gripper_opening": 0.05919087893703704,
+      "belief_mean": [
+        0.034511147009377484,
+        0.21551751837094327,
+        0.9616256581289895
+      ],
+      "belief_uncertainty": 0.0170356095666053,
+      "planning_metrics": {
+        "nominal_distance": 0.03057253360748291,
+        "expected_distance": 0.03332694619894028,
+        "uncertainty": 0.056323323398828506,
+        "belief_uncertainty": 0.02066552984017457
+      },
+      "execution": {
+        "status": "ok",
+        "action": "hold",
+        "action_scale": 0.2,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.000246727924650806,
+          -5.808552668026823e-05,
+          -0.00022405638497791092
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05919087893703704,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        0.0006729040534880699,
+        0.21256628125514085,
+        0.9516027566359461
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.04705016408868373
+    },
+    {
+      "step": 54,
+      "stage": "LOWER",
+      "action": "down",
+      "action_scale": 0.2,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0022923352662473917,
+        0.0005036806687712669,
+        -0.001207867986522615
+      ],
+      "observed_object_motion": [
+        -0.00021348148584365845,
+        -9.310245513916016e-05,
+        -0.00369948148727417
+      ],
+      "observed_centroid": [
+        0.04442920535802841,
+        0.21374478936195374,
+        0.9579653143882751
+      ],
+      "observed_goal_distance": 0.03330911385246858,
+      "visible_points": 4344,
+      "gripper_position": [
+        0.013308209319026034,
+        0.16507198684340763,
+        0.9906654580953418
+      ],
+      "gripper_opening": 0.05918013486821401,
+      "belief_mean": [
+        0.03368073427310271,
+        0.2152502276539302,
+        0.9590522543925974
+      ],
+      "belief_uncertainty": 0.016708139863830504,
+      "planning_metrics": {
+        "nominal_distance": 0.03000694327056408,
+        "expected_distance": 0.03178230673074722,
+        "uncertainty": 0.046222928911447525,
+        "belief_uncertainty": 0.020758828812172378
+      },
+      "execution": {
+        "status": "ok",
+        "action": "down",
+        "action_scale": 0.2,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.00017962248980234012,
+          -0.00015161584506118153,
+          -0.0037366730955268324
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          -0.20000000298023224,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05918013486821401,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        0.0004951750720589852,
+        0.21244100962626622,
+        0.94789244951852
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.04718527035224422
+    },
+    {
+      "step": 55,
+      "stage": "LOWER",
+      "action": "hold",
+      "action_scale": 0.2,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0037307143211364746,
+        0.0009561206679791212,
+        -0.000444514153059572
+      ],
+      "observed_object_motion": [
+        -2.968311309814453e-05,
+        -0.0001500546932220459,
+        -0.0017218589782714844
+      ],
+      "observed_centroid": [
+        0.04439952224493027,
+        0.2135947346687317,
+        0.9562434554100037
+      ],
+      "observed_goal_distance": 0.032180278885077844,
+      "visible_points": 4343,
+      "gripper_position": [
+        0.013197160525486668,
+        0.16491735880293523,
+        0.9889687842674495
+      ],
+      "gripper_opening": 0.05916907313828741,
+      "belief_mean": [
+        0.03124853297839912,
+        0.21542670471553302,
+        0.9576700259454745
+      ],
+      "belief_uncertainty": 0.01595893418927481,
+      "planning_metrics": {
+        "nominal_distance": 0.027833880856633186,
+        "expected_distance": 0.029459873214364052,
+        "uncertainty": 0.05230940133333206,
+        "belief_uncertainty": 0.02030395839063781
+      },
+      "execution": {
+        "status": "ok",
+        "action": "hold",
+        "action_scale": 0.2,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.0001110487935393669,
+          -0.0001546280404723932,
+          -0.0016966738278922922
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05916907313828741,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        0.00037518091772192316,
+        0.21228162280438065,
+        0.946191322341869
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.04725606252801317
+    },
+    {
+      "step": 56,
+      "stage": "LOWER",
+      "action": "down",
+      "action_scale": 0.2,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0021667699329555035,
+        0.00031119200866669416,
+        -0.0008340711356140673
+      ],
+      "observed_object_motion": [
+        -7.865205407142639e-05,
+        -9.906291961669922e-05,
+        -0.0036925077438354492
+      ],
+      "observed_centroid": [
+        0.04432087019085884,
+        0.213495671749115,
+        0.9525509476661682
+      ],
+      "observed_goal_distance": 0.029942662210744413,
+      "visible_points": 4337,
+      "gripper_position": [
+        0.013135240446410719,
+        0.16478541464408725,
+        0.9852822776589814
+      ],
+      "gripper_opening": 0.05915851390886943,
+      "belief_mean": [
+        0.03162352745906255,
+        0.2143588052609703,
+        0.9539858427532244
+      ],
+      "belief_uncertainty": 0.01692329336561303,
+      "planning_metrics": {
+        "nominal_distance": 0.02595181204378605,
+        "expected_distance": 0.02893741801381111,
+        "uncertainty": 0.04867188632488251,
+        "belief_uncertainty": 0.02199655331967454
+      },
+      "execution": {
+        "status": "ok",
+        "action": "down",
+        "action_scale": 0.2,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -6.192007907594894e-05,
+          -0.00013194415884798527,
+          -0.003686506608468143
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          -0.20000000298023224,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05915851390886943,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        0.0002986268977246585,
+        0.2121622503387342,
+        0.9425209510432067
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.047296758573188415
+    },
+    {
+      "step": 57,
+      "stage": "LOWER",
+      "action": "backward",
+      "action_scale": 0.2,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0023297551088035107,
+        8.79842700669542e-05,
+        -0.0006808884791098535
+      ],
+      "observed_object_motion": [
+        -0.0027203895151615143,
+        -3.203749656677246e-05,
+        -0.001116931438446045
+      ],
+      "observed_centroid": [
+        0.04160048067569733,
+        0.21346363425254822,
+        0.9514340162277222
+      ],
+      "observed_goal_distance": 0.027061169335447128,
+      "visible_points": 4338,
+      "gripper_position": [
+        0.010548169553493433,
+        0.16480627192838154,
+        0.9844163818866367
+      ],
+      "gripper_opening": 0.059146036759133915,
+      "belief_mean": [
+        0.03208762436513795,
+        0.21443718160753808,
+        0.9529748353311172
+      ],
+      "belief_uncertainty": 0.016544628744861286,
+      "planning_metrics": {
+        "nominal_distance": 0.023566851392388344,
+        "expected_distance": 0.02754516527056694,
+        "uncertainty": 0.051946718245744705,
+        "belief_uncertainty": 0.02090028233125854
+      },
+      "execution": {
+        "status": "ok",
+        "action": "backward",
+        "action_scale": 0.2,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.0025870708929172856,
+          2.0857284294295564e-05,
+          -0.0008658957723446381
+        ],
+        "controller_command": [
+          -0.20000000298023224,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.059146036759133915,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.00253689288312793,
+        0.21210973700678132,
+        0.9416456745400353
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.050016073645257536
+    },
+    {
+      "step": 58,
+      "stage": "LOWER",
+      "action": "backward",
+      "action_scale": 0.2,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0027647102251648903,
+        0.00012419511040206999,
+        -0.00017269035743083805
+      ],
+      "observed_object_motion": [
+        -0.0036513544619083405,
+        0.00016783177852630615,
+        0.0011363029479980469
+      ],
+      "observed_centroid": [
+        0.037949126213788986,
+        0.21363146603107452,
+        0.9525703191757202
+      ],
+      "observed_goal_distance": 0.024879158367127552,
+      "visible_points": 4339,
+      "gripper_position": [
+        0.007024775034702585,
+        0.16503148796058317,
+        0.9856663148013144
+      ],
+      "gripper_opening": 0.0591348960645813,
+      "belief_mean": [
+        0.03072468037305453,
+        0.21501014415323955,
+        0.9525460382903035
+      ],
+      "belief_uncertainty": 0.016080798240339544,
+      "planning_metrics": {
+        "nominal_distance": 0.021071968600153923,
+        "expected_distance": 0.0264924056828022,
+        "uncertainty": 0.05344736576080322,
+        "belief_uncertainty": 0.01996314657075736
+      },
+      "execution": {
+        "status": "ok",
+        "action": "backward",
+        "action_scale": 0.2,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.003523394518790848,
+          0.00022521603220163056,
+          0.001249932914677676
+        ],
+        "controller_command": [
+          -0.20000000298023224,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.0591348960645813,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.0061886662135587755,
+        0.2123002392485858,
+        0.942894815186639
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.053598565152876435
+    },
+    {
+      "step": 59,
+      "stage": "LOWER",
+      "action": "hold",
+      "action_scale": 0.2,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0026078836526721716,
+        -0.00031965781818144023,
+        -0.0004512403975240886
+      ],
+      "observed_object_motion": [
+        -0.0011258386075496674,
+        6.984174251556396e-05,
+        0.00055694580078125
+      ],
+      "observed_centroid": [
+        0.03682328760623932,
+        0.2137013077735901,
+        0.9531272649765015
+      ],
+      "observed_goal_distance": 0.02443243404322261,
+      "visible_points": 4342,
+      "gripper_position": [
+        0.005761635983173948,
+        0.16507567084016214,
+        0.9859992909761802
+      ],
+      "gripper_opening": 0.05912603751017097,
+      "belief_mean": [
+        0.03014294806708008,
+        0.21445160819599304,
+        0.9515841234511114
+      ],
+      "belief_uncertainty": 0.016517532550889672,
+      "planning_metrics": {
+        "nominal_distance": 0.022014429792761803,
+        "expected_distance": 0.025080904364585876,
+        "uncertainty": 0.054800812155008316,
+        "belief_uncertainty": 0.020322217984090098
+      },
+      "execution": {
+        "status": "ok",
+        "action": "hold",
+        "action_scale": 0.2,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.0012631390515286372,
+          4.4182879578968937e-05,
+          0.00033297617486582887
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05912603751017097,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.007233668040442733,
+        0.21240502283334403,
+        0.9432271322348056
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.05463768428606957
+    },
+    {
+      "step": 60,
+      "stage": "LOWER",
+      "action": "hold",
+      "action_scale": 0.1,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0031196027994155884,
+        0.0015240851789712906,
+        -0.0005341193755157292
+      ],
+      "observed_object_motion": [
+        -0.0005553252995014191,
+        -0.0001831352710723877,
+        -0.00034105777740478516
+      ],
+      "observed_centroid": [
+        0.0362679623067379,
+        0.2135181725025177,
+        0.9527862071990967
+      ],
+      "observed_goal_distance": 0.023793041077115194,
+      "visible_points": 4337,
+      "gripper_position": [
+        0.005096067887781806,
+        0.16488206225972418,
+        0.9854974448870996
+      ],
+      "gripper_opening": 0.059116000193827185,
+      "belief_mean": [
+        0.030078481295412584,
+        0.2160340269062383,
+        0.9511955534011202
+      ],
+      "belief_uncertainty": 0.016539945520977487,
+      "planning_metrics": {
+        "nominal_distance": 0.023138929158449173,
+        "expected_distance": 0.024249080568552017,
+        "uncertainty": 0.050148770213127136,
+        "belief_uncertainty": 0.019918009800300167
+      },
+      "execution": {
+        "status": "ok",
+        "action": "hold",
+        "action_scale": 0.1,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.0006655680953921422,
+          -0.00019360858043795948,
+          -0.0005018460890806598
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.059116000193827185,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.007736982470576823,
+        0.21226160480341857,
+        0.9427291287288557
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.05509200696021642
+    },
+    {
+      "step": 61,
+      "stage": "LOWER",
+      "action": "hold",
+      "action_scale": 0.1,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.003395728301256895,
+        0.0017735121073201299,
+        -0.0004402053018566221
+      ],
+      "observed_object_motion": [
+        -0.0004999898374080658,
+        -0.0002517104148864746,
+        -0.0004099607467651367
+      ],
+      "observed_centroid": [
+        0.035767972469329834,
+        0.21326646208763123,
+        0.9523762464523315
+      ],
+      "observed_goal_distance": 0.023146007306596425,
+      "visible_points": 4336,
+      "gripper_position": [
+        0.004554108826005498,
+        0.16464129735698357,
+        0.9850257464555413
+      ],
+      "gripper_opening": 0.05910521614593772,
+      "belief_mean": [
+        0.029602633658268068,
+        0.2162779961436091,
+        0.9507505707296418
+      ],
+      "belief_uncertainty": 0.016325057571704164,
+      "planning_metrics": {
+        "nominal_distance": 0.022754762321710587,
+        "expected_distance": 0.024953659623861313,
+        "uncertainty": 0.046875469386577606,
+        "belief_uncertainty": 0.020563325488833387
+      },
+      "execution": {
+        "status": "ok",
+        "action": "hold",
+        "action_scale": 0.1,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.0005419590617763079,
+          -0.0002407649027406089,
+          -0.00047169843155825397
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05910521614593772,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.008217913685485561,
+        0.21204298942334507,
+        0.9422613599708649
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.05550832177222006
+    },
+    {
+      "step": 62,
+      "stage": "LOWER",
+      "action": "hold",
+      "action_scale": 0.1,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.00333796045742929,
+        0.0012291150633245707,
+        -0.00047617527889087796
+      ],
+      "observed_object_motion": [
+        -0.0003445670008659363,
+        -0.00014016032218933105,
+        -0.00032806396484375
+      ],
+      "observed_centroid": [
+        0.0354234054684639,
+        0.2131263017654419,
+        0.9520481824874878
+      ],
+      "observed_goal_distance": 0.022669713966558945,
+      "visible_points": 4335,
+      "gripper_position": [
+        0.004200256616809617,
+        0.16445994304553294,
+        0.9847032298965269
+      ],
+      "gripper_opening": 0.05909405857960413,
+      "belief_mean": [
+        0.028830395260370612,
+        0.21625261040602758,
+        0.950182894968804
+      ],
+      "belief_uncertainty": 0.016719794527868048,
+      "planning_metrics": {
+        "nominal_distance": 0.021721530705690384,
+        "expected_distance": 0.024467088282108307,
+        "uncertainty": 0.046862538903951645,
+        "belief_uncertainty": 0.0209903721881684
+      },
+      "execution": {
+        "status": "ok",
+        "action": "hold",
+        "action_scale": 0.1,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.0003538522091958811,
+          -0.00018135431145063774,
+          -0.00032251655901438525
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05909405857960413,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.008566631745093947,
+        0.21186437353971996,
+        0.9419382327543446
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.05580680564426992
+    },
+    {
+      "step": 63,
+      "stage": "LOWER",
+      "action": "backward",
+      "action_scale": 0.1,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0014668811345472932,
+        -0.0010831124382093549,
+        -0.0002850750752259046
+      ],
+      "observed_object_motion": [
+        -0.0015882663428783417,
+        -9.85562801361084e-05,
+        6.985664367675781e-05
+      ],
+      "observed_centroid": [
+        0.033835139125585556,
+        0.2130277454853058,
+        0.9521180391311646
+      ],
+      "observed_goal_distance": 0.021620153080102934,
+      "visible_points": 4333,
+      "gripper_position": [
+        0.002730955722478374,
+        0.1643781232425231,
+        0.9848891009196399
+      ],
+      "gripper_opening": 0.05908203017689748,
+      "belief_mean": [
+        0.028236293326870943,
+        0.2156487877775361,
+        0.9504785914341102
+      ],
+      "belief_uncertainty": 0.017616816981673986,
+      "planning_metrics": {
+        "nominal_distance": 0.0225444957613945,
+        "expected_distance": 0.024698594585061073,
+        "uncertainty": 0.04780648276209831,
+        "belief_uncertainty": 0.021266078020965584
+      },
+      "execution": {
+        "status": "ok",
+        "action": "backward",
+        "action_scale": 0.1,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.0014693008943312425,
+          -8.181980300983605e-05,
+          0.0001858710231129601
+        ],
+        "controller_command": [
+          -0.10000000149011612,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05908203017689748,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.010171732898483797,
+        0.21174303861709576,
+        0.9421182012788725
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.05734447772887829
+    },
+    {
+      "step": 64,
+      "stage": "LOWER",
+      "action": "hold",
+      "action_scale": 0.1,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0019849743694067,
+        0.0004197120724711567,
+        -0.0005815154872834682
+      ],
+      "observed_object_motion": [
+        -0.00046646595001220703,
+        -3.871321678161621e-05,
+        0.00020378828048706055
+      ],
+      "observed_centroid": [
+        0.03336867317557335,
+        0.21298903226852417,
+        0.9523218274116516
+      ],
+      "observed_goal_distance": 0.021462749343410404,
+      "visible_points": 4334,
+      "gripper_position": [
+        0.0021998311639959064,
+        0.16432566887226696,
+        0.9850670071753006
+      ],
+      "gripper_opening": 0.05907126233389659,
+      "belief_mean": [
+        0.027646281817438497,
+        0.21515351591697424,
+        0.9514145806789425
+      ],
+      "belief_uncertainty": 0.01884743187323296,
+      "planning_metrics": {
+        "nominal_distance": 0.02188221924006939,
+        "expected_distance": 0.025606822222471237,
+        "uncertainty": 0.05409728363156319,
+        "belief_uncertainty": 0.022108690521715102
+      },
+      "execution": {
+        "status": "ok",
+        "action": "hold",
+        "action_scale": 0.1,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.0005311245584824677,
+          -5.245437025613864e-05,
+          0.00017790625566072027
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05907126233389659,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.010681912889179553,
+        0.21169893949236862,
+        0.9422977486237976
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.057832849628939434
+    },
+    {
+      "step": 65,
+      "stage": "LOWER",
+      "action": "hold",
+      "action_scale": 0.1,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.002168419538065791,
+        0.0005817944183945656,
+        -0.00046200607903301716
+      ],
+      "observed_object_motion": [
+        -0.00010690465569496155,
+        -8.74549150466919e-05,
+        -8.26716423034668e-05
+      ],
+      "observed_centroid": [
+        0.03326176851987839,
+        0.21290157735347748,
+        0.9522391557693481
+      ],
+      "observed_goal_distance": 0.021330864598252598,
+      "visible_points": 4333,
+      "gripper_position": [
+        0.002080020733967342,
+        0.16422850146698084,
+        0.984963910562678
+      ],
+      "gripper_opening": 0.05906014747489668,
+      "belief_mean": [
+        0.027106955020899322,
+        0.21388910383201595,
+        0.9511969635288906
+      ],
+      "belief_uncertainty": 0.018916835474808907,
+      "planning_metrics": {
+        "nominal_distance": 0.022440245375037193,
+        "expected_distance": 0.0264245867729187,
+        "uncertainty": 0.04981968551874161,
+        "belief_uncertainty": 0.023485951645594378
+      },
+      "execution": {
+        "status": "ok",
+        "action": "hold",
+        "action_scale": 0.1,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.00011981043002856455,
+          -9.716740528611933e-05,
+          -0.00010309661262264402
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05906014747489668,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.010781250617840826,
+        0.21160932437039986,
+        0.9421945682106555
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.057910563854884224
+    },
+    {
+      "step": 66,
+      "stage": "LOWER",
+      "action": "hold",
+      "action_scale": 0.1,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.00318684964440763,
+        0.0016224415739998221,
+        -0.0003061594907194376
+      ],
+      "observed_object_motion": [
+        -1.9982457160949707e-05,
+        -5.0380825996398926e-05,
+        -3.6835670471191406e-05
+      ],
+      "observed_centroid": [
+        0.03324178606271744,
+        0.21285119652748108,
+        0.952202320098877
+      ],
+      "observed_goal_distance": 0.02129046529581145,
+      "visible_points": 4333,
+      "gripper_position": [
+        0.002058617425683005,
+        0.16417513575644962,
+        0.9849283456845334
+      ],
+      "gripper_opening": 0.05904880264798593,
+      "belief_mean": [
+        0.026085935252348497,
+        0.21360631902267463,
+        0.9508622989789552
+      ],
+      "belief_uncertainty": 0.017961884305411794,
+      "planning_metrics": {
+        "nominal_distance": 0.022700561210513115,
+        "expected_distance": 0.025064921006560326,
+        "uncertainty": 0.052360426634550095,
+        "belief_uncertainty": 0.022234991116043705
+      },
+      "execution": {
+        "status": "ok",
+        "action": "hold",
+        "action_scale": 0.1,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -2.1403308284336994e-05,
+          -5.336571053121686e-05,
+          -3.556487814460052e-05
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05904880264798593,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.010802365131874377,
+        0.21155640199867676,
+        0.9421572085907272
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.05791986932638679
+    },
+    {
+      "step": 67,
+      "stage": "LOWER",
+      "action": "hold",
+      "action_scale": 0.1,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0017347660614177585,
+        0.0003892461827490479,
+        -0.0005221198662184179
+      ],
+      "observed_object_motion": [
+        5.9194862842559814e-06,
+        -2.82973051071167e-05,
+        -4.76837158203125e-06
+      ],
+      "observed_centroid": [
+        0.033247705549001694,
+        0.21282289922237396,
+        0.9521975517272949
+      ],
+      "observed_goal_distance": 0.021291087925946115,
+      "visible_points": 4333,
+      "gripper_position": [
+        0.0020634028111030864,
+        0.16414645047935233,
+        0.9849251936246096
+      ],
+      "gripper_opening": 0.059037407153362004,
+      "belief_mean": [
+        0.025646378384084168,
+        0.21238049178439047,
+        0.9508056909422338
+      ],
+      "belief_uncertainty": 0.01835526835685457,
+      "planning_metrics": {
+        "nominal_distance": 0.021120253950357437,
+        "expected_distance": 0.02546856924891472,
+        "uncertainty": 0.05153743550181389,
+        "belief_uncertainty": 0.02287568776263407
+      },
+      "execution": {
+        "status": "ok",
+        "action": "hold",
+        "action_scale": 0.1,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          4.785385420081473e-06,
+          -2.8685277097290074e-05,
+          -3.1520599237389035e-06
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.059037407153362004,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.010798394061608464,
+        0.211528404387803,
+        0.9421528118588336
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.05791002027810047
+    },
+    {
+      "step": 68,
+      "stage": "LOWER",
+      "action": "down",
+      "action_scale": 0.1,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0006404528976418078,
+        -0.0002703957725316286,
+        -0.0007106018019840121
+      ],
+      "observed_object_motion": [
+        -4.350021481513977e-05,
+        -7.468461990356445e-05,
+        -0.0018070340156555176
+      ],
+      "observed_centroid": [
+        0.033204205334186554,
+        0.2127482146024704,
+        0.9503905177116394
+      ],
+      "observed_goal_distance": 0.019932529797030713,
+      "visible_points": 4332,
+      "gripper_position": [
+        0.0020398974600444875,
+        0.16404172186080976,
+        0.983129488008822
+      ],
+      "gripper_opening": 0.05902615723793732,
+      "belief_mean": [
+        0.02666374942427632,
+        0.2125901049954013,
+        0.9508354498462073
+      ],
+      "belief_uncertainty": 0.017565007446335767,
+      "planning_metrics": {
+        "nominal_distance": 0.020997531712055206,
+        "expected_distance": 0.025850942358374596,
+        "uncertainty": 0.041403256356716156,
+        "belief_uncertainty": 0.02316108029893873
+      },
+      "execution": {
+        "status": "ok",
+        "action": "down",
+        "action_scale": 0.1,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -2.350535105859891e-05,
+          -0.00010472861854257665,
+          -0.0017957056157875684
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          -0.10000000149011612,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05902615723793732,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.010832912071014583,
+        0.21143277032537994,
+        0.9403681436740667
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.05792346553256289
+    },
+    {
+      "step": 69,
+      "stage": "LOWER",
+      "action": "hold",
+      "action_scale": 0.1,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0032050309237092733,
+        0.0014960973057895899,
+        -0.0003142906934954226
+      ],
+      "observed_object_motion": [
+        1.9166618585586548e-05,
+        -0.00013831257820129395,
+        -0.0007886290550231934
+      ],
+      "observed_centroid": [
+        0.03322337195277214,
+        0.2126099020242691,
+        0.9496018886566162
+      ],
+      "observed_goal_distance": 0.01939249810688978,
+      "visible_points": 4334,
+      "gripper_position": [
+        0.0020256070236461896,
+        0.16392465411655327,
+        0.9823412233410102
+      ],
+      "gripper_opening": 0.05901458364799531,
+      "belief_mean": [
+        0.025968920814587758,
+        0.21324549470554777,
+        0.9507497442953219
+      ],
+      "belief_uncertainty": 0.01696339750303721,
+      "planning_metrics": {
+        "nominal_distance": 0.019909940659999847,
+        "expected_distance": 0.02469431236386299,
+        "uncertainty": 0.051889244467020035,
+        "belief_uncertainty": 0.021320159910793283
+      },
+      "execution": {
+        "status": "ok",
+        "action": "hold",
+        "action_scale": 0.1,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -1.4290436398297843e-05,
+          -0.00011706774425648825,
+          -0.0007882646678118999
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05901458364799531,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.010856585148062122,
+        0.21131330177832303,
+        0.9395779790731648
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.05792149054139305
+    },
+    {
+      "step": 70,
+      "stage": "LOWER",
+      "action": "down",
+      "action_scale": 0.1,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0016644659917801619,
+        5.458549640025012e-05,
+        -0.00048447944573126733
+      ],
+      "observed_object_motion": [
+        -1.7385929822921753e-05,
+        -0.00013367831707000732,
+        -0.001799166202545166
+      ],
+      "observed_centroid": [
+        0.03320598602294922,
+        0.2124762237071991,
+        0.947802722454071
+      ],
+      "observed_goal_distance": 0.01817852059199953,
+      "visible_points": 4332,
+      "gripper_position": [
+        0.002023461534904316,
+        0.16380283620305552,
+        0.9805436486211201
+      ],
+      "gripper_opening": 0.0590034383443789,
+      "belief_mean": [
+        0.026134261314004165,
+        0.21293703281972326,
+        0.9502210865710481
+      ],
+      "belief_uncertainty": 0.0169316515044094,
+      "planning_metrics": {
+        "nominal_distance": 0.0179731547832489,
+        "expected_distance": 0.02442198619246483,
+        "uncertainty": 0.049670834094285965,
+        "belief_uncertainty": 0.021073081514225496
+      },
+      "execution": {
+        "status": "ok",
+        "action": "down",
+        "action_scale": 0.1,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -2.145488741873633e-06,
+          -0.00012181791349774596,
+          -0.0017975747198900605
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          -0.10000000149011612,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.0590034383443789,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.010865479488507385,
+        0.2111994114464258,
+        0.9377888719167803
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.057906469744610826
+    },
+    {
+      "step": 71,
+      "stage": "LOWER",
+      "action": "hold",
+      "action_scale": 0.1,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0019073717994615436,
+        -0.0001970129960682243,
+        -0.00035429128911346197
+      ],
+      "observed_object_motion": [
+        -1.3850629329681396e-05,
+        -0.00011053681373596191,
+        -0.000792384147644043
+      ],
+      "observed_centroid": [
+        0.03319213539361954,
+        0.21236568689346313,
+        0.947010338306427
+      ],
+      "observed_goal_distance": 0.01767304861275824,
+      "visible_points": 4330,
+      "gripper_position": [
+        0.0020224109217511516,
+        0.16368482545552357,
+        0.9797647069198829
+      ],
+      "gripper_opening": 0.058991884485988674,
+      "belief_mean": [
+        0.0256092762908244,
+        0.21219210151330273,
+        0.9491999169717851
+      ],
+      "belief_uncertainty": 0.016192450139718775,
+      "planning_metrics": {
+        "nominal_distance": 0.015835722908377647,
+        "expected_distance": 0.02330290898680687,
+        "uncertainty": 0.05658504366874695,
+        "belief_uncertainty": 0.020540756527329628
+      },
+      "execution": {
+        "status": "ok",
+        "action": "hold",
+        "action_scale": 0.1,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -1.050613153164362e-06,
+          -0.00011801074753195473,
+          -0.0007789417012371569
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.058991884485988674,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.010872375051795944,
+        0.2110773062744192,
+        0.9370050696478966
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.057888027484163156
+    },
+    {
+      "step": 72,
+      "stage": "LOWER",
+      "action": "down",
+      "action_scale": 0.1,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0015777023509144783,
+        0.00030412140768021345,
+        -0.0004646918678190559
+      ],
+      "observed_object_motion": [
+        -2.6714056730270386e-05,
+        -0.00012899935245513916,
+        -0.0017926692962646484
+      ],
+      "observed_centroid": [
+        0.03316542133688927,
+        0.212236687541008,
+        0.9452176690101624
+      ],
+      "observed_goal_distance": 0.016612317825086653,
+      "visible_points": 4329,
+      "gripper_position": [
+        0.002027715510814142,
+        0.1635654117927251,
+        0.9779742959673342
+      ],
+      "gripper_opening": 0.058980712258421004,
+      "belief_mean": [
+        0.025896618225375388,
+        0.21239855264980725,
+        0.948021050677423
+      ],
+      "belief_uncertainty": 0.015977379463628347,
+      "planning_metrics": {
+        "nominal_distance": 0.0154311778023839,
+        "expected_distance": 0.022473681718111038,
+        "uncertainty": 0.04823013022542,
+        "belief_uncertainty": 0.019676142027221646
+      },
+      "execution": {
+        "status": "ok",
+        "action": "down",
+        "action_scale": 0.1,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          5.304589062990472e-06,
+          -0.00011941366279846766,
+          -0.0017904109525487266
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          -0.10000000149011612,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.058980712258421004,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.010871004432377141,
+        0.2109649116622013,
+        0.9352212643602275
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.057863718649086855
+    },
+    {
+      "step": 73,
+      "stage": "LOWER",
+      "action": "hold",
+      "action_scale": 0.1,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0020276375580579042,
+        0.0004766488855239004,
+        -0.0003911736130248755
+      ],
+      "observed_object_motion": [
+        4.0397047996520996e-05,
+        -0.0001577138900756836,
+        -0.0008045434951782227
+      ],
+      "observed_centroid": [
+        0.03320581838488579,
+        0.2120789736509323,
+        0.9444131255149841
+      ],
+      "observed_goal_distance": 0.01622949497487916,
+      "visible_points": 4325,
+      "gripper_position": [
+        0.00202975030194804,
+        0.163452047417635,
+        0.9771978076243586
+      ],
+      "gripper_opening": 0.05896912803989671,
+      "belief_mean": [
+        0.026252202169625816,
+        0.21235055353274063,
+        0.9469331372482026
+      ],
+      "belief_uncertainty": 0.016500768575875065,
+      "planning_metrics": {
+        "nominal_distance": 0.014152608811855316,
+        "expected_distance": 0.022538434714078903,
+        "uncertainty": 0.05272747203707695,
+        "belief_uncertainty": 0.02035562939478071
+      },
+      "execution": {
+        "status": "ok",
+        "action": "hold",
+        "action_scale": 0.1,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          2.0347911338976926e-06,
+          -0.00011336437509010255,
+          -0.000776488342975612
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05896912803989671,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.010872609344228274,
+        0.21084688931050843,
+        0.9344386113813737
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.05784139851312192
+    },
+    {
+      "step": 74,
+      "stage": "LOWER",
+      "action": "hold",
+      "action_scale": 0.1,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0030526667833328247,
+        0.0013285517925396562,
+        -0.00029567055753432214
+      ],
+      "observed_object_motion": [
+        -9.238719940185547e-07,
+        -4.859268665313721e-05,
+        -1.3053417205810547e-05
+      ],
+      "observed_centroid": [
+        0.03320489451289177,
+        0.21203038096427917,
+        0.9444000720977783
+      ],
+      "observed_goal_distance": 0.016225156572796752,
+      "visible_points": 4323,
+      "gripper_position": [
+        0.0020421241493582803,
+        0.16340225290598495,
+        0.977189741003177
+      ],
+      "gripper_opening": 0.058957747730737926,
+      "belief_mean": [
+        0.0264729153785931,
+        0.21288713602665485,
+        0.9459972149276076
+      ],
+      "belief_uncertainty": 0.01671954373402459,
+      "planning_metrics": {
+        "nominal_distance": 0.014220839366316795,
+        "expected_distance": 0.02208060957491398,
+        "uncertainty": 0.051994502544403076,
+        "belief_uncertainty": 0.020567028708806705
+      },
+      "execution": {
+        "status": "ok",
+        "action": "hold",
+        "action_scale": 0.1,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          1.2373847410240488e-05,
+          -4.979451165004756e-05,
+          -8.066621181579414e-06
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.058957747730737926,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.010859449725618876,
+        0.21079478646068778,
+        0.9344254356645676
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.057818032633472925
+    },
+    {
+      "step": 75,
+      "stage": "LOWER",
+      "action": "hold",
+      "action_scale": 0.1,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.003046169877052307,
+        0.0013269431656226516,
+        -0.00033003714634105563
+      ],
+      "observed_object_motion": [
+        1.225993037223816e-05,
+        -3.740191459655762e-05,
+        -2.7418136596679688e-06
+      ],
+      "observed_centroid": [
+        0.03321715444326401,
+        0.21199297904968262,
+        0.9443973302841187
+      ],
+      "observed_goal_distance": 0.01623677114153277,
+      "visible_points": 4323,
+      "gripper_position": [
+        0.0020532153760921875,
+        0.1633642229094495,
+        0.9771893636899938
+      ],
+      "gripper_opening": 0.05894626210377753,
+      "belief_mean": [
+        0.025366046693481258,
+        0.21288167705077693,
+        0.9437532851975973
+      ],
+      "belief_uncertainty": 0.01665996815870573,
+      "planning_metrics": {
+        "nominal_distance": 0.013991630636155605,
+        "expected_distance": 0.020984889939427376,
+        "uncertainty": 0.05261770263314247,
+        "belief_uncertainty": 0.020470641438188907
+      },
+      "execution": {
+        "status": "ok",
+        "action": "hold",
+        "action_scale": 0.1,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          1.1091226733907222e-05,
+          -3.802999653546024e-05,
+          -3.773131832529586e-07
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05894626210377753,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.01084834783317009,
+        0.21075606288967902,
+        0.9344219859810511
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.05779939825723102
+    },
+    {
+      "step": 76,
+      "stage": "LOWER",
+      "action": "right",
+      "action_scale": 0.1,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.002171651227399707,
+        8.790339779807255e-05,
+        -0.0002977917902171612
+      ],
+      "observed_object_motion": [
+        0.00011263415217399597,
+        -0.001510724425315857,
+        2.664327621459961e-05
+      ],
+      "observed_centroid": [
+        0.033329788595438004,
+        0.21048225462436676,
+        0.9444239735603333
+      ],
+      "observed_goal_distance": 0.016517872814924603,
+      "visible_points": 4327,
+      "gripper_position": [
+        0.002137963731286864,
+        0.1619523050637115,
+        0.9772642368671012
+      ],
+      "gripper_opening": 0.058935147917587055,
+      "belief_mean": [
+        0.0248695926662788,
+        0.21260522018058078,
+        0.9422245586029765
+      ],
+      "belief_uncertainty": 0.016238975623370146,
+      "planning_metrics": {
+        "nominal_distance": 0.013841616921126842,
+        "expected_distance": 0.01968851312994957,
+        "uncertainty": 0.04706347733736038,
+        "belief_uncertainty": 0.02055213886687225
+      },
+      "execution": {
+        "status": "ok",
+        "action": "right",
+        "action_scale": 0.1,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          8.474835519467656e-05,
+          -0.0014119178457379922,
+          7.487317710741515e-05
+        ],
+        "controller_command": [
+          0.0,
+          -0.10000000149011612,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.058935147917587055,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.010733488214587002,
+        0.20931152963468908,
+        0.9344477966830805
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.05741479768142282
+    },
+    {
+      "step": 77,
+      "stage": "LOWER",
+      "action": "down",
+      "action_scale": 0.1,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0014332893770188093,
+        0.0002012889162870124,
+        -0.00045039242831990123
+      ],
+      "observed_object_motion": [
+        4.9620866775512695e-05,
+        -0.0005325525999069214,
+        -0.0017069578170776367
+      ],
+      "observed_centroid": [
+        0.033379409462213516,
+        0.20994970202445984,
+        0.9427170157432556
+      ],
+      "observed_goal_distance": 0.01587039133062961,
+      "visible_points": 4326,
+      "gripper_position": [
+        0.002151706463176691,
+        0.16137964324087128,
+        0.975527274711132
+      ],
+      "gripper_opening": 0.058923148362637456,
+      "belief_mean": [
+        0.024780284568984987,
+        0.2123305089872999,
+        0.941069433760491
+      ],
+      "belief_uncertainty": 0.015993213595246258,
+      "planning_metrics": {
+        "nominal_distance": 0.013473717495799065,
+        "expected_distance": 0.01881328783929348,
+        "uncertainty": 0.04681666940450668,
+        "belief_uncertainty": 0.01997518638629453
+      },
+      "execution": {
+        "status": "ok",
+        "action": "down",
+        "action_scale": 0.1,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          1.3742731889827137e-05,
+          -0.0005726618228402147,
+          -0.0017369621559691906
+        ],
+        "controller_command": [
+          0.0,
+          0.0,
+          -0.10000000149011612,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.058923148362637456,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.010725868379620637,
+        0.20876003219440106,
+        0.9327353029402199
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.05731267674839666
+    },
+    {
+      "step": 78,
+      "stage": "LOWER",
+      "action": "backward",
+      "action_scale": 0.1,
+      "forced_action": null,
+      "goal_world": [
+        0.019292129203677177,
+        0.21309635043144226,
+        0.9361203150749207
+      ],
+      "predicted_object_motion": [
+        -0.0012351791374385357,
+        -0.0004959615180268884,
+        -0.00028721295529976487
+      ],
+      "observed_object_motion": [
+        -0.0014052800834178925,
+        -4.544854164123535e-05,
+        -0.0005612969398498535
+      ],
+      "observed_centroid": [
+        0.031974129378795624,
+        0.2099042534828186,
+        0.9421557188034058
+      ],
+      "observed_goal_distance": 0.0144030798628949,
+      "visible_points": 4325,
+      "gripper_position": [
+        0.0008371246134805214,
+        0.16131862669653577,
+        0.9750564549905387
+      ],
+      "gripper_opening": 0.05891094707634509,
+      "belief_mean": [
+        0.024994590366096536,
+        0.21254217533181574,
+        0.9400372857583065
+      ],
+      "belief_uncertainty": 0.01669079855065096,
+      "planning_metrics": {
+        "nominal_distance": 0.012916527688503265,
+        "expected_distance": 0.019810136407613754,
+        "uncertainty": 0.051147181540727615,
+        "belief_uncertainty": 0.021001523026409775
+      },
+      "execution": {
+        "status": "ok",
+        "action": "backward",
+        "action_scale": 0.1,
+        "reward": 0.0,
+        "done": false,
+        "actual_displacement": [
+          -0.0013145818496961698,
+          -6.1016544335518175e-05,
+          -0.00047081972059326294
+        ],
+        "controller_command": [
+          -0.10000000149011612,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "executed_control_steps": 2,
+        "gripper_opening": 0.05891094707634509,
+        "task_success": false
+      },
+      "task_success": false,
+      "true_object_position": [
+        -0.012156855598912079,
+        0.20867682790152456,
+        0.9322721087301812
+      ],
+      "true_plate_position": [
+        0.04578292907816601,
+        0.1991945355559064,
+        0.9024998346667839
+      ],
+      "true_horizontal_error": 0.05871058266236115
+    }
+  ]
+}

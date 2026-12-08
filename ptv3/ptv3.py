@@ -19,7 +19,9 @@ from torch.nn.init import trunc_normal_
 import spconv.pytorch as spconv
 import torch_scatter
 from timm.layers import DropPath
-from flash_attn.flash_attn_interface import flash_attn_varlen_qkvpacked_func
+from .attention_backend import (
+    flash_attn_varlen_qkvpacked_func
+)
 
 
 def prepare_flash_attn_dtype(tensor: torch.Tensor) -> torch.Tensor:
