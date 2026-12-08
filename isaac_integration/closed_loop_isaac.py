@@ -35,7 +35,7 @@ from run_inference import (
 # ============================================================
 
 OUTPUT_DIR = (
-    ROOT / "outputs/isaac/closed_loop_final"
+    ROOT / "outputs/isaac/closed_loop_consistent"
 )
 
 CHECKPOINT_PATH = (
@@ -1288,3 +1288,4 @@ def main():
 if __name__ == "__main__":
 
     main()
+
